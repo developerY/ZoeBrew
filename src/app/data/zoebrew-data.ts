@@ -59,32 +59,19 @@ export interface SeasonalCollection {
 }
 
 export const ZOEBREW_IMAGES = {
-  heroBeverages:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAcVByCzdn5m8EQBn1ugMHZZbaZxaBkX2kH-CwArE4_nwRv9uTrkr6C6D484uzEJlaI0ujvNAucSOT5ugckbWiSsMIJnb3lMOTC-pIpsKZ0blMQbovmojqibx4dNnURe0Q2QtERMrulCMvrzBEFDKDiZFYzhRYB1lhUuLsrvxsTZKdpxY3T0WHcqB8z3lAlbjZQqkZbke2CV6nCmGt5JyOeLBOvlhUNekZxc5bvnozRCrm61CsaOscU',
-  catCoffee:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_BXyfRKkIHEB_lzYEsU4vdxFutfEov_Snqysc65YPIp9sb0JKswikK54fFg2rgNFCpRa-aKVRV9JudleTDonsXhjGGowZqKjWQysY4mNgCo5D_HyBx4vcS4vdt4SRiBalG5xCMFI2Pe9vMJdtYVRbf3qN2NDOqwaTuQyX3dgY-cCMilybYShByJsOTRvEzmSi7e2zlyFCxRDJ8maxCUX-Z0pSZQTqr1YqXs_HE-dvYEnjttI',
-  catKombucha:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBr54Tx9GcMQ9d8-kc9Ms976m5235_Luu8fkB5FooIPrA6WDmd3xXgyc25cbsj6y0HfVckKeSMxfwyogBCw2xKTZAILPbqYfslGdq30Qzv4KztEUx1jFzzlj2kaScc1AN5s1H9xCUbRor-iteBq58eN2_xRipB5jSFlEeVhUFkyl2s49OlLm1njrNn3Sq2XchKRFoVvfNcGn1QCjnv7nrmLJ6VEBotw4E7my5D-iMUfkKMkxLTrbA',
-  catBoba:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDOpC5SXZvx9T-AKZ1dX60QPsDfINXZrFkthZxwVnF6kuP6tUrPWUMSJUVWAzDBarW-M4MmsaLRxOTvymc4ucZNkTBdwBxJ5dJW74TZ6VClHV2NO6lIlPdmwK4dWcNvnWaiQnsUxYgCoJmM1oSoJ81xSak9m8uxy4HWhAVZLyvLb3YtLLPpflNgpebmtGirLXYt0H6xdWW_GWom4cDaAx8xYr27euOsXV-Ef53bkupcNa0Q',
-  catMatcha:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA161GxfaZuSvW8B1d-zL9Qw7tC_3Qegz54EA_jBFsNipBAVUHOOdK4dBIZMgu1B3UEcSBwxPu-eBfRRyS3FMuxulk7ewACatmJWgOPOjJd8-155D-MwQWSIcfijaLatqmhqj-lWvVJxiOiJZMhzsNlXHQvYdVAUJqn__ATSa-cOOXLTNWMh8MJS0O-Duw8mz7lRTdHklwFETCG-g6rL58FLg6h4dnRQcSqgDMVWcW7145BY9I',
-  catSmoothies:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD_MUYX7k7aIjTrpb2oYulgMG3gp2XqMyYaNJygbvgbSqfvvd3V7Hlv_ft3Nv2ANKZYo9WRVl8Cj0DgexQjvyClSd_u_X682d68SC01Xge0qeeDHxKThiV3WFQb92KMXtuMAsF9eKmIe-laIocFKZvRUd8vyrjhIaZF1LmBUmiJ0NPgPFNeNSXZjw8BaPQ3e0HfMiqdoItYB2szkANMgJtVLAgG6IXiYSiLHeCD3NO962phTaMHN08',
-  catBotanical:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAFGMQP7OTVnezmWCSFGdT6jicCw3GIborp1P7NcHR9pNqySqroEnoxvG7qn7K29SplWs1Q9kwRuzqHXhlzZ__T-kyx1SOuuMzHKykjTT3WQkD7m5aaaCrF5WYzrmwEliyg1JJRif8DJy3cOAb-AidV21lPLiZBKNwYT_3jQOLmOaqRORm_dBUCB2INFnJXP82vV31A3xNKXC9ckndxy3HXbsCQmshDP9BIZKzBh3cfY3kAJUY8Vo-5',
-  catRefreshers:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD1UjZo-053TrrBueh629_OaF7p99CnCjcAwbMrDqLqF0anfOYQIac2ldA6jmDkvY99FN_Fi1jPMrk-48FXUVQEKfh6Vwfsn-I_nx0r5OW16ktA24ElVlEfKifd2wg6VtvSnqtQ4--UVsqB1sAV8PWSDfCqAG2HRowaPxwnZyvvwsrAg_jeTEVAdV69OQUrbGj6lC8SrjzH28R-V_-T7HbXWo7O_oQ5EHceniqZjxZqq1rU-UplgV2vBw',
-  catMocktails:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDzv-ksxo-_4FGLCXkNPs1uVOzQnfkCIucVkhQalmtWPezmSObMTuMpnKu3dimXsKqKHD8caoIz7vLskJ0I08R2DVk7vZ5NAOMHhpXZZGI7FqdNwfJIDrFUFKQg58CBq0tXLUhsimGtsyiBw4JmncARtAoYMbc85BF8LcyyjHQVTcliwVqfL8NHZ2TgXWQ0U7QC3b1btxz8vFILz91j_mp8LF_ooFAcyTJwL6AnYG8v-Wckwl_H5dc',
-  catPastries:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBrYHFahSkJwqvhFl9I9aLmSIYRbwPnuR1N5Lx1n-plGiKr1avneF2zVvfExEY5JrC9O0Mk5OTcYQS-6cefz1pFqDaanCIlXymcqbMjtQS-GWhrlV5qQhqEOrPNssRKYLVWThAHVHOjhTvgH64TbhOgMe1WiSatUFeHjnfE0mpJ_zlW22HoAAOB-g-k0KXZluINDx8Atciq-Tg_xX4mkOzT3iEv2_aCGPb6Q1QDg3GyAvxpgNYG7w',
-  storyCraft:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBTB9aSfaU_E7O2xGTAauVxf6igDodsZ0TmoTh-vu0P5EPugDWRMsDFluv1fkEVK_wAO16FVP-_KK38Nvl94O_ovGq0qTHoahar9-yfv2HHVxX7EgxKcTVtLFgHhXn6a_fYN171H5752sS6bUe3Y1HP1a-JkH_Tzn7Rqm2CBDiQHKGz7AlRD2P5F8z0otU_YXYZTGj-ekPgYtSl0MVrKT0a_BDGtYavfDZH5uoORU3Rys043TCA',
-  seasonalFloral:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD2uQig_3-0JnglYwMYEP73vx3iMbwa-VvDVRnnZuSWX6OrJF8TfbEuXTqWtVunSG2uKZGvDRfkTHOVI0CT2LG0HYJZd9wKXogBQUx2x4hFRDl1jo0PN1eLUtvA7TQ8Xs3OYPRrGgsFiYU-nbvZMZEXYk4tqsPVtSyGjB8T9gUImMR2ZLLuaaEr7Oet8UEiO6Pc1H_rj_PNsbBYyXpHDsHz9GsGDa3Lq-i7B4A0y2q3aJF5WcKnJG5hqhY',
-  visitInterior:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA1KAm7BXypDhWgmJZdH-2mca8_dnWpwbr03toPYT49woos-7JtcHHLrqcpFd7NvGIBAPXbWkNM8MYsorph4VXSR0VPiY3MGkhVpaQ4TDyix_i6pHttAAWsuCN0m61hOMQG3k9iNj67cyO_96yori7BmocCpjCZvhfxT9zBtBmZvhau0B0JrXbAYKN6EbZninr-MbNCfaGSdfbCcQDSsEPB_Dr03vUb-KWa606fkvv8uXHnjO9xOzDJqQ',
+  heroBeverages: '/assets/aistudio/screen_b426d5f0.jpeg',
+  catCoffee: '/assets/aistudio/screen_0234d4e2.jpeg',
+  catKombucha: '/assets/aistudio/screen_1f944c94.jpeg',
+  catBoba: '/assets/aistudio/screen_056765f4.jpeg',
+  catMatcha: '/assets/aistudio/screen_87a2401a.jpeg',
+  catSmoothies: '/assets/aistudio/screen_3caeac89.jpeg',
+  catBotanical: '/assets/aistudio/screen_46a7dbf7.jpeg',
+  catRefreshers: '/assets/aistudio/screen_bef05201.jpeg',
+  catMocktails: '/assets/aistudio/screen_13962d0c.jpeg',
+  catPastries: '/assets/aistudio/screen_c264e0d3.jpeg',
+  storyCraft: '/assets/aistudio/screen_5aff8c3a.jpeg',
+  seasonalFloral: '/assets/aistudio/screen_d2ece070.jpeg',
+  visitInterior: '/assets/aistudio/screen_12f303d2.jpeg',
 } as const;
 
 export const ACCENT_TEXT_CLASS: Record<AccentTone, string> = {

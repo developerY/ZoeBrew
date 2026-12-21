@@ -5,6 +5,9 @@ import {MatIconModule} from '@angular/material/icon';
   selector: 'app-editorial-image',
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'block w-full h-full',
+  },
   template: `
     @if (!hasError()) {
       <img
@@ -13,7 +16,7 @@ import {MatIconModule} from '@angular/material/icon';
         referrerpolicy="no-referrer"
         [loading]="loading()"
         (error)="onError()"
-        class="w-full h-full object-cover"
+        class="block w-full h-full object-cover"
         [class]="imgClass()"
       />
     } @else {
