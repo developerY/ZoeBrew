@@ -1,0 +1,288 @@
+import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {RouterLink} from '@angular/router';
+import {MatIconModule} from '@angular/material/icon';
+import {EditorialImage} from '../../shared/editorial-image';
+import {
+  ACCENT_TEXT_CLASS,
+  BEVERAGE_CATEGORIES,
+  HOME_SIGNATURE_PREVIEW,
+  ZOEBREW_IMAGES,
+} from '../../data/zoebrew-data';
+
+@Component({
+  selector: 'app-home',
+  imports: [RouterLink, MatIconModule, EditorialImage],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page-enter">
+      <!-- 1. Hero Section -->
+      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sage-container text-on-sage-container">
+              <mat-icon class="text-label-lg" aria-hidden="true">spa</mat-icon>
+              <span class="font-label text-label-md">The Modern Beverage House</span>
+            </span>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-lg text-secondary uppercase tracking-widest">ZoeBrew</p>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
+                Brewing Life.
+              </h1>
+              <p class="font-headline text-title-lg md:text-headline-md text-copper text-balance">
+                Beautifully Crafted. Naturally Inspired.
+              </p>
+            </div>
+
+            <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              From expertly crafted coffee and refreshing matcha to colorful boba, botanical creations and
+              sophisticated mocktails, discover a world of beverages made to brighten your day.
+            </p>
+
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+              <a
+                routerLink="/menu"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap"
+              >
+                <span class="font-label text-label-lg">Explore Our Menu</span>
+              </a>
+
+              <a
+                routerLink="/our-story"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-primary text-primary bg-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap"
+              >
+                <span class="font-label text-label-lg">Discover ZoeBrew</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Photography -->
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm aspect-[16/11]">
+              <app-editorial-image
+                [src]="images.heroBeverages"
+                alt="An editorial spread of ZoeBrew beverages including iced coffee, layered green matcha, hibiscus botanical tea, and a sparkling citrus mocktail"
+                loading="eager"
+              />
+            </div>
+            <div class="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">
+                Coffee · Matcha · Boba · Kombucha · Botanicals · Mocktails
+              </span>
+              <span class="font-label text-label-sm text-secondary">100% Non-Alcoholic House</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Introduction Section -->
+      <section class="bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-secondary uppercase">Welcome to ZoeBrew</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                A Different Kind of Beverage Experience.
+              </h2>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                ZoeBrew brings together the art of crafting exceptional drinks with the beauty of nature,
+                color and creativity. Whether you love coffee, tea, kombucha, smoothies or something
+                completely new, there is always something wonderful waiting to be discovered.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-title-sm text-primary">Every Drink</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Deserves creativity &amp; care.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-title-sm text-secondary">Every Sip</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Deserves honest quality.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-title-sm text-copper">Every Visit</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Should feel genuinely special.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Explore Our World (8 Beverage Categories) -->
+      <section id="world" class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <span class="font-label text-label-md text-copper uppercase">Explore Our World</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+              Eight Worlds of Flavor.
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              From morning espresso to afternoon matcha, cultured kombucha, colorful boba, and floral
+              non-alcoholic mocktails.
+            </p>
+          </div>
+          <a
+            routerLink="/signature-creations"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-secondary transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            <span>See Signature Creations</span>
+            <mat-icon class="text-title-md" aria-hidden="true">arrow_forward</mat-icon>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          @for (category of categories; track category.id) {
+            <a
+              routerLink="/menu"
+              [queryParams]="{ category: category.id }"
+              class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150 ease-out"
+            >
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <app-editorial-image
+                  [src]="category.imageUrl"
+                  [alt]="category.imageAlt"
+                  imgClass="group-hover:scale-105 transition-transform duration-300 ease-out"
+                />
+              </div>
+              <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-lg text-on-surface">{{ category.name }}</h3>
+                  <mat-icon
+                    class="text-title-md text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </mat-icon>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  {{ category.description }}
+                </p>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- 4. Signature Creations (Illustrative Showcase) -->
+      <section id="signatures" class="bg-surface-container border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <span class="font-label text-label-md text-secondary uppercase">Signature Creations</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                Discover Your Next Favorite.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                A preview of ZoeBrew's creative spirit. Shown below as illustrative concepts while final
+                house recipes are finalized.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-gold-container text-on-gold-container self-start md:self-auto shrink-0">
+              <mat-icon class="text-label-lg" aria-hidden="true">auto_awesome</mat-icon>
+              <span class="font-label text-label-md">Illustrative Preview</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @for (item of signaturePreview; track item.id) {
+              <a
+                routerLink="/menu"
+                [queryParams]="{ category: item.linkedCategory }"
+                class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+              >
+                <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                  <app-editorial-image
+                    [src]="item.imageUrl"
+                    [alt]="item.imageAlt"
+                    imgClass="group-hover:scale-105 transition-transform duration-300 ease-out"
+                  />
+                </div>
+                <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase" [class]="accentClass[item.accentTone]">
+                      {{ item.kicker }}
+                    </span>
+                    <h3 class="font-headline text-title-lg text-on-surface">{{ item.name }}</h3>
+                  </header>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    {{ item.description }}
+                  </p>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. The ZoeBrew Philosophy -->
+      <section id="philosophy" class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low aspect-[4/3]">
+              <app-editorial-image
+                [src]="images.storyCraft"
+                alt="Handcrafted ceremonial matcha and botanical beverage preparation in a sunlit cafe"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary uppercase">The ZoeBrew Philosophy</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                Beauty Meets Craftsmanship.
+              </h2>
+            </div>
+
+            <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Zoe represents the beauty, creativity and expressive spirit behind our brand. Brew represents
+              the craft, precision and passion that go into every creation. Together, they form ZoeBrew —
+              a celebration of beautifully crafted beverages and the joy of discovering something new.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+              <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-rose uppercase">ZOE — Beauty</span>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Botanical inspiration, color, warmth, hospitality, and expressive visual appeal.
+                </p>
+              </div>
+              <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-secondary uppercase">BREW — Craft</span>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Skill, precision, quality ingredients, confidence, and substance in every pour.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Closing Call to Action -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section-lg">
+        <div class="rounded-xl bg-primary text-on-primary px-gutter-xl py-section-sm md:py-section-lg flex flex-col items-center text-center gap-gutter-lg">
+          <span class="font-label text-label-md text-on-primary-container uppercase">Brewing Life.</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-primary max-w-2xl text-balance">
+            Life Is Better with Something Wonderful to Sip.
+          </h2>
+          <a
+            routerLink="/menu"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface text-primary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface transition-colors duration-150 ease-out"
+          >
+            <mat-icon class="text-title-md" aria-hidden="true">local_cafe</mat-icon>
+            <span class="font-label text-label-lg">Explore The Menu</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  `,
+})
+export class Home {
+  readonly images = ZOEBREW_IMAGES;
+  readonly categories = BEVERAGE_CATEGORIES;
+  readonly signaturePreview = HOME_SIGNATURE_PREVIEW;
+  readonly accentClass = ACCENT_TEXT_CLASS;
+}

@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZoeBrew — Brewing Life. | The Modern Beverage House</title>
+  <meta name="description" content="ZoeBrew is a modern, premium beverage house bringing together specialty coffee, matcha, boba, kombucha, smoothies, botanical infusions, and non-alcoholic mocktails.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b0c76ab584f00aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#012D1D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B4332',
+        'on-primary-container': '#C1ECD4',
+        'secondary': '#296483',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E7FF',
+        'on-secondary-container': '#001E2D',
+        'tertiary': '#6A260F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBD0',
+        'on-tertiary-container': '#3A0A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FEF9EE',
+        'on-background': '#1D1C15',
+        'surface': '#FEF9EE',
+        'surface-dim': '#DEDACF',
+        'surface-bright': '#FEF9EE',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3E8',
+        'surface-container': '#F2EDE2',
+        'surface-container-high': '#EDE8DD',
+        'surface-container-highest': '#E7E2D7',
+        'on-surface': '#1D1C15',
+        'surface-variant': '#DDE4DE',
+        'on-surface-variant': '#414844',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'inverse-surface': '#323029',
+        'inverse-on-surface': '#F5F0E5',
+        'inverse-primary': '#A5D0B9',
+        'sage': '#2C4D3B',
+        'on-sage': '#FFFFFF',
+        'sage-container': '#D4FAE0',
+        'on-sage-container': '#002112',
+        'rose': '#8E4A53',
+        'on-rose': '#FFFFFF',
+        'rose-container': '#FFECED',
+        'on-rose-container': '#3A0813',
+        'lavender': '#4D4065',
+        'on-lavender': '#FFFFFF',
+        'lavender-container': '#EBDCFF',
+        'on-lavender-container': '#211537',
+        'citrus': '#7C5800',
+        'on-citrus': '#FFFFFF',
+        'citrus-container': '#FFDEA7',
+        'on-citrus-container': '#271900',
+        'copper': '#8C4F23',
+        'on-copper': '#FFFFFF',
+        'copper-container': '#FFDBC7',
+        'on-copper-container': '#311300',
+        'gold': '#7B5902',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDEA4',
+        'on-gold-container': '#261900',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Persistent Site Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark -->
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.25"></circle>
+            <path d="M18 7C14 12 12 16.5 12 20.5C12 24.09 14.69 27 18 27C21.31 27 24 24.09 24 20.5C24 16.5 22 12 18 7Z" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M18 11V27M18 18L22 15M18 21L14 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+          </svg>
+          <span class="inline-flex items-baseline">
+            <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">Zoe</span><span data-design-text-token="title-lg" class="font-body font-semibold text-title-lg text-secondary tracking-tight">Brew</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-gutter-xs" aria-current="page">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../menu/OurMenu.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Menu</span>
+          </a>
+          <a href="../signature-creations/SignatureCreations.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Signature Creations</span>
+          </a>
+          <a href="../our-story/OurStory.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Our Story</span>
+          </a>
+          <a href="../visit-us/VisitUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Visit Us</span>
+          </a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <a href="../menu/OurMenu.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Menu</span>
+          </a>
+
+          <!-- COMPONENT: button-icon (Mobile Nav Toggle) -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Expandable Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low">
+        <nav aria-label="Mobile navigation" class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+          <a href="../home/Home.html" class="font-label text-label-lg text-primary py-gutter-xs" aria-current="page"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../menu/OurMenu.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Menu</span></a>
+          <a href="../signature-creations/SignatureCreations.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Signature Creations</span></a>
+          <a href="../our-story/OurStory.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Our Story</span></a>
+          <a href="../visit-us/VisitUs.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Visit Us</span></a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Contact</span></a>
+          <a href="../menu/OurMenu.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary mt-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Menu</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <!-- COMPONENT: chip-with-icon -->
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sage-container text-on-sage-container">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">spa</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">The Modern Beverage House</span>
+            </span>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-lg text-secondary uppercase tracking-widest">
+                <span data-design-text-token="label-lg">ZoeBrew</span>
+              </p>
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">Brewing Life.</h1>
+              <p class="font-headline text-headline-md text-copper text-balance">
+                <span data-design-text-token="headline-md">Beautifully Crafted. Naturally Inspired.</span>
+              </p>
+            </div>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">From expertly crafted coffee and refreshing matcha to colorful boba, botanical creations and sophisticated mocktails, discover a world of beverages made to brighten your day.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#world" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Our Menu</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#philosophy" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-primary text-primary bg-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover ZoeBrew</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Photography -->
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcVByCzdn5m8EQBn1ugMHZZbaZxaBkX2kH-CwArE4_nwRv9uTrkr6C6D484uzEJlaI0ujvNAucSOT5ugckbWiSsMIJnb3lMOTC-pIpsKZ0blMQbovmojqibx4dNnURe0Q2QtERMrulCMvrzBEFDKDiZFYzhRYB1lhUuLsrvxsTZKdpxY3T0WHcqB8z3lAlbjZQqkZbke2CV6nCmGt5JyOeLBOvlhUNekZxc5bvnozRCrm61CsaOscU" alt="An editorial spread of ZoeBrew beverages including iced coffee, layered green matcha, hibiscus botanical tea, and a sparkling citrus mocktail" class="w-full aspect-[16/11] object-cover" data-stitch-original-src="8e04f19125fd586c===../../images/hero_beverages.jpg">
+            </div>
+            <!-- Subtle Floating Botanical Caption -->
+            <div class="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Coffee · Matcha · Boba · Kombucha · Botanicals · Mocktails</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">100% Non-Alcoholic House</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Introduction Section -->
+      <section class="bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">Welcome to ZoeBrew</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                <span data-design-text-token="headline-lg">A Different Kind of Beverage Experience.</span>
+              </h2>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                <span data-design-text-token="body-lg">ZoeBrew brings together the art of crafting exceptional drinks with the beauty of nature, color and creativity. Whether you love coffee, tea, kombucha, smoothies or something completely new, there is always something wonderful waiting to be discovered.</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-primary">Every Drink</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Deserves creativity &amp; care.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-secondary">Every Sip</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Deserves honest quality.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-sm" class="font-body text-title-sm text-copper">Every Visit</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Should feel genuinely special.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Explore Our World (8 Beverage Categories) -->
+      <section id="world" class="max-w-7xl mx-auto px-page-margin py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-copper uppercase">Explore Our World</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+              <span data-design-text-token="display-md">Eight Worlds of Flavor.</span>
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              <span data-design-text-token="body-md">From morning espresso to afternoon matcha, cultured kombucha, colorful boba, and floral non-alcoholic mocktails.</span>
+            </p>
+          </div>
+          <a href="#signatures" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">See Signature Creations</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- 1. Coffee -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_BXyfRKkIHEB_lzYEsU4vdxFutfEov_Snqysc65YPIp9sb0JKswikK54fFg2rgNFCpRa-aKVRV9JudleTDonsXhjGGowZqKjWQysY4mNgCo5D_HyBx4vcS4vdt4SRiBalG5xCMFI2Pe9vMJdtYVRbf3qN2NDOqwaTuQyX3dgY-cCMilybYShByJsOTRvEzmSi7e2zlyFCxRDJ8maxCUX-Z0pSZQTqr1YqXs_HE-dvYEnjttI" alt="Iced specialty coffee in ribbed glass" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="7672840f8e7db7d3===../../images/cat_coffee.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Coffee</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Espresso, cold brew, flat whites, and seasonal creative coffee pours.</p>
+            </div>
+          </a>
+
+          <!-- 2. Kombucha -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr54Tx9GcMQ9d8-kc9Ms976m5235_Luu8fkB5FooIPrA6WDmd3xXgyc25cbsj6y0HfVckKeSMxfwyogBCw2xKTZAILPbqYfslGdq30Qzv4KztEUx1jFzzlj2kaScc1AN5s1H9xCUbRor-iteBq58eN2_xRipB5jSFlEeVhUFkyl2s49OlLm1njrNn3Sq2XchKRFoVvfNcGn1QCjnv7nrmLJ6VEBotw4E7my5D-iMUfkKMkxLTrbA" alt="Sparkling berry and botanical kombucha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="6a7e244b02b4c2b8===../../images/cat_kombucha.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Kombucha</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Crisp fermented teas infused with orchard fruit, herbs, and lively sparkle.</p>
+            </div>
+          </a>
+
+          <!-- 3. Boba -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOpC5SXZvx9T-AKZ1dX60QPsDfINXZrFkthZxwVnF6kuP6tUrPWUMSJUVWAzDBarW-M4MmsaLRxOTvymc4ucZNkTBdwBxJ5dJW74TZ6VClHV2NO6lIlPdmwK4dWcNvnWaiQnsUxYgCoJmM1oSoJ81xSak9m8uxy4HWhAVZLyvLb3YtLLPpflNgpebmtGirLXYt0H6xdWW_GWom4cDaAx8xYr27euOsXV-Ef53bkupcNa0Q" alt="Brown sugar boba milk tea with tapioca pearls" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="c606bb9b0f954ad4===../../images/cat_boba.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Boba</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Classic and brown sugar milk teas, fruit teas, tapioca pearls, and popping boba.</p>
+            </div>
+          </a>
+
+          <!-- 4. Matcha -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA161GxfaZuSvW8B1d-zL9Qw7tC_3Qegz54EA_jBFsNipBAVUHOOdK4dBIZMgu1B3UEcSBwxPu-eBfRRyS3FMuxulk7ewACatmJWgOPOjJd8-155D-MwQWSIcfijaLatqmhqj-lWvVJxiOiJZMhzsNlXHQvYdVAUJqn__ATSa-cOOXLTNWMh8MJS0O-Duw8mz7lRTdHklwFETCG-g6rL58FLg6h4dnRQcSqgDMVWcW7145BY9I" alt="Layered iced ceremonial matcha latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="92556521b030f975===../../images/cat_matcha.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Matcha</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Traditional whisked matcha, iced lattes, and vibrant fruit-layered green teas.</p>
+            </div>
+          </a>
+
+          <!-- 5. Smoothies -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_MUYX7k7aIjTrpb2oYulgMG3gp2XqMyYaNJygbvgbSqfvvd3V7Hlv_ft3Nv2ANKZYo9WRVl8Cj0DgexQjvyClSd_u_X682d68SC01Xge0qeeDHxKThiV3WFQb92KMXtuMAsF9eKmIe-laIocFKZvRUd8vyrjhIaZF1LmBUmiJ0NPgPFNeNSXZjw8BaPQ3e0HfMiqdoItYB2szkANMgJtVLAgG6IXiYSiLHeCD3NO962phTaMHN08" alt="Tropical and berry fruit smoothies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="c23e5362d72c4bd5===../../images/cat_smoothies.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Smoothies</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Sun-ripened tropical blends, bright berries, and velvety citrus combinations.</p>
+            </div>
+          </a>
+
+          <!-- 6. Botanical Drinks -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFGMQP7OTVnezmWCSFGdT6jicCw3GIborp1P7NcHR9pNqySqroEnoxvG7qn7K29SplWs1Q9kwRuzqHXhlzZ__T-kyx1SOuuMzHKykjTT3WQkD7m5aaaCrF5WYzrmwEliyg1JJRif8DJy3cOAb-AidV21lPLiZBKNwYT_3jQOLmOaqRORm_dBUCB2INFnJXP82vV31A3xNKXC9ckndxy3HXbsCQmshDP9BIZKzBh3cfY3kAJUY8Vo-5" alt="Rose and hibiscus botanical drink with edible petals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="a682b6cb9ae5be14===../../images/cat_botanical.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Botanical Drinks</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Garden-inspired hibiscus, rose, lavender, jasmine, and elderflower infusions.</p>
+            </div>
+          </a>
+
+          <!-- 7. Lemonades and Refreshers -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1UjZo-053TrrBueh629_OaF7p99CnCjcAwbMrDqLqF0anfOYQIac2ldA6jmDkvY99FN_Fi1jPMrk-48FXUVQEKfh6Vwfsn-I_nx0r5OW16ktA24ElVlEfKifd2wg6VtvSnqtQ4--UVsqB1sAV8PWSDfCqAG2HRowaPxwnZyvvwsrAg_jeTEVAdV69OQUrbGj6lC8SrjzH28R-V_-T7HbXWo7O_oQ5EHceniqZjxZqq1rU-UplgV2vBw" alt="Sparkling strawberry citrus lemonade refresher" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="314b8f1bebfede52===../../images/cat_refreshers.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Lemonades &amp; Refreshers</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Pressed lemonades, strawberry citrus coolers, and sparkling botanical sodas.</p>
+            </div>
+          </a>
+
+          <!-- 8. Mocktails -->
+          <a href="#world" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzv-ksxo-_4FGLCXkNPs1uVOzQnfkCIucVkhQalmtWPezmSObMTuMpnKu3dimXsKqKHD8caoIz7vLskJ0I08R2DVk7vZ5NAOMHhpXZZGI7FqdNwfJIDrFUFKQg58CBq0tXLUhsimGtsyiBw4JmncARtAoYMbc85BF8LcyyjHQVTcliwVqfL8NHZ2TgXWQ0U7QC3b1btxz8vFILz91j_mp8LF_ooFAcyTJwL6AnYG8v-Wckwl_H5dc" alt="Non-alcoholic botanical mocktail in coupe glass" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="05bdc6333e86a02f===../../images/cat_mocktails.jpg">
+            </div>
+            <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Mocktails</h3>
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Sophisticated, 100% non-alcoholic creations with artisan glassware and garnishes.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Signature Creations (Illustrative Showcase) -->
+      <section id="signatures" class="bg-surface-container border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">Signature Creations</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                <span data-design-text-token="display-md">Discover Your Next Favorite.</span>
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                <span data-design-text-token="body-md">A preview of ZoeBrew&#39;s creative spirit. Shown below as illustrative concepts while final house recipes are finalized.</span>
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-gold-container text-on-gold-container self-start md:self-auto">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Illustrative Preview</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Signature 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFGMQP7OTVnezmWCSFGdT6jicCw3GIborp1P7NcHR9pNqySqroEnoxvG7qn7K29SplWs1Q9kwRuzqHXhlzZ__T-kyx1SOuuMzHKykjTT3WQkD7m5aaaCrF5WYzrmwEliyg1JJRif8DJy3cOAb-AidV21lPLiZBKNwYT_3jQOLmOaqRORm_dBUCB2INFnJXP82vV31A3xNKXC9ckndxy3HXbsCQmshDP9BIZKzBh3cfY3kAJUY8Vo-5" alt="Illustrative Hibiscus Coastal Spritz botanical beverage" class="w-full h-full object-cover" data-stitch-original-src="a682b6cb9ae5be14===../../images/cat_botanical.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-rose uppercase">Illustrative · Botanical Mocktail</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Hibiscus Coastal Spritz</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Sun-steeped hibiscus petals, crisp botanical fizz, and fresh citrus zest—100% non-alcoholic.</p>
+              </div>
+            </article>
+
+            <!-- Signature 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA161GxfaZuSvW8B1d-zL9Qw7tC_3Qegz54EA_jBFsNipBAVUHOOdK4dBIZMgu1B3UEcSBwxPu-eBfRRyS3FMuxulk7ewACatmJWgOPOjJd8-155D-MwQWSIcfijaLatqmhqj-lWvVJxiOiJZMhzsNlXHQvYdVAUJqn__ATSa-cOOXLTNWMh8MJS0O-Duw8mz7lRTdHklwFETCG-g6rL58FLg6h4dnRQcSqgDMVWcW7145BY9I" alt="Illustrative Golden Citrus Matcha layered green tea" class="w-full h-full object-cover" data-stitch-original-src="92556521b030f975===../../images/cat_matcha.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-sage uppercase">Illustrative · Specialty Matcha</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Velvet Oat Matcha</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Hand-whisked ceremonial green tea poured gently over chilled oat milk and a whisper of vanilla.</p>
+              </div>
+            </article>
+
+            <!-- Signature 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_BXyfRKkIHEB_lzYEsU4vdxFutfEov_Snqysc65YPIp9sb0JKswikK54fFg2rgNFCpRa-aKVRV9JudleTDonsXhjGGowZqKjWQysY4mNgCo5D_HyBx4vcS4vdt4SRiBalG5xCMFI2Pe9vMJdtYVRbf3qN2NDOqwaTuQyX3dgY-cCMilybYShByJsOTRvEzmSi7e2zlyFCxRDJ8maxCUX-Z0pSZQTqr1YqXs_HE-dvYEnjttI" alt="Illustrative Spiced Copper Cold Brew" class="w-full h-full object-cover" data-stitch-original-src="7672840f8e7db7d3===../../images/cat_coffee.jpg">
+              </div>
+              <div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-copper uppercase">Illustrative · Creative Coffee</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Copper Crema Cold Brew</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Slow-steeped single-origin cold brew crowned with silky cardamom-kissed microfoam.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. The ZoeBrew Philosophy -->
+      <section id="philosophy" class="max-w-7xl mx-auto px-page-margin py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTB9aSfaU_E7O2xGTAauVxf6igDodsZ0TmoTh-vu0P5EPugDWRMsDFluv1fkEVK_wAO16FVP-_KK38Nvl94O_ovGq0qTHoahar9-yfv2HHVxX7EgxKcTVtLFgHhXn6a_fYN171H5752sS6bUe3Y1HP1a-JkH_Tzn7Rqm2CBDiQHKGz7AlRD2P5F8z0otU_YXYZTGj-ekPgYtSl0MVrKT0a_BDGtYavfDZH5uoORU3Rys043TCA" alt="Handcrafted ceremonial matcha and botanical beverage preparation in a sunlit café" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="7a277e41c5522c23===../../images/story_craft.jpg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">The ZoeBrew Philosophy</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                <span data-design-text-token="display-md">Beauty Meets Craftsmanship.</span>
+              </h2>
+            </div>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              <span data-design-text-token="body-lg">Zoe represents the beauty, creativity and expressive spirit behind our brand. Brew represents the craft, precision and passion that go into every creation. Together, they form ZoeBrew — a celebration of beautifully crafted beverages and the joy of discovering something new.</span>
+            </p>
+
+            <!-- Dual Brand Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+              <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-rose uppercase">ZOE — Beauty</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Botanical inspiration, color, warmth, hospitality, and expressive visual appeal.</p>
+              </div>
+              <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">BREW — Craft</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Skill, precision, quality ingredients, confidence, and substance in every pour.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Closing Call to Action -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section-lg">
+        <div class="rounded-xl bg-primary text-on-primary px-gutter-xl py-section-sm md:py-section-lg flex flex-col items-center text-center gap-gutter-lg">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container uppercase">Brewing Life.</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-primary max-w-2xl text-balance">
+            <span data-design-text-token="display-md">Life Is Better with Something Wonderful to Sip.</span>
+          </h2>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#world" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface text-primary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore The Menu</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Site Footer -->
+    <footer id="visit" class="bg-surface-container-high border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-baseline">
+              <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">Zoe</span><span data-design-text-token="title-lg" class="font-body font-semibold text-title-lg text-secondary tracking-tight">Brew</span>
+            </span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+              Brewing Life. A modern, non-alcoholic beverage house uniting beauty, botanicals, and craft.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Explore</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <a href="../home/Home.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Home</span></a>
+              <a href="../menu/OurMenu.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Menu</span></a>
+              <a href="../signature-creations/SignatureCreations.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Signature Creations</span></a>
+              <a href="../our-story/OurStory.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Our Story</span></a>
+              <a href="../visit-us/VisitUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Visit Us</span></a>
+              <a href="../contact/Contact.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Contact</span></a>
+            </div>
+          </div>
+
+          <div id="contact" class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Locations &amp; Inquiries</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Location details, opening hours, and partnership inquiries coming soon at ZoeBrew.com.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ZoeBrew.com · Brewing Life.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">100% Non-Alcoholic Modern Beverage House</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!toggle || !drawer) return;
+      toggle.addEventListener('click', function () {
+        const isOpen = !drawer.hasAttribute('hidden');
+        if (isOpen) {
+          drawer.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        } else {
+          drawer.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

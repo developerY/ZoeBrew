@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu — ZoeBrew | Brewing Life.</title>
+  <meta name="description" content="Browse the full ZoeBrew beverage and light bites menu: coffee, matcha, boba, kombucha, smoothies, botanical infusions, sparkling refreshers, and non-alcoholic mocktails.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b0c76ab584f00aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#012D1D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B4332',
+        'on-primary-container': '#C1ECD4',
+        'secondary': '#296483',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E7FF',
+        'on-secondary-container': '#001E2D',
+        'tertiary': '#6A260F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBD0',
+        'on-tertiary-container': '#3A0A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FEF9EE',
+        'on-background': '#1D1C15',
+        'surface': '#FEF9EE',
+        'surface-dim': '#DEDACF',
+        'surface-bright': '#FEF9EE',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3E8',
+        'surface-container': '#F2EDE2',
+        'surface-container-high': '#EDE8DD',
+        'surface-container-highest': '#E7E2D7',
+        'on-surface': '#1D1C15',
+        'surface-variant': '#DDE4DE',
+        'on-surface-variant': '#414844',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'inverse-surface': '#323029',
+        'inverse-on-surface': '#F5F0E5',
+        'inverse-primary': '#A5D0B9',
+        'sage': '#2C4D3B',
+        'on-sage': '#FFFFFF',
+        'sage-container': '#D4FAE0',
+        'on-sage-container': '#002112',
+        'rose': '#8E4A53',
+        'on-rose': '#FFFFFF',
+        'rose-container': '#FFECED',
+        'on-rose-container': '#3A0813',
+        'lavender': '#4D4065',
+        'on-lavender': '#FFFFFF',
+        'lavender-container': '#EBDCFF',
+        'on-lavender-container': '#211537',
+        'citrus': '#7C5800',
+        'on-citrus': '#FFFFFF',
+        'citrus-container': '#FFDEA7',
+        'on-citrus-container': '#271900',
+        'copper': '#8C4F23',
+        'on-copper': '#FFFFFF',
+        'copper-container': '#FFDBC7',
+        'on-copper-container': '#311300',
+        'gold': '#7B5902',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDEA4',
+        'on-gold-container': '#261900',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Persistent Site Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.25"></circle>
+            <path d="M18 7C14 12 12 16.5 12 20.5C12 24.09 14.69 27 18 27C21.31 27 24 24.09 24 20.5C24 16.5 22 12 18 7Z" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M18 11V27M18 18L22 15M18 21L14 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+          </svg>
+          <span class="inline-flex items-baseline">
+            <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">Zoe</span><span data-design-text-token="title-lg" class="font-body font-semibold text-title-lg text-secondary tracking-tight">Brew</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../menu/OurMenu.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-gutter-xs" aria-current="page"><span data-design-text-token="label-lg">Menu</span></a>
+          <a href="../signature-creations/SignatureCreations.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Signature Creations</span></a>
+          <a href="../our-story/OurStory.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Our Story</span></a>
+          <a href="../visit-us/VisitUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Visit Us</span></a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change"><span data-design-text-token="label-lg">Contact</span></a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../menu/OurMenu.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Menu</span>
+          </a>
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low">
+        <nav aria-label="Mobile navigation" class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../menu/OurMenu.html" class="font-label text-label-lg text-primary py-gutter-xs" aria-current="page"><span data-design-text-token="label-lg">Menu</span></a>
+          <a href="../signature-creations/SignatureCreations.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Signature Creations</span></a>
+          <a href="../our-story/OurStory.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Our Story</span></a>
+          <a href="../visit-us/VisitUs.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Visit Us</span></a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Contact</span></a>
+          <a href="../menu/OurMenu.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary mt-gutter-xs"><span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Menu</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-gutter-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">Brewing Life · Complete Menu</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
+              <span data-design-text-token="display-lg">Our Menu.</span>
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              <span data-design-text-token="body-lg">Every drink is crafted to order and 100% non-alcoholic. Browse our house recipes, botanical ingredients, dietary notes, and pricing below.</span>
+            </p>
+          </div>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-sage-container text-on-sage-container self-start lg:self-auto">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">100% Non-Alcoholic · Made to Order</span>
+          </span>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter menu by category">
+          <button type="button" data-filter="all" aria-pressed="true" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Offerings</span>
+          </button>
+          <button type="button" data-filter="coffee" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Coffee</span>
+          </button>
+          <button type="button" data-filter="matcha" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Tea &amp; Matcha</span>
+          </button>
+          <button type="button" data-filter="boba" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Boba</span>
+          </button>
+          <button type="button" data-filter="kombucha" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Kombucha</span>
+          </button>
+          <button type="button" data-filter="smoothies" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Smoothies</span>
+          </button>
+          <button type="button" data-filter="botanical" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Botanical</span>
+          </button>
+          <button type="button" data-filter="refreshers" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Refreshers</span>
+          </button>
+          <button type="button" data-filter="mocktails" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Mocktails</span>
+          </button>
+          <button type="button" data-filter="food" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Food</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Menu Product Grid -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section-lg">
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- 1A. Creative Coffee: Copper Crema Cold Brew -->
+          <article data-category="coffee" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_BXyfRKkIHEB_lzYEsU4vdxFutfEov_Snqysc65YPIp9sb0JKswikK54fFg2rgNFCpRa-aKVRV9JudleTDonsXhjGGowZqKjWQysY4mNgCo5D_HyBx4vcS4vdt4SRiBalG5xCMFI2Pe9vMJdtYVRbf3qN2NDOqwaTuQyX3dgY-cCMilybYShByJsOTRvEzmSi7e2zlyFCxRDJ8maxCUX-Z0pSZQTqr1YqXs_HE-dvYEnjttI" alt="Copper Crema Cold Brew" class="w-full h-full object-cover" data-stitch-original-src="7672840f8e7db7d3===../../images/cat_coffee.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-copper uppercase">Creative Coffee</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Copper Crema Cold Brew</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.75</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">18-hour single-origin cold brew crowned with cardamom-kissed oat microfoam and raw turbinado.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Nut-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 1B. Creative Coffee: Honey Lavender Flat White -->
+          <article data-category="coffee" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_BXyfRKkIHEB_lzYEsU4vdxFutfEov_Snqysc65YPIp9sb0JKswikK54fFg2rgNFCpRa-aKVRV9JudleTDonsXhjGGowZqKjWQysY4mNgCo5D_HyBx4vcS4vdt4SRiBalG5xCMFI2Pe9vMJdtYVRbf3qN2NDOqwaTuQyX3dgY-cCMilybYShByJsOTRvEzmSi7e2zlyFCxRDJ8maxCUX-Z0pSZQTqr1YqXs_HE-dvYEnjttI" alt="Honey Lavender Flat White" class="w-full h-full object-cover" data-stitch-original-src="7672840f8e7db7d3===../../images/cat_coffee.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-copper uppercase">Creative Coffee</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Honey Lavender Flat White</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$6.00</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Double ristretto espresso folded into velvety steamed milk with wildflower honey and culinary lavender.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">12 oz · Hot or Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Contains Dairy · GF</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2A. Tea & Matcha: Velvet Oat Matcha -->
+          <article data-category="matcha" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA161GxfaZuSvW8B1d-zL9Qw7tC_3Qegz54EA_jBFsNipBAVUHOOdK4dBIZMgu1B3UEcSBwxPu-eBfRRyS3FMuxulk7ewACatmJWgOPOjJd8-155D-MwQWSIcfijaLatqmhqj-lWvVJxiOiJZMhzsNlXHQvYdVAUJqn__ATSa-cOOXLTNWMh8MJS0O-Duw8mz7lRTdHklwFETCG-g6rL58FLg6h4dnRQcSqgDMVWcW7145BY9I" alt="Velvet Oat Matcha" class="w-full h-full object-cover" data-stitch-original-src="92556521b030f975===../../images/cat_matcha.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sage uppercase">Tea &amp; Matcha</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Velvet Oat Matcha</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$6.25</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">First-harvest Uji ceremonial matcha hand-whisked with bamboo chasen over oat milk and Madagascar vanilla.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Hot or Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Soy-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2B. Tea & Matcha: Yuzu Blossom Green Tea -->
+          <article data-category="matcha" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA161GxfaZuSvW8B1d-zL9Qw7tC_3Qegz54EA_jBFsNipBAVUHOOdK4dBIZMgu1B3UEcSBwxPu-eBfRRyS3FMuxulk7ewACatmJWgOPOjJd8-155D-MwQWSIcfijaLatqmhqj-lWvVJxiOiJZMhzsNlXHQvYdVAUJqn__ATSa-cOOXLTNWMh8MJS0O-Duw8mz7lRTdHklwFETCG-g6rL58FLg6h4dnRQcSqgDMVWcW7145BY9I" alt="Yuzu Blossom Green Tea" class="w-full h-full object-cover" data-stitch-original-src="92556521b030f975===../../images/cat_matcha.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sage uppercase">Tea &amp; Matcha</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Yuzu Blossom Green Tea</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.50</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Cold-brewed sencha green tea layered with bright Japanese yuzu juice, white peach nectar, and fresh mint.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Low Sugar</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3A. Boba Tea: Brown Sugar Tiger Boba -->
+          <article data-category="boba" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOpC5SXZvx9T-AKZ1dX60QPsDfINXZrFkthZxwVnF6kuP6tUrPWUMSJUVWAzDBarW-M4MmsaLRxOTvymc4ucZNkTBdwBxJ5dJW74TZ6VClHV2NO6lIlPdmwK4dWcNvnWaiQnsUxYgCoJmM1oSoJ81xSak9m8uxy4HWhAVZLyvLb3YtLLPpflNgpebmtGirLXYt0H6xdWW_GWom4cDaAx8xYr27euOsXV-Ef53bkupcNa0Q" alt="Brown Sugar Tiger Boba" class="w-full h-full object-cover" data-stitch-original-src="c606bb9b0f954ad4===../../images/cat_boba.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-copper uppercase">Boba Tea</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Brown Sugar Tiger Boba</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$6.50</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Warm Okinawa brown sugar tapioca pearls swirled with roasted oolong milk tea and torched cream cap.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Contains Dairy</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3B. Boba Tea: Lychee Rose Popping Boba -->
+          <article data-category="boba" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOpC5SXZvx9T-AKZ1dX60QPsDfINXZrFkthZxwVnF6kuP6tUrPWUMSJUVWAzDBarW-M4MmsaLRxOTvymc4ucZNkTBdwBxJ5dJW74TZ6VClHV2NO6lIlPdmwK4dWcNvnWaiQnsUxYgCoJmM1oSoJ81xSak9m8uxy4HWhAVZLyvLb3YtLLPpflNgpebmtGirLXYt0H6xdWW_GWom4cDaAx8xYr27euOsXV-Ef53bkupcNa0Q" alt="Lychee Rose Popping Boba" class="w-full h-full object-cover" data-stitch-original-src="c606bb9b0f954ad4===../../images/cat_boba.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-copper uppercase">Boba Tea</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Lychee Rose Popping Boba</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$6.25</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Chilled jasmine green tea shaken with white lychee puree, rosewater mist, and juicy lychee popping pearls.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Dairy-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4A. Kombucha: Orchard Berry Kombucha -->
+          <article data-category="kombucha" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr54Tx9GcMQ9d8-kc9Ms976m5235_Luu8fkB5FooIPrA6WDmd3xXgyc25cbsj6y0HfVckKeSMxfwyogBCw2xKTZAILPbqYfslGdq30Qzv4KztEUx1jFzzlj2kaScc1AN5s1H9xCUbRor-iteBq58eN2_xRipB5jSFlEeVhUFkyl2s49OlLm1njrNn3Sq2XchKRFoVvfNcGn1QCjnv7nrmLJ6VEBotw4E7my5D-iMUfkKMkxLTrbA" alt="Orchard Berry Kombucha" class="w-full h-full object-cover" data-stitch-original-src="6a7e244b02b4c2b8===../../images/cat_kombucha.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-rose uppercase">Kombucha</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Orchard Berry Kombucha</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.75</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Small-batch fermented black tea cultured with crushed blackberry, tart raspberry, and fresh ginger root.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Sparkling</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Live Cultures</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4B. Kombucha: Meyer Lemon & Thyme Booch -->
+          <article data-category="kombucha" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr54Tx9GcMQ9d8-kc9Ms976m5235_Luu8fkB5FooIPrA6WDmd3xXgyc25cbsj6y0HfVckKeSMxfwyogBCw2xKTZAILPbqYfslGdq30Qzv4KztEUx1jFzzlj2kaScc1AN5s1H9xCUbRor-iteBq58eN2_xRipB5jSFlEeVhUFkyl2s49OlLm1njrNn3Sq2XchKRFoVvfNcGn1QCjnv7nrmLJ6VEBotw4E7my5D-iMUfkKMkxLTrbA" alt="Meyer Lemon and Thyme Kombucha" class="w-full h-full object-cover" data-stitch-original-src="6a7e244b02b4c2b8===../../images/cat_kombucha.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-rose uppercase">Kombucha</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Meyer Lemon &amp; Thyme Booch</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.75</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Crisp green-tea kombucha infused with cold-pressed Meyer lemon, garden thyme, and raw blue agave.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Sparkling</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Gluten-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5A. Smoothies: Golden Mango & Passionfruit -->
+          <article data-category="smoothies" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_MUYX7k7aIjTrpb2oYulgMG3gp2XqMyYaNJygbvgbSqfvvd3V7Hlv_ft3Nv2ANKZYo9WRVl8Cj0DgexQjvyClSd_u_X682d68SC01Xge0qeeDHxKThiV3WFQb92KMXtuMAsF9eKmIe-laIocFKZvRUd8vyrjhIaZF1LmBUmiJ0NPgPFNeNSXZjw8BaPQ3e0HfMiqdoItYB2szkANMgJtVLAgG6IXiYSiLHeCD3NO962phTaMHN08" alt="Golden Mango and Passionfruit Smoothie" class="w-full h-full object-cover" data-stitch-original-src="c23e5362d72c4bd5===../../images/cat_smoothies.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-citrus uppercase">Smoothies</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Golden Mango &amp; Passionfruit</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$7.25</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Alphonso mango, tart passionfruit pulp, coconut cream, fresh turmeric root, and lime zest blended smooth.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Blended</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Dairy-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5B. Smoothies: Wild Berry & Hibiscus Cloud -->
+          <article data-category="smoothies" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_MUYX7k7aIjTrpb2oYulgMG3gp2XqMyYaNJygbvgbSqfvvd3V7Hlv_ft3Nv2ANKZYo9WRVl8Cj0DgexQjvyClSd_u_X682d68SC01Xge0qeeDHxKThiV3WFQb92KMXtuMAsF9eKmIe-laIocFKZvRUd8vyrjhIaZF1LmBUmiJ0NPgPFNeNSXZjw8BaPQ3e0HfMiqdoItYB2szkANMgJtVLAgG6IXiYSiLHeCD3NO962phTaMHN08" alt="Wild Berry and Hibiscus Cloud Smoothie" class="w-full h-full object-cover" data-stitch-original-src="c23e5362d72c4bd5===../../images/cat_smoothies.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-citrus uppercase">Smoothies</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Wild Berry &amp; Hibiscus Cloud</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$7.25</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Organic blueberries, strawberries, banana, steeped hibiscus tea, and whipped Greek yogurt swirl.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Blended</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Contains Dairy · GF</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6A. Botanical: Garden Rose & Cardamom Mist -->
+          <article data-category="botanical" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFGMQP7OTVnezmWCSFGdT6jicCw3GIborp1P7NcHR9pNqySqroEnoxvG7qn7K29SplWs1Q9kwRuzqHXhlzZ__T-kyx1SOuuMzHKykjTT3WQkD7m5aaaCrF5WYzrmwEliyg1JJRif8DJy3cOAb-AidV21lPLiZBKNwYT_3jQOLmOaqRORm_dBUCB2INFnJXP82vV31A3xNKXC9ckndxy3HXbsCQmshDP9BIZKzBh3cfY3kAJUY8Vo-5" alt="Garden Rose and Cardamom Mist" class="w-full h-full object-cover" data-stitch-original-src="a682b6cb9ae5be14===../../images/cat_botanical.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-lavender uppercase">Botanical</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Garden Rose &amp; Cardamom Mist</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$6.00</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Chilled Damascus rosewater, crushed green cardamom, butterfly pea flower tea, and sparkling spring water.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Caffeine-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6B. Botanical: Elderflower & Mint Infusion -->
+          <article data-category="botanical" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFGMQP7OTVnezmWCSFGdT6jicCw3GIborp1P7NcHR9pNqySqroEnoxvG7qn7K29SplWs1Q9kwRuzqHXhlzZ__T-kyx1SOuuMzHKykjTT3WQkD7m5aaaCrF5WYzrmwEliyg1JJRif8DJy3cOAb-AidV21lPLiZBKNwYT_3jQOLmOaqRORm_dBUCB2INFnJXP82vV31A3xNKXC9ckndxy3HXbsCQmshDP9BIZKzBh3cfY3kAJUY8Vo-5" alt="Elderflower and Mint Infusion" class="w-full h-full object-cover" data-stitch-original-src="a682b6cb9ae5be14===../../images/cat_botanical.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-lavender uppercase">Botanical</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Elderflower &amp; Mint Infusion</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.75</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Crisp elderflower cordial steeped with muddled garden mint, cucumber ribbon, and silver-needle white tea.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Iced</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Low Caffeine</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7A. Refreshers: Strawberry Basil Lemonade -->
+          <article data-category="refreshers" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1UjZo-053TrrBueh629_OaF7p99CnCjcAwbMrDqLqF0anfOYQIac2ldA6jmDkvY99FN_Fi1jPMrk-48FXUVQEKfh6Vwfsn-I_nx0r5OW16ktA24ElVlEfKifd2wg6VtvSnqtQ4--UVsqB1sAV8PWSDfCqAG2HRowaPxwnZyvvwsrAg_jeTEVAdV69OQUrbGj6lC8SrjzH28R-V_-T7HbXWo7O_oQ5EHceniqZjxZqq1rU-UplgV2vBw" alt="Strawberry Basil Lemonade" class="w-full h-full object-cover" data-stitch-original-src="314b8f1bebfede52===../../images/cat_refreshers.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase">Refreshers</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Strawberry Basil Lemonade</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.25</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Fresh-pressed Eureka lemon juice shaken with macerated strawberries, sweet garden basil, and cane sugar.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Still or Sparkling</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Caffeine-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7B. Refreshers: Blood Orange & Rosemary Fizz -->
+          <article data-category="refreshers" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1UjZo-053TrrBueh629_OaF7p99CnCjcAwbMrDqLqF0anfOYQIac2ldA6jmDkvY99FN_Fi1jPMrk-48FXUVQEKfh6Vwfsn-I_nx0r5OW16ktA24ElVlEfKifd2wg6VtvSnqtQ4--UVsqB1sAV8PWSDfCqAG2HRowaPxwnZyvvwsrAg_jeTEVAdV69OQUrbGj6lC8SrjzH28R-V_-T7HbXWo7O_oQ5EHceniqZjxZqq1rU-UplgV2vBw" alt="Blood Orange and Rosemary Fizz" class="w-full h-full object-cover" data-stitch-original-src="314b8f1bebfede52===../../images/cat_refreshers.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase">Refreshers</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Blood Orange &amp; Rosemary Fizz</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.50</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Cold-pressed Sicilian blood orange, charred rosemary sprig, and crisp mineral fizz over pebble ice.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">16 oz · Sparkling</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vegan · Caffeine-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8A. Mocktails: Hibiscus Coastal Spritz -->
+          <article data-category="mocktails" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzv-ksxo-_4FGLCXkNPs1uVOzQnfkCIucVkhQalmtWPezmSObMTuMpnKu3dimXsKqKHD8caoIz7vLskJ0I08R2DVk7vZ5NAOMHhpXZZGI7FqdNwfJIDrFUFKQg58CBq0tXLUhsimGtsyiBw4JmncARtAoYMbc85BF8LcyyjHQVTcliwVqfL8NHZ2TgXWQ0U7QC3b1btxz8vFILz91j_mp8LF_ooFAcyTJwL6AnYG8v-Wckwl_H5dc" alt="Hibiscus Coastal Spritz" class="w-full h-full object-cover" data-stitch-original-src="05bdc6333e86a02f===../../images/cat_mocktails.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-rose uppercase">100% Non-Alcoholic · Mocktail</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Hibiscus Coastal Spritz</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$7.50</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Sun-steeped hibiscus petals, zero-proof botanical distillate, pink grapefruit, and sea-salt rim.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">12 oz · Zero-Proof</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Vegan · Caffeine-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8B. Mocktails: Smoked Pineapple & Jalapeño Mule -->
+          <article data-category="mocktails" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzv-ksxo-_4FGLCXkNPs1uVOzQnfkCIucVkhQalmtWPezmSObMTuMpnKu3dimXsKqKHD8caoIz7vLskJ0I08R2DVk7vZ5NAOMHhpXZZGI7FqdNwfJIDrFUFKQg58CBq0tXLUhsimGtsyiBw4JmncARtAoYMbc85BF8LcyyjHQVTcliwVqfL8NHZ2TgXWQ0U7QC3b1btxz8vFILz91j_mp8LF_ooFAcyTJwL6AnYG8v-Wckwl_H5dc" alt="Smoked Pineapple and Jalapeno Mule" class="w-full h-full object-cover" data-stitch-original-src="05bdc6333e86a02f===../../images/cat_mocktails.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-rose uppercase">100% Non-Alcoholic · Mocktail</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Smoked Pineapple Mule</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$7.75</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Charred pineapple juice, house-brewed ginger beer, fresh lime, and muddled jalapeño over crushed ice.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">12 oz · Zero-Proof</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Vegan · Caffeine-Free</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9A. Food: Matcha & Black Sesame Croissant -->
+          <article data-category="food" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrYHFahSkJwqvhFl9I9aLmSIYRbwPnuR1N5Lx1n-plGiKr1avneF2zVvfExEY5JrC9O0Mk5OTcYQS-6cefz1pFqDaanCIlXymcqbMjtQS-GWhrlV5qQhqEOrPNssRKYLVWThAHVHOjhTvgH64TbhOgMe1WiSatUFeHjnfE0mpJ_zlW22HoAAOB-g-k0KXZluINDx8Atciq-Tg_xX4mkOzT3iEv2_aCGPb6Q1QDg3GyAvxpgNYG7w" alt="Matcha and Black Sesame Croissant" class="w-full h-full object-cover" data-stitch-original-src="d7e8eaba03300d07===../../images/cat_pastries.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold uppercase">Pastries &amp; Bites</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Matcha Black Sesame Croissant</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$5.25</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Twice-baked French butter croissant filled with Uji matcha frangipane and toasted black sesame glaze.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Baked Daily</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Wheat, Dairy, Sesame</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9B. Food: Rosewater & Pistachio Macaron Trio -->
+          <article data-category="food" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="menu-item h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrYHFahSkJwqvhFl9I9aLmSIYRbwPnuR1N5Lx1n-plGiKr1avneF2zVvfExEY5JrC9O0Mk5OTcYQS-6cefz1pFqDaanCIlXymcqbMjtQS-GWhrlV5qQhqEOrPNssRKYLVWThAHVHOjhTvgH64TbhOgMe1WiSatUFeHjnfE0mpJ_zlW22HoAAOB-g-k0KXZluINDx8Atciq-Tg_xX4mkOzT3iEv2_aCGPb6Q1QDg3GyAvxpgNYG7w" alt="Rosewater and Pistachio Macaron Trio" class="w-full h-full object-cover" data-stitch-original-src="d7e8eaba03300d07===../../images/cat_pastries.jpg">
+            </div>
+            <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-gold uppercase">Pastries &amp; Bites</span>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Rose &amp; Pistachio Macarons</h2>
+                  <span data-design-text-token="title-md" class="font-label text-title-md font-semibold text-primary tabular-nums shrink-0">$6.50</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Three almond-meringue shells filled with Damascus rose buttercream and crushed Bronte pistachios.</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3 Pieces · GF</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Tree Nuts, Dairy, Eggs</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Site Footer -->
+    <footer class="bg-surface-container-high border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-baseline">
+              <span data-design-text-token="headline-md" class="font-display italic text-headline-md text-primary">Zoe</span><span data-design-text-token="title-lg" class="font-body font-semibold text-title-lg text-secondary tracking-tight">Brew</span>
+            </span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+              Brewing Life. A modern, non-alcoholic beverage house uniting beauty, botanicals, and craft.
+            </p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Explore</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <a href="../home/Home.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Home</span></a>
+              <a href="../menu/OurMenu.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Menu</span></a>
+              <a href="../signature-creations/SignatureCreations.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Signature Creations</span></a>
+              <a href="../our-story/OurStory.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Our Story</span></a>
+              <a href="../visit-us/VisitUs.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Visit Us</span></a>
+              <a href="../contact/Contact.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Contact</span></a>
+            </div>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Locations &amp; Inquiries</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Location details, opening hours, and partnership inquiries coming soon at ZoeBrew.com.
+            </p>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ZoeBrew.com · Brewing Life.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">100% Non-Alcoholic Modern Beverage House</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = !drawer.hasAttribute('hidden');
+          drawer.toggleAttribute('hidden', isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const chips = document.querySelectorAll('.filter-chip');
+      const items = document.querySelectorAll('.menu-item');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            if (active) {
+              c.className = 'filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary transition-colors duration-state-change';
+            } else {
+              c.className = 'filter-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change';
+            }
+          });
+          items.forEach(function (item) {
+            const cat = item.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

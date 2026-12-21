@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Us — ZoeBrew | Mobile</title>
+  <meta name="description" content="Visit ZoeBrew — The Modern Beverage House. Multi-location-ready directory for hours, directions, and flagship house details.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b0c76ab584f00aae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#012D1D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B4332',
+        'on-primary-container': '#C1ECD4',
+        'secondary': '#296483',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E7FF',
+        'on-secondary-container': '#001E2D',
+        'tertiary': '#6A260F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBD0',
+        'on-tertiary-container': '#3A0A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#FEF9EE',
+        'on-background': '#1D1C15',
+        'surface': '#FEF9EE',
+        'surface-dim': '#DEDACF',
+        'surface-bright': '#FEF9EE',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3E8',
+        'surface-container': '#F2EDE2',
+        'surface-container-high': '#EDE8DD',
+        'surface-container-highest': '#E7E2D7',
+        'on-surface': '#1D1C15',
+        'surface-variant': '#DDE4DE',
+        'on-surface-variant': '#414844',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'inverse-surface': '#323029',
+        'inverse-on-surface': '#F5F0E5',
+        'inverse-primary': '#A5D0B9',
+        'sage': '#2C4D3B',
+        'on-sage': '#FFFFFF',
+        'sage-container': '#D4FAE0',
+        'on-sage-container': '#002112',
+        'rose': '#8E4A53',
+        'on-rose': '#FFFFFF',
+        'rose-container': '#FFECED',
+        'on-rose-container': '#3A0813',
+        'lavender': '#4D4065',
+        'on-lavender': '#FFFFFF',
+        'lavender-container': '#EBDCFF',
+        'on-lavender-container': '#211537',
+        'citrus': '#7C5800',
+        'on-citrus': '#FFFFFF',
+        'citrus-container': '#FFDEA7',
+        'on-citrus-container': '#271900',
+        'copper': '#8C4F23',
+        'on-copper': '#FFFFFF',
+        'copper-container': '#FFDBC7',
+        'on-copper-container': '#311300',
+        'gold': '#7B5902',
+        'on-gold': '#FFFFFF',
+        'gold-container': '#FFDEA4',
+        'on-gold-container': '#261900',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Persistent Mobile Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
+          <svg class="w-7 h-7 text-primary shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.25"></circle>
+            <path d="M18 7C14 12 12 16.5 12 20.5C12 24.09 14.69 27 18 27C21.31 27 24 24.09 24 20.5C24 16.5 22 12 18 7Z" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="M18 11V27M18 18L22 15M18 21L14 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+          </svg>
+          <span class="inline-flex items-baseline">
+            <span data-design-text-token="headline-sm" class="font-display italic text-headline-sm text-primary">Zoe</span><span data-design-text-token="title-md" class="font-body font-semibold text-title-md text-secondary tracking-tight">Brew</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../menu-mobile/OurMenuMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+          </a>
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="border-t border-outline-variant bg-surface-container-low">
+        <nav aria-label="Mobile navigation" class="px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+          <a href="../home-mobile/HomeMobile.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Home</span></a>
+          <a href="../menu-mobile/OurMenuMobile.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Menu</span></a>
+          <a href="../signature-creations-mobile/SignatureCreationsMobile.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Signature Creations</span></a>
+          <a href="../our-story-mobile/OurStoryMobile.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Our Story</span></a>
+          <a href="../visit-us-mobile/VisitUsMobile.html" class="font-label text-label-lg text-primary py-gutter-xs" aria-current="page"><span data-design-text-token="label-lg">Visit Us</span></a>
+          <a href="../contact-mobile/ContactMobile.html" class="font-label text-label-lg text-on-surface-variant py-gutter-xs"><span data-design-text-token="label-lg">Contact</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Architectural Hero -->
+      <section class="px-gutter-md pt-gutter-lg pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">Brewing Life · Locations</span>
+          <h1 class="font-display text-display-lg-mobile text-primary text-balance">
+            <span data-design-text-token="display-lg-mobile">Visit Us.</span>
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            <span data-design-text-token="body-md">Step into a sunlit, welcoming beverage house designed for discovery. Address and opening hours will update here as our flagship opens.</span>
+          </p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1KAm7BXypDhWgmJZdH-2mca8_dnWpwbr03toPYT49woos-7JtcHHLrqcpFd7NvGIBAPXbWkNM8MYsorph4VXSR0VPiY3MGkhVpaQ4TDyix_i6pHttAAWsuCN0m61hOMQG3k9iNj67cyO_96yori7BmocCpjCZvhfxT9zBtBmZvhau0B0JrXbAYKN6EbZninr-MbNCfaGSdfbCcQDSsEPB_Dr03vUb-KWa606fkvv8uXHnjO9xOzDJqQ" alt="Sunlit modern ZoeBrew beverage house interior" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="43fc5e44ec7ae678===../../images/visit_interior.jpg">
+        </div>
+      </section>
+
+      <!-- Flagship Location Card + Map Placeholder -->
+      <section class="px-gutter-md pb-section-sm">
+        <div class="flex flex-col gap-gutter-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Flagship House · Placeholder</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ZoeBrew Flagship</h2>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">location_on</span>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Business Address</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Address to be announced</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">schedule</span>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Opening Hours</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Hours to be announced</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">call</span>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Phone</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Phone number to be announced</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">mail</span>
+                <div>
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Email</dt>
+                  <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Email placeholder (ZoeBrew.com)</dd>
+                </div>
+              </div>
+            </dl>
+
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+              <a href="../contact-mobile/ContactMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Inquire With Us</span>
+              </a>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Social Channels · Coming Soon</span>
+            </footer>
+          </article>
+
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">Map &amp; Directions</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Interactive Map Placeholder</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Once our first location address is confirmed, an interactive map and turn-by-turn directions will appear here.
+              </p>
+            </div>
+            <div class="py-gutter-xl rounded-lg bg-surface-container border border-outline-variant flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
+              <span class="material-symbols-outlined text-display-md-mobile text-secondary" aria-hidden="true">map</span>
+              <span data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Map Embed Ready</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Multi-location selector ready for launch</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Mobile Footer -->
+    <footer class="bg-surface-container-high border-t border-outline-variant px-gutter-md py-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-baseline">
+            <span data-design-text-token="headline-sm" class="font-display italic text-headline-sm text-primary">Zoe</span><span data-design-text-token="title-md" class="font-body font-semibold text-title-md text-secondary tracking-tight">Brew</span>
+          </span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Brewing Life. A modern, non-alcoholic beverage house uniting beauty, botanicals, and craft.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm py-gutter-md border-y border-outline-variant">
+          <a href="../home-mobile/HomeMobile.html" class="font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Home</span></a>
+          <a href="../menu-mobile/OurMenuMobile.html" class="font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Menu</span></a>
+          <a href="../signature-creations-mobile/SignatureCreationsMobile.html" class="font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Signature Creations</span></a>
+          <a href="../our-story-mobile/OurStoryMobile.html" class="font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Our Story</span></a>
+          <a href="../visit-us-mobile/VisitUsMobile.html" class="font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Visit Us</span></a>
+          <a href="../contact-mobile/ContactMobile.html" class="font-body text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Contact</span></a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ZoeBrew.com · Brewing Life.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">100% Non-Alcoholic Modern Beverage House</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!toggle || !drawer) return;
+      toggle.addEventListener('click', function () {
+        const isOpen = !drawer.hasAttribute('hidden');
+        drawer.toggleAttribute('hidden', isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+    })();
+  </script>
+
+
+</body></html>
