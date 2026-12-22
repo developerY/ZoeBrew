@@ -10,9 +10,19 @@ import {RouterLink} from '@angular/router';
       <div class="max-w-7xl mx-auto px-page-margin py-section-sm">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
           <div class="md:col-span-5 flex flex-col gap-gutter-sm">
-            <a routerLink="/" class="inline-flex items-baseline w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md">
-              <span class="font-display italic text-headline-md text-primary">Zoe</span>
-              <span class="font-body font-semibold text-title-lg text-secondary tracking-tight">Brew</span>
+            <a
+              routerLink="/"
+              aria-label="ZoeBrew — Brewing Life. Home"
+              class="inline-flex items-center w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md"
+            >
+              <img
+                src="/assets/zoebrew-logo.png"
+                alt="ZoeBrew — Brewing Life."
+                width="316"
+                height="180"
+                referrerpolicy="no-referrer"
+                class="h-16 sm:h-20 w-auto object-contain"
+              />
             </a>
             <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
               Brewing Life. A modern, non-alcoholic beverage house uniting beauty, botanicals, and craft.

@@ -14,31 +14,22 @@ interface NavLinkItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <!-- Brand Wordmark -->
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm sm:py-3 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Logo -->
         <a
           routerLink="/"
           (click)="closeMenu()"
-          class="inline-flex items-center gap-gutter-sm shrink-0 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md"
+          aria-label="ZoeBrew — Brewing Life. Home"
+          class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md"
         >
-          <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.25"></circle>
-            <path
-              d="M18 7C14 12 12 16.5 12 20.5C12 24.09 14.69 27 18 27C21.31 27 24 24.09 24 20.5C24 16.5 22 12 18 7Z"
-              stroke="currentColor"
-              stroke-width="1.4"
-            ></path>
-            <path
-              d="M18 11V27M18 18L22 15M18 21L14 18"
-              stroke="currentColor"
-              stroke-width="1.25"
-              stroke-linecap="round"
-            ></path>
-          </svg>
-          <span class="inline-flex items-baseline">
-            <span class="font-display italic text-headline-md text-primary leading-none">Zoe</span>
-            <span class="font-body font-semibold text-title-lg text-secondary tracking-tight leading-none">Brew</span>
-          </span>
+          <img
+            src="/assets/zoebrew-logo.png"
+            alt="ZoeBrew — Brewing Life."
+            width="316"
+            height="180"
+            referrerpolicy="no-referrer"
+            class="h-11 sm:h-14 w-auto object-contain"
+          />
         </a>
 
         <!-- Desktop Navigation -->
