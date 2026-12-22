@@ -36,7 +36,8 @@ import {RouterLink} from '@angular/router';
               <a routerLink="/menu" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Menu</a>
               <a routerLink="/signature-creations" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Signature Creations</a>
               <a routerLink="/our-story" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Our Story</a>
-              <a routerLink="/visit-us" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Visit Us</a>
+              <a routerLink="/visit-us/cafe" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Visit Café</a>
+              <a routerLink="/visit-us/kiosk" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">24/7 Kiosk</a>
               <a routerLink="/contact" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Contact</a>
             </div>
           </div>

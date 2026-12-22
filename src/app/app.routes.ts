@@ -24,8 +24,18 @@ export const routes: Routes = [
   },
   {
     path: 'visit-us',
-    title: 'Visit Us — ZoeBrew | Brewing Life.',
+    redirectTo: 'visit-us/cafe',
+    pathMatch: 'full',
+  },
+  {
+    path: 'visit-us/cafe',
+    title: 'Visit Café — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/visit-us/visit-us').then((m) => m.VisitUs),
+  },
+  {
+    path: 'visit-us/kiosk',
+    title: '24/7 Automated Kiosk — ZoeBrew | Brewing Life.',
+    loadComponent: () => import('./pages/visit-us/kiosk').then((m) => m.Kiosk),
   },
   {
     path: 'contact',

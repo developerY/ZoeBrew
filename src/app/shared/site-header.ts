@@ -1,5 +1,7 @@
-import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
-import {RouterLink, RouterLinkActive} from '@angular/router';
+import {ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal} from '@angular/core';
+import {NavigationEnd, Router, RouterLink, RouterLinkActive} from '@angular/router';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {filter, map, startWith} from 'rxjs';
 import {MatIconModule} from '@angular/material/icon';
 
 interface NavLinkItem {
@@ -8,17 +10,28 @@ interface NavLinkItem {
   exact: boolean;
 }
 
+interface VisitSubLink {
+  label: string;
+  description: string;
+  path: string;
+  icon: string;
+}
+
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink, RouterLinkActive, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'closeAll()',
+    '(document:click)': 'onDocumentClick($event)',
+  },
   template: `
     <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm sm:py-3 flex items-center justify-between gap-gutter-lg">
         <!-- Brand Logo -->
         <a
           routerLink="/"
-          (click)="closeMenu()"
+          (click)="closeAll()"
           aria-label="ZoeBrew — Brewing Life. Home"
           class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-md"
         >
@@ -34,23 +47,87 @@ interface NavLinkItem {
 
         <!-- Desktop Navigation -->
         <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
-          @for (item of navLinks; track item.path) {
+          @for (item of primaryLinksBeforeVisit; track item.path) {
             <a
               [routerLink]="item.path"
               routerLinkActive="text-primary border-b-2 border-primary"
               [routerLinkActiveOptions]="{ exact: item.exact }"
+              (click)="closeAll()"
               class="font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-gutter-xs whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
             >
               {{ item.label }}
             </a>
           }
+
+          <!-- Visit Us Modern Dropdown -->
+          <div class="relative">
+            <button
+              type="button"
+              (click)="toggleVisitDropdown($event)"
+              [attr.aria-expanded]="visitOpen()"
+              aria-haspopup="menu"
+              aria-controls="desktop-visit-menu"
+              class="inline-flex items-center gap-1 font-label text-label-lg hover:text-primary border-b-2 pb-gutter-xs whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm transition-colors duration-150 ease-out"
+              [class]="
+                isVisitActive()
+                  ? 'text-primary border-primary'
+                  : 'text-on-surface-variant border-transparent'
+              "
+            >
+              <span>Visit Us</span>
+              <mat-icon class="text-body-md" aria-hidden="true">
+                {{ visitOpen() ? 'expand_less' : 'expand_more' }}
+              </mat-icon>
+            </button>
+
+            @if (visitOpen()) {
+              <div
+                id="desktop-visit-menu"
+                role="menu"
+                aria-label="Visit Us locations"
+                class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-80 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-md p-2 flex flex-col gap-1 z-50"
+              >
+                @for (sub of visitSubLinks; track sub.path) {
+                  <a
+                    [routerLink]="sub.path"
+                    role="menuitem"
+                    routerLinkActive="bg-surface-container-low text-primary"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="closeAll()"
+                    class="group flex items-start gap-gutter-sm p-3 rounded-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+                  >
+                    <span class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <mat-icon class="text-title-md" aria-hidden="true">{{ sub.icon }}</mat-icon>
+                    </span>
+                    <span class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-headline text-title-sm text-on-surface group-hover:text-primary transition-colors">
+                        {{ sub.label }}
+                      </span>
+                      <span class="font-body text-label-sm text-on-surface-variant leading-snug">
+                        {{ sub.description }}
+                      </span>
+                    </span>
+                  </a>
+                }
+              </div>
+            }
+          </div>
+
+          <a
+            routerLink="/contact"
+            routerLinkActive="text-primary border-b-2 border-primary"
+            (click)="closeAll()"
+            class="font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-gutter-xs whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
+          >
+            Contact
+          </a>
         </nav>
 
         <!-- Header Actions -->
         <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
           <a
             routerLink="/menu"
-            (click)="closeMenu()"
+            (click)="closeAll()"
             class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out"
           >
             <span class="font-label text-label-lg">Explore Menu</span>
@@ -58,7 +135,7 @@ interface NavLinkItem {
 
           <a
             routerLink="/menu"
-            (click)="closeMenu()"
+            (click)="closeAll()"
             class="sm:hidden inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary hover:bg-primary-container whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
           >
             <span class="font-label text-label-md">Menu</span>
@@ -80,21 +157,69 @@ interface NavLinkItem {
       <!-- Mobile Expandable Navigation Drawer -->
       @if (menuOpen()) {
         <div id="mobile-nav-drawer" class="lg:hidden border-t border-outline-variant bg-surface-container-low">
-          <nav aria-label="Mobile navigation" class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
-            @for (item of navLinks; track item.path) {
+          <nav aria-label="Mobile navigation" class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
+            @for (item of primaryLinksBeforeVisit; track item.path) {
               <a
                 [routerLink]="item.path"
                 routerLinkActive="text-primary font-semibold"
                 [routerLinkActiveOptions]="{ exact: item.exact }"
-                (click)="closeMenu()"
-                class="font-label text-label-lg text-on-surface-variant hover:text-primary py-gutter-xs transition-colors duration-150"
+                (click)="closeAll()"
+                class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-150"
               >
                 {{ item.label }}
               </a>
             }
+
+            <!-- Mobile Visit Us Group -->
+            <div class="py-2 border-y border-outline-variant flex flex-col gap-2">
+              <button
+                type="button"
+                (click)="toggleMobileVisit()"
+                [attr.aria-expanded]="mobileVisitOpen()"
+                class="w-full flex items-center justify-between font-label text-label-lg py-1 transition-colors"
+                [class]="isVisitActive() ? 'text-primary font-semibold' : 'text-on-surface'"
+              >
+                <span>Visit Us</span>
+                <mat-icon class="text-title-md text-on-surface-variant" aria-hidden="true">
+                  {{ mobileVisitOpen() ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </button>
+
+              @if (mobileVisitOpen()) {
+                <div class="flex flex-col gap-2 pl-2">
+                  @for (sub of visitSubLinks; track sub.path) {
+                    <a
+                      [routerLink]="sub.path"
+                      routerLinkActive="bg-surface-container-lowest border-primary text-primary"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      (click)="closeAll()"
+                      class="flex items-start gap-gutter-sm p-3 rounded-lg border border-outline-variant/70 bg-surface-container-lowest/70 hover:bg-surface-container-lowest transition-colors"
+                    >
+                      <mat-icon class="text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">
+                        {{ sub.icon }}
+                      </mat-icon>
+                      <span class="flex flex-col">
+                        <span class="font-headline text-title-sm text-on-surface">{{ sub.label }}</span>
+                        <span class="font-body text-label-sm text-on-surface-variant">{{ sub.description }}</span>
+                      </span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+
+            <a
+              routerLink="/contact"
+              routerLinkActive="text-primary font-semibold"
+              (click)="closeAll()"
+              class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 transition-colors duration-150"
+            >
+              Contact
+            </a>
+
             <a
               routerLink="/menu"
-              (click)="closeMenu()"
+              (click)="closeAll()"
               class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container mt-gutter-xs transition-colors duration-150"
             >
               <span class="font-label text-label-lg">Explore Menu</span>
@@ -106,22 +231,71 @@ interface NavLinkItem {
   `,
 })
 export class SiteHeader {
-  readonly menuOpen = signal(false);
+  private readonly router = inject(Router);
+  private readonly hostRef = inject(ElementRef<HTMLElement>);
 
-  readonly navLinks: NavLinkItem[] = [
-    { label: 'Home', path: '/', exact: true },
-    { label: 'Menu', path: '/menu', exact: false },
-    { label: 'Signature Creations', path: '/signature-creations', exact: false },
-    { label: 'Our Story', path: '/our-story', exact: false },
-    { label: 'Visit Us', path: '/visit-us', exact: false },
-    { label: 'Contact', path: '/contact', exact: false },
+  readonly menuOpen = signal(false);
+  readonly visitOpen = signal(false);
+  readonly mobileVisitOpen = signal(true);
+
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+      startWith(this.router.url),
+    ),
+    {initialValue: this.router.url},
+  );
+
+  readonly isVisitActive = computed(() => this.currentUrl().startsWith('/visit-us'));
+
+  readonly primaryLinksBeforeVisit: NavLinkItem[] = [
+    {label: 'Home', path: '/', exact: true},
+    {label: 'Menu', path: '/menu', exact: false},
+    {label: 'Signature Creations', path: '/signature-creations', exact: false},
+    {label: 'Our Story', path: '/our-story', exact: false},
+  ];
+
+  readonly visitSubLinks: VisitSubLink[] = [
+    {
+      label: 'Café',
+      description: 'Sunlit flagship beverage house & hospitality experience',
+      path: '/visit-us/cafe',
+      icon: 'storefront',
+    },
+    {
+      label: '24/7 Automated Kiosk',
+      description: 'Compact drive-through automated beverage destinations',
+      path: '/visit-us/kiosk',
+      icon: 'directions_car',
+    },
   ];
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
   }
 
-  closeMenu(): void {
+  toggleVisitDropdown(event: MouseEvent): void {
+    event.stopPropagation();
+    this.visitOpen.update((open) => !open);
+  }
+
+  toggleMobileVisit(): void {
+    this.mobileVisitOpen.update((open) => !open);
+  }
+
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.visitOpen()) {
+      return;
+    }
+    const target = event.target as Node | null;
+    if (target && !this.hostRef.nativeElement.contains(target)) {
+      this.visitOpen.set(false);
+    }
+  }
+
+  closeAll(): void {
     this.menuOpen.set(false);
+    this.visitOpen.set(false);
   }
 }
