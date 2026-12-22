@@ -264,7 +264,13 @@ export class SiteHeader {
       icon: 'storefront',
     },
     {
-      label: '24/7 Automated Kiosk',
+      label: 'Walk-Up Kiosk',
+      description: 'Cashierless self-service automated beverage kiosk',
+      path: '/visit-us/walk-up',
+      icon: 'touch_app',
+    },
+    {
+      label: '24/7 Drive-Through',
       description: 'Compact drive-through automated beverage destinations',
       path: '/visit-us/kiosk',
       icon: 'directions_car',

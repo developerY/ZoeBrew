@@ -64,10 +64,82 @@ export interface BusinessAdvantage {
   summary: string;
 }
 
+export interface HomeKioskOption {
+  id: OrderingChannelId;
+  eyebrow: string;
+  title: string;
+  icon: string;
+  accentTone: 'secondary' | 'copper';
+  summary: string;
+  steps: {number: string; text: string}[];
+}
+
+export interface HomeKioskTier {
+  id: KioskFormatId;
+  label: string;
+  accentTone: 'primary' | 'secondary' | 'copper';
+  description: string;
+}
+
 export const KIOSK_IMAGES = {
-  exteriorHero: '/src/assets/images/kiosk_exterior_hero_1797968745137.jpg',
+  exteriorHero: '/src/assets/images/kiosk_micro_drivethrough_1797970308858.jpg',
   automationInterior: '/src/assets/images/kiosk_automation_interior_1797968746757.jpg',
 } as const;
+
+export const HOME_KIOSK_OPTIONS: readonly HomeKioskOption[] = [
+  {
+    id: 'app',
+    eyebrow: 'Option A · Order Ahead',
+    title: 'ZoeBrew Mobile App',
+    icon: 'smartphone',
+    accentTone: 'secondary',
+    summary:
+      'Customize your drink before you arrive, pay in-app, and scan your QR or order code at the pickup window. Save favorites, earn rewards, and reorder in a few taps.',
+    steps: [
+      {number: '01', text: 'Select a nearby 24/7 ZoeBrew kiosk and browse the full menu.'},
+      {number: '02', text: 'Customize drink size, flavor, sweetness, milk, and toppings, then pay securely.'},
+      {number: '03', text: 'Drive up, scan your QR or order code, and collect from the automated window.'},
+    ],
+  },
+  {
+    id: 'kiosk',
+    eyebrow: 'Option B · Order On-Site',
+    title: 'Kiosk Touchscreen',
+    icon: 'touch_app',
+    accentTone: 'copper',
+    summary:
+      'Pull right up to the outdoor digital terminal. Large visual tiles, effortless customization, and contactless tap-to-pay get your order brewing in seconds.',
+    steps: [
+      {number: '01', text: 'Drive up to the illuminated outdoor touchscreen terminal.'},
+      {number: '02', text: 'Tap to select beverages and light bites, customize, and pay contactless.'},
+      {number: '03', text: 'Pull forward with your order number to pick up freshly crafted drinks.'},
+    ],
+  },
+];
+
+export const HOME_KIOSK_TIERS: readonly HomeKioskTier[] = [
+  {
+    id: 'express',
+    label: 'Express Kiosk',
+    accentTone: 'primary',
+    description:
+      'Ultra-compact footprint built for high-traffic corridors and rapid everyday coffee, matcha, and refresher runs.',
+  },
+  {
+    id: 'full',
+    label: 'Full Beverage Kiosk',
+    accentTone: 'secondary',
+    description:
+      'Expanded automated espresso, tea brewing, boba pearl dosing, matcha whisking, and portioned smoothie blending.',
+  },
+  {
+    id: 'flagship',
+    label: 'Flagship Automated Kiosk',
+    accentTone: 'copper',
+    description:
+      'Complete ZoeBrew menu including botanical mocktails, parallel multi-drink production, and dual pickup lanes.',
+  },
+];
 
 export const ORDERING_CHANNELS: readonly OrderingChannel[] = [
   {

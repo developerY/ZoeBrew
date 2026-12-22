@@ -94,12 +94,12 @@ import {
             <div class="flex-1 min-h-72 rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm aspect-[16/10] lg:aspect-auto">
               <app-editorial-image
                 [src]="kioskImages.exteriorHero"
-                alt="Architectural dusk view of a compact ZoeBrew 24/7 automated drive-through beverage kiosk in botanical green and brushed copper with a vehicle in the covered pickup lane"
+                alt="Architectural dusk view of an ultra-compact ZoeBrew 24/7 automated drive-through micro-kiosk in botanical green and brushed copper beside a sedan in the pickup lane"
                 loading="eager"
               />
             </div>
             <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm text-on-surface-variant">
-              <span>Architectural Concept · Compact Drive-Through Pavilion</span>
+              <span>Architectural Concept · Ultra-Compact Micro-Kiosk</span>
               <span class="text-secondary">Vehicle-Accessible Pickup Window</span>
             </div>
           </div>

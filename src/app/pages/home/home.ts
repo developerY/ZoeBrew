@@ -8,6 +8,11 @@ import {
   HOME_SIGNATURE_PREVIEW,
   ZOEBREW_IMAGES,
 } from '../../data/zoebrew-data';
+import {
+  HOME_KIOSK_OPTIONS,
+  HOME_KIOSK_TIERS,
+  KIOSK_IMAGES,
+} from '../../data/kiosk-data';
 
 @Component({
   selector: 'app-home',
@@ -107,6 +112,151 @@ import {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2b. 24/7 Automated Drive-Through Kiosk Feature -->
+      <section id="automated-kiosk" class="border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg flex flex-col gap-gutter-xl">
+          <!-- Top Split: Copy + Compact 1/4-Size Kiosk Photo -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sage-container text-on-sage-container">
+                <mat-icon class="text-label-lg" aria-hidden="true">schedule</mat-icon>
+                <span class="font-label text-label-md">Open 24/7 · Automated Drive-Through</span>
+              </span>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-secondary uppercase tracking-wider">
+                  The Modern Beverage House. Reimagined.
+                </span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                  Order by Phone or Touchscreen. Never Leave Your Car.
+                </h2>
+              </div>
+
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                ZoeBrew's ultra-compact, fully automated drive-through kiosks craft espresso, ceremonial
+                matcha, boba, smoothies, kombucha, and botanical mocktails around the clock—combining
+                house-crafted quality with effortless drive-up speed.
+              </p>
+
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+                <a
+                  routerLink="/visit-us/kiosk"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <mat-icon class="text-title-md" aria-hidden="true">directions_car</mat-icon>
+                  <span class="font-label text-label-lg">Explore Kiosk Locations</span>
+                </a>
+
+                <a
+                  routerLink="/menu"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-primary text-primary bg-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <span class="font-label text-label-lg">Preview Drive-Through Menu</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <div class="rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm aspect-[16/10]">
+                <app-editorial-image
+                  [src]="kioskImages.exteriorHero"
+                  alt="Ultra-compact ZoeBrew 24/7 automated drive-through micro-kiosk in botanical green and brushed copper beside a sedan in the pickup lane"
+                />
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">
+                  Early Morning Coffee · Midday Matcha · Late-Night Refreshers
+                </span>
+                <span class="font-label text-label-sm text-copper">
+                  Zero Dining Room · 100% Drive-Up
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Option A (Mobile App) & Option B (Kiosk Touchscreen) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            @for (option of kioskOptions; track option.id) {
+              <article class="rounded-2xl bg-surface-container-lowest border border-outline-variant p-gutter-lg md:p-gutter-xl shadow-xs flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-start justify-between gap-gutter-md">
+                    <div class="flex flex-col gap-1">
+                      <span
+                        class="font-label text-label-sm uppercase tracking-wider"
+                        [class]="option.accentTone === 'secondary' ? 'text-secondary' : 'text-copper'"
+                      >
+                        {{ option.eyebrow }}
+                      </span>
+                      <h3 class="font-headline text-headline-sm md:text-headline-md text-on-surface">
+                        {{ option.title }}
+                      </h3>
+                    </div>
+
+                    <span
+                      class="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
+                      [class]="
+                        option.accentTone === 'secondary'
+                          ? 'bg-secondary-container text-on-secondary-container'
+                          : 'bg-copper-container text-on-copper-container'
+                      "
+                      aria-hidden="true"
+                    >
+                      <mat-icon class="text-title-lg">{{ option.icon }}</mat-icon>
+                    </span>
+                  </div>
+
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    {{ option.summary }}
+                  </p>
+                </div>
+
+                <ol class="flex flex-col gap-2.5 pt-gutter-md border-t border-outline-variant/70">
+                  @for (step of option.steps; track step.number) {
+                    <li class="flex items-baseline gap-gutter-sm">
+                      <span
+                        class="font-label text-label-sm tabular-nums shrink-0"
+                        [class]="option.accentTone === 'secondary' ? 'text-secondary' : 'text-copper'"
+                      >
+                        {{ step.number }}
+                      </span>
+                      <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                        {{ step.text }}
+                      </span>
+                    </li>
+                  }
+                </ol>
+              </article>
+            }
+          </div>
+
+          <!-- Bottom Row: 3 Compact Kiosk Formats -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            @for (tier of kioskTiers; track tier.id) {
+              <a
+                routerLink="/visit-us/kiosk"
+                class="group rounded-2xl bg-surface-container-low border border-outline-variant hover:border-primary p-gutter-lg flex flex-col gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+              >
+                <span
+                  class="font-label text-label-sm uppercase tracking-wider"
+                  [class]="
+                    tier.accentTone === 'primary'
+                      ? 'text-primary'
+                      : tier.accentTone === 'secondary'
+                        ? 'text-secondary'
+                        : 'text-copper'
+                  "
+                >
+                  {{ tier.label }}
+                </span>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  {{ tier.description }}
+                </p>
+              </a>
+            }
           </div>
         </div>
       </section>
@@ -282,6 +432,9 @@ import {
 })
 export class Home {
   readonly images = ZOEBREW_IMAGES;
+  readonly kioskImages = KIOSK_IMAGES;
+  readonly kioskOptions = HOME_KIOSK_OPTIONS;
+  readonly kioskTiers = HOME_KIOSK_TIERS;
   readonly categories = BEVERAGE_CATEGORIES;
   readonly signaturePreview = HOME_SIGNATURE_PREVIEW;
   readonly accentClass = ACCENT_TEXT_CLASS;

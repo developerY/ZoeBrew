@@ -4,6 +4,8 @@ import {
   BUSINESS_ADVANTAGES,
   CENTRALIZED_OPERATIONS_METRICS,
   DAYPART_MOMENTS,
+  HOME_KIOSK_OPTIONS,
+  HOME_KIOSK_TIERS,
   KIOSK_BRAND_SWATCHES,
   KIOSK_FOOTPRINT_SYSTEMS,
   KIOSK_FORMATS,
@@ -48,4 +50,15 @@ test('kiosk systems, production categories, formats, operations, and advantages 
   assert.equal(getProductionCategory('mocktails').label, 'Mocktails');
   assert.equal(getKioskFormat('express').name, 'Express Kiosk');
   assert.equal(getKioskFormat('flagship').name, 'Flagship Automated Kiosk');
+});
+
+test('home kiosk feature showcase defines Option A, Option B, and three compact tiers', () => {
+  assert.equal(HOME_KIOSK_OPTIONS.length, 2);
+  assert.equal(HOME_KIOSK_OPTIONS[0].steps.length, 3);
+  assert.equal(HOME_KIOSK_OPTIONS[1].steps.length, 3);
+  assert.equal(HOME_KIOSK_TIERS.length, 3);
+  assert.deepEqual(
+    HOME_KIOSK_TIERS.map((tier) => tier.id),
+    ['express', 'full', 'flagship'],
+  );
 });

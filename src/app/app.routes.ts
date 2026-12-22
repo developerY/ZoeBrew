@@ -33,6 +33,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/visit-us/visit-us').then((m) => m.VisitUs),
   },
   {
+    path: 'visit-us/walk-up',
+    title: 'Automated Walk-Up Kiosk — ZoeBrew | Brewing Life.',
+    loadComponent: () => import('./pages/visit-us/walk-up').then((m) => m.WalkUp),
+  },
+  {
     path: 'visit-us/kiosk',
     title: '24/7 Automated Kiosk — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/visit-us/kiosk').then((m) => m.Kiosk),
