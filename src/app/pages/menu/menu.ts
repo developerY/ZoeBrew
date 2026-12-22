@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@ang
 import {ActivatedRoute, Router} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {DrinkDetailModal} from '../../shared/drink-detail-modal';
 import {
   ACCENT_TEXT_CLASS,
   MENU_FILTERS,
@@ -9,14 +10,12 @@ import {
   MenuCategoryId,
   MenuItem,
 } from '../../data/zoebrew-data';
+import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
 
 @Component({
   selector: 'app-menu',
-  imports: [MatIconModule, EditorialImage],
+  imports: [MatIconModule, EditorialImage, DrinkDetailModal],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(document:keydown.escape)': 'closeDetail()',
-  },
   template: `
     <div class="page-enter">
       <!-- Page Header -->
@@ -28,8 +27,8 @@ import {
               Our Menu.
             </h1>
             <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
-              Every drink is crafted to order and 100% non-alcoholic. Browse our house recipes, botanical
-              ingredients, dietary notes, and pricing below.
+              Every drink is crafted to order and 100% non-alcoholic. Select any offering for its story,
+              exact house recipe, pairings, and nutritional profile.
             </p>
           </div>
           <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-sage-container text-on-sage-container self-start lg:self-auto shrink-0">
@@ -124,93 +123,17 @@ import {
         </div>
       </section>
 
-      <!-- Tasting Notes Detail Modal -->
+      <!-- Rich Drink & Culinary Dossier Modal -->
       @if (activeItem(); as item) {
-        <div
-          class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md"
-          role="dialog"
-          aria-modal="true"
-          [attr.aria-labelledby]="'menu-detail-title-' + item.id"
-        >
-          <button
-            type="button"
-            tabindex="-1"
-            aria-label="Close tasting notes"
-            (click)="closeDetail()"
-            class="absolute inset-0 bg-on-surface/50 backdrop-blur-[2px] border-0 cursor-default"
-          ></button>
-          <div class="relative z-10 w-full max-w-2xl rounded-xl bg-surface-container-lowest border border-outline-variant shadow-md overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="aspect-[16/9] w-full bg-surface-container overflow-hidden relative shrink-0">
-              <app-editorial-image [src]="item.imageUrl" [alt]="item.imageAlt" loading="eager" />
-              <button
-                type="button"
-                (click)="closeDetail()"
-                aria-label="Close tasting notes"
-                class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface/95 text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors"
-              >
-                <mat-icon class="text-title-md" aria-hidden="true">close</mat-icon>
-              </button>
-            </div>
-
-            <div class="p-gutter-lg md:p-gutter-xl overflow-y-auto flex flex-col gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm uppercase" [class]="accentClass[item.accentTone]">
-                  {{ item.categoryLabel }}
-                </span>
-                <div class="flex items-baseline justify-between gap-gutter-md">
-                  <h2
-                    [id]="'menu-detail-title-' + item.id"
-                    class="font-headline text-headline-md text-on-surface"
-                  >
-                    {{ item.name }}
-                  </h2>
-                  <span class="font-label text-title-lg font-semibold text-primary tabular-nums shrink-0">
-                    \${{ formatPrice(item.price) }}
-                  </span>
-                </div>
-              </div>
-
-              <p class="font-body text-body-md text-on-surface-variant text-pretty">
-                {{ item.description }}
-              </p>
-
-              @if (item.notes && item.notes.length > 0) {
-                <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
-                  <span class="font-label text-label-sm text-on-surface uppercase">Key Ingredients</span>
-                  <div class="flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs font-body text-body-sm text-on-surface-variant">
-                    @for (note of item.notes; track note; let last = $last) {
-                      <span>{{ note }}</span>
-                      @if (!last) {
-                        <span aria-hidden="true" class="text-outline">·</span>
-                      }
-                    }
-                  </div>
-                </div>
-              }
-
-              <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
-                <div class="flex flex-wrap items-center gap-x-gutter-sm font-label text-label-sm text-on-surface-variant">
-                  <span>{{ item.serving }}</span>
-                  <span aria-hidden="true" class="text-outline">·</span>
-                  <span [class]="item.dietaryTone === 'secondary' ? 'text-secondary' : 'text-primary'">
-                    {{ item.dietary }}
-                  </span>
-                  @if (item.caffeine) {
-                    <span aria-hidden="true" class="text-outline">·</span>
-                    <span>{{ item.caffeine }}</span>
-                  }
-                </div>
-                <button
-                  type="button"
-                  (click)="closeDetail()"
-                  class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container transition-colors"
-                >
-                  <span class="font-label text-label-md">Done</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <app-drink-detail-modal
+          [item]="item"
+          [allItems]="allItems"
+          [hasPrevious]="hasPrevious()"
+          [hasNext]="hasNext()"
+          (closed)="closeDetail()"
+          (selectItem)="openDetail($event)"
+          (navigate)="navigateActiveItem($event)"
+        />
       }
     </div>
   `,
@@ -219,6 +142,7 @@ export class Menu {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
+  readonly allItems = MENU_ITEMS;
   readonly filters = MENU_FILTERS;
   readonly accentClass = ACCENT_TEXT_CLASS;
 
@@ -233,11 +157,44 @@ export class Menu {
     return MENU_ITEMS.filter((item) => item.category === category);
   });
 
+  private readonly activeNavigationList = computed(() => {
+    const active = this.activeItem();
+    const filtered = this.filteredItems();
+    if (active && filtered.some((item) => item.id === active.id)) {
+      return filtered;
+    }
+    return MENU_ITEMS;
+  });
+
+  readonly hasPrevious = computed(() => {
+    const active = this.activeItem();
+    if (!active) {
+      return false;
+    }
+    return Boolean(getAdjacentMenuItem(this.activeNavigationList(), active.id, 'prev'));
+  });
+
+  readonly hasNext = computed(() => {
+    const active = this.activeItem();
+    if (!active) {
+      return false;
+    }
+    return Boolean(getAdjacentMenuItem(this.activeNavigationList(), active.id, 'next'));
+  });
+
   constructor() {
     this.route.queryParamMap.subscribe((params) => {
       const param = params.get('category');
       const isValid = MENU_FILTERS.some((f) => f.id === param);
       this.selectedCategory.set(isValid ? (param as MenuCategoryId) : 'all');
+
+      const itemParam = params.get('item');
+      if (itemParam) {
+        const matched = MENU_ITEMS.find((entry) => entry.id === itemParam);
+        if (matched) {
+          this.activeItem.set(matched);
+        }
+      }
     });
   }
 
@@ -260,5 +217,16 @@ export class Menu {
 
   closeDetail(): void {
     this.activeItem.set(null);
+  }
+
+  navigateActiveItem(direction: 'prev' | 'next'): void {
+    const current = this.activeItem();
+    if (!current) {
+      return;
+    }
+    const adjacent = getAdjacentMenuItem(this.activeNavigationList(), current.id, direction);
+    if (adjacent) {
+      this.activeItem.set(adjacent);
+    }
   }
 }
