@@ -39,6 +39,7 @@ import {RouterLink} from '@angular/router';
               <a routerLink="/visit-us/cafe" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Visit Café</a>
               <a routerLink="/visit-us/walk-up" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Walk-Up Kiosk</a>
               <a routerLink="/visit-us/kiosk" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">24/7 Drive-Through</a>
+              <a routerLink="/visit-us/autonomous-cafe" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Autonomous 24/7 Café</a>
               <a routerLink="/contact" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Contact</a>
             </div>
           </div>

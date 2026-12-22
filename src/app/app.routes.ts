@@ -43,6 +43,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/visit-us/kiosk').then((m) => m.Kiosk),
   },
   {
+    path: 'visit-us/autonomous-cafe',
+    title: 'The Fully Autonomous 24/7 Café — ZoeBrew | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/visit-us/autonomous-cafe').then((m) => m.AutonomousCafe),
+  },
+  {
     path: 'contact',
     title: 'Contact — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),

@@ -275,6 +275,12 @@ export class SiteHeader {
       path: '/visit-us/kiosk',
       icon: 'directions_car',
     },
+    {
+      label: 'Autonomous 24/7 Café',
+      description: 'Complete 24/7 automated café formats, brain & rollout vision',
+      path: '/visit-us/autonomous-cafe',
+      icon: 'smart_toy',
+    },
   ];
 
   toggleMenu(): void {
