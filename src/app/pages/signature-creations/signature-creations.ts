@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {SignatureSubnav} from '../../shared/signature-subnav';
 import {
   ACCENT_TEXT_CLASS,
   SEASONAL_COLLECTIONS,
@@ -11,12 +12,15 @@ import {
 
 @Component({
   selector: 'app-signature-creations',
-  imports: [RouterLink, MatIconModule, EditorialImage],
+  imports: [RouterLink, MatIconModule, EditorialImage, SignatureSubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Discovery Hero -->
       <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-sm">
+        <div class="mb-gutter-lg">
+          <app-signature-subnav />
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
             <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sage-container text-on-sage-container">
@@ -30,6 +34,13 @@ import {
               Where botanical imagination meets beverage craft. Explore our illustrative collection of
               layered pours, floral infusions, zero-proof mocktails, and seasonal releases.
             </p>
+            <a
+              routerLink="/signature-creations/recipes"
+              class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150"
+            >
+              <mat-icon class="text-body-md" aria-hidden="true">menu_book</mat-icon>
+              <span class="font-label text-label-lg">Explore 100 Signature Recipes</span>
+            </a>
           </div>
           <div class="lg:col-span-6">
             <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low shadow-sm aspect-[4/3]">

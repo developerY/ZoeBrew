@@ -18,6 +18,12 @@ export const routes: Routes = [
       import('./pages/signature-creations/signature-creations').then((m) => m.SignatureCreations),
   },
   {
+    path: 'signature-creations/recipes',
+    title: '100 Signature Recipes — ZoeBrew | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/signature-creations/recipes').then((m) => m.SignatureRecipes),
+  },
+  {
     path: 'our-story',
     title: 'Our Story — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/our-story/our-story').then((m) => m.OurStory),

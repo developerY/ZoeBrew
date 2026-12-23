@@ -10,7 +10,7 @@ interface NavLinkItem {
   exact: boolean;
 }
 
-interface VisitSubLink {
+interface NavSubLink {
   label: string;
   description: string;
   path: string;
@@ -47,7 +47,7 @@ interface VisitSubLink {
 
         <!-- Desktop Navigation -->
         <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
-          @for (item of primaryLinksBeforeVisit; track item.path) {
+          @for (item of primaryLinksBeforeSignature; track item.path) {
             <a
               [routerLink]="item.path"
               routerLinkActive="text-primary border-b-2 border-primary"
@@ -58,6 +58,69 @@ interface VisitSubLink {
               {{ item.label }}
             </a>
           }
+
+          <!-- Signature Creations Modern Dropdown -->
+          <div class="relative">
+            <button
+              type="button"
+              (click)="toggleSignatureDropdown($event)"
+              [attr.aria-expanded]="signatureOpen()"
+              aria-haspopup="menu"
+              aria-controls="desktop-signature-menu"
+              class="inline-flex items-center gap-1 font-label text-label-lg hover:text-primary border-b-2 pb-gutter-xs whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm transition-colors duration-150 ease-out"
+              [class]="
+                isSignatureActive()
+                  ? 'text-primary border-primary'
+                  : 'text-on-surface-variant border-transparent'
+              "
+            >
+              <span>Signature Creations</span>
+              <mat-icon class="text-body-md" aria-hidden="true">
+                {{ signatureOpen() ? 'expand_less' : 'expand_more' }}
+              </mat-icon>
+            </button>
+
+            @if (signatureOpen()) {
+              <div
+                id="desktop-signature-menu"
+                role="menu"
+                aria-label="Signature Creations pages"
+                class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-80 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-md p-2 flex flex-col gap-1 z-50"
+              >
+                @for (sub of signatureSubLinks; track sub.path) {
+                  <a
+                    [routerLink]="sub.path"
+                    role="menuitem"
+                    routerLinkActive="bg-surface-container-low text-primary"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    (click)="closeAll()"
+                    class="group flex items-start gap-gutter-sm p-3 rounded-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+                  >
+                    <span class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <mat-icon class="text-title-md" aria-hidden="true">{{ sub.icon }}</mat-icon>
+                    </span>
+                    <span class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-headline text-title-sm text-on-surface group-hover:text-primary transition-colors">
+                        {{ sub.label }}
+                      </span>
+                      <span class="font-body text-label-sm text-on-surface-variant leading-snug">
+                        {{ sub.description }}
+                      </span>
+                    </span>
+                  </a>
+                }
+              </div>
+            }
+          </div>
+
+          <a
+            routerLink="/our-story"
+            routerLinkActive="text-primary border-b-2 border-primary"
+            (click)="closeAll()"
+            class="font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-gutter-xs whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
+          >
+            Our Story
+          </a>
 
           <!-- Visit Us Modern Dropdown -->
           <div class="relative">
@@ -158,7 +221,7 @@ interface VisitSubLink {
       @if (menuOpen()) {
         <div id="mobile-nav-drawer" class="lg:hidden border-t border-outline-variant bg-surface-container-low">
           <nav aria-label="Mobile navigation" class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
-            @for (item of primaryLinksBeforeVisit; track item.path) {
+            @for (item of primaryLinksBeforeSignature; track item.path) {
               <a
                 [routerLink]="item.path"
                 routerLinkActive="text-primary font-semibold"
@@ -169,6 +232,53 @@ interface VisitSubLink {
                 {{ item.label }}
               </a>
             }
+
+            <!-- Mobile Signature Creations Group -->
+            <div class="py-2 border-t border-outline-variant flex flex-col gap-2">
+              <button
+                type="button"
+                (click)="toggleMobileSignature()"
+                [attr.aria-expanded]="mobileSignatureOpen()"
+                class="w-full flex items-center justify-between font-label text-label-lg py-1 transition-colors"
+                [class]="isSignatureActive() ? 'text-primary font-semibold' : 'text-on-surface'"
+              >
+                <span>Signature Creations</span>
+                <mat-icon class="text-title-md text-on-surface-variant" aria-hidden="true">
+                  {{ mobileSignatureOpen() ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </button>
+
+              @if (mobileSignatureOpen()) {
+                <div class="flex flex-col gap-2 pl-2">
+                  @for (sub of signatureSubLinks; track sub.path) {
+                    <a
+                      [routerLink]="sub.path"
+                      routerLinkActive="bg-surface-container-lowest border-primary text-primary"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      (click)="closeAll()"
+                      class="flex items-start gap-gutter-sm p-3 rounded-lg border border-outline-variant/70 bg-surface-container-lowest/70 hover:bg-surface-container-lowest transition-colors"
+                    >
+                      <mat-icon class="text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">
+                        {{ sub.icon }}
+                      </mat-icon>
+                      <span class="flex flex-col">
+                        <span class="font-headline text-title-sm text-on-surface">{{ sub.label }}</span>
+                        <span class="font-body text-label-sm text-on-surface-variant">{{ sub.description }}</span>
+                      </span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+
+            <a
+              routerLink="/our-story"
+              routerLinkActive="text-primary font-semibold"
+              (click)="closeAll()"
+              class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 border-t border-outline-variant transition-colors duration-150"
+            >
+              Our Story
+            </a>
 
             <!-- Mobile Visit Us Group -->
             <div class="py-2 border-y border-outline-variant flex flex-col gap-2">
@@ -235,7 +345,9 @@ export class SiteHeader {
   private readonly hostRef = inject(ElementRef<HTMLElement>);
 
   readonly menuOpen = signal(false);
+  readonly signatureOpen = signal(false);
   readonly visitOpen = signal(false);
+  readonly mobileSignatureOpen = signal(true);
   readonly mobileVisitOpen = signal(true);
 
   private readonly currentUrl = toSignal(
@@ -247,16 +359,33 @@ export class SiteHeader {
     {initialValue: this.router.url},
   );
 
+  readonly isSignatureActive = computed(() =>
+    this.currentUrl().startsWith('/signature-creations'),
+  );
+
   readonly isVisitActive = computed(() => this.currentUrl().startsWith('/visit-us'));
 
-  readonly primaryLinksBeforeVisit: NavLinkItem[] = [
+  readonly primaryLinksBeforeSignature: NavLinkItem[] = [
     {label: 'Home', path: '/', exact: true},
     {label: 'Menu', path: '/menu', exact: false},
-    {label: 'Signature Creations', path: '/signature-creations', exact: false},
-    {label: 'Our Story', path: '/our-story', exact: false},
   ];
 
-  readonly visitSubLinks: VisitSubLink[] = [
+  readonly signatureSubLinks: NavSubLink[] = [
+    {
+      label: 'Signature Creations',
+      description: 'Layered botanical pours, zero-proof mocktails & seasonal calendar',
+      path: '/signature-creations',
+      icon: 'auto_awesome',
+    },
+    {
+      label: '100 Signature Recipes',
+      description: 'Measured single-serving prototypes across all 10 beverage & pastry categories',
+      path: '/signature-creations/recipes',
+      icon: 'menu_book',
+    },
+  ];
+
+  readonly visitSubLinks: NavSubLink[] = [
     {
       label: 'Café',
       description: 'Sunlit flagship beverage house & hospitality experience',
@@ -287,9 +416,20 @@ export class SiteHeader {
     this.menuOpen.update((open) => !open);
   }
 
+  toggleSignatureDropdown(event: MouseEvent): void {
+    event.stopPropagation();
+    this.visitOpen.set(false);
+    this.signatureOpen.update((open) => !open);
+  }
+
   toggleVisitDropdown(event: MouseEvent): void {
     event.stopPropagation();
+    this.signatureOpen.set(false);
     this.visitOpen.update((open) => !open);
+  }
+
+  toggleMobileSignature(): void {
+    this.mobileSignatureOpen.update((open) => !open);
   }
 
   toggleMobileVisit(): void {
@@ -297,17 +437,19 @@ export class SiteHeader {
   }
 
   onDocumentClick(event: MouseEvent): void {
-    if (!this.visitOpen()) {
+    if (!this.visitOpen() && !this.signatureOpen()) {
       return;
     }
     const target = event.target as Node | null;
     if (target && !this.hostRef.nativeElement.contains(target)) {
       this.visitOpen.set(false);
+      this.signatureOpen.set(false);
     }
   }
 
   closeAll(): void {
     this.menuOpen.set(false);
+    this.signatureOpen.set(false);
     this.visitOpen.set(false);
   }
 }
