@@ -46,7 +46,7 @@ interface NavSubLink {
         </a>
 
         <!-- Desktop Navigation -->
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-xl">
           @for (item of primaryLinksBeforeSignature; track item.path) {
             <a
               [routerLink]="item.path"
@@ -112,6 +112,16 @@ interface NavSubLink {
               </div>
             }
           </div>
+
+          <a
+            routerLink="/academy"
+            routerLinkActive="text-primary border-b-2 border-primary"
+            [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
+            (click)="closeAll()"
+            class="font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-gutter-xs whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
+          >
+            Academy
+          </a>
 
           <a
             routerLink="/our-story"
@@ -272,6 +282,16 @@ interface NavSubLink {
             </div>
 
             <a
+              routerLink="/academy"
+              routerLinkActive="text-primary font-semibold"
+              [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
+              (click)="closeAll()"
+              class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 border-t border-outline-variant transition-colors duration-150"
+            >
+              Academy
+            </a>
+
+            <a
               routerLink="/our-story"
               routerLinkActive="text-primary font-semibold"
               (click)="closeAll()"
@@ -382,6 +402,12 @@ export class SiteHeader {
       description: 'Measured single-serving prototypes across all 10 beverage & pastry categories',
       path: '/signature-creations/recipes',
       icon: 'menu_book',
+    },
+    {
+      label: 'ZoeBrew Academy',
+      description: 'World-class beverage craft manual, 10 category masterclasses & sensory lab',
+      path: '/academy',
+      icon: 'school',
     },
   ];
 

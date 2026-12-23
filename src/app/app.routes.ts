@@ -24,6 +24,11 @@ export const routes: Routes = [
       import('./pages/signature-creations/recipes').then((m) => m.SignatureRecipes),
   },
   {
+    path: 'academy',
+    title: 'ZoeBrew Academy — Learn the Art of Beverage Craft | Brewing Life.',
+    loadComponent: () => import('./pages/academy/academy').then((m) => m.Academy),
+  },
+  {
     path: 'our-story',
     title: 'Our Story — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/our-story/our-story').then((m) => m.OurStory),
