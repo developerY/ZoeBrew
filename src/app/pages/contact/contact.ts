@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, inject, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 
@@ -45,9 +45,16 @@ interface ContactResponse {
                 </p>
               </div>
               <div class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
-                <span class="font-body text-title-sm text-copper">Social Media</span>
+                <span class="font-body text-title-sm text-copper">Direct Email &amp; Social</span>
                 <p class="font-body text-body-sm text-on-surface-variant">
-                  Follow ZoeBrew on Instagram, TikTok, and Pinterest (handles coming soon).
+                  Prefer email? Write directly to
+                  <a
+                    href="mailto:developer@ylabz.com"
+                    class="text-primary underline underline-offset-2 hover:text-copper transition-colors"
+                  >
+                    developer&#64;ylabz.com
+                  </a>
+                  or follow ZoeBrew on Instagram, TikTok, and Pinterest.
                 </p>
               </div>
             </div>
@@ -76,6 +83,18 @@ interface ContactResponse {
               </div>
             } @else {
               <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-gutter-lg" novalidate>
+                <!-- Hidden anti-spam honeypot field -->
+                <div class="sr-only" aria-hidden="true">
+                  <label for="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    formControlName="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                   <div class="flex flex-col gap-gutter-xs">
                     <label for="contact-name" class="font-label text-label-md text-on-surface">Name</label>
@@ -176,6 +195,7 @@ export class Contact {
     email: ['', [Validators.required, Validators.email]],
     subject: ['customer', [Validators.required]],
     message: ['', [Validators.required, Validators.minLength(10)]],
+    website: [''],
   });
 
   showFieldError(controlName: 'name' | 'email' | 'message'): boolean {
@@ -203,9 +223,15 @@ export class Contact {
             'Thank you for reaching out. Your inquiry has been received and our team will respond shortly.',
         );
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
-        this.errorMessage.set('We could not send your message right now. Please try again in a moment.');
+        const serverError =
+          err.error && typeof err.error === 'object' && typeof err.error.error === 'string'
+            ? err.error.error
+            : null;
+        this.errorMessage.set(
+          serverError ?? 'We could not send your message right now. Please try again in a moment.',
+        );
       },
     });
   }
@@ -219,6 +245,7 @@ export class Contact {
       email: '',
       subject: 'customer',
       message: '',
+      website: '',
     });
   }
 }

@@ -1,11 +1,21 @@
 {
   "name": "zoebrew",
   "main": "./worker.ts",
-  "compatibility_date": "2025-12-01",
+  "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist/app/browser",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "developer@ylabz.com"
+    }
+  ],
+  "vars": {
+    "CONTACT_TO_EMAIL": "developer@ylabz.com",
+    "CONTACT_FROM_EMAIL": "contact@zoebrew.com"
   }
 }

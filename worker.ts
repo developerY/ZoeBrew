@@ -1,20 +1,26 @@
+import {
+  CloudflareEmailMessage,
+  DEFAULT_CONTACT_FROM,
+  DEFAULT_CONTACT_TO,
+  MAX_CONTACT_BODY_BYTES,
+  buildCloudflareEmailMessage,
+  validateContactPayload,
+} from './src/contact-email';
+
 interface AssetFetcher {
   fetch(input: Request | URL | string): Promise<Response>;
 }
 
-export interface WorkerEnv {
-  ASSETS: AssetFetcher;
+export interface SendEmailBinding {
+  send(message: CloudflareEmailMessage): Promise<{messageId?: string} | void>;
 }
 
-const MAX_BODY_BYTES = 100 * 1024;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const VALID_SUBJECTS = new Set(['customer', 'business', 'partnership', 'other']);
-const SUBJECT_LABELS: Record<string, string> = {
-  customer: 'Customer Question',
-  business: 'Business Inquiry',
-  partnership: 'Partnership Opportunity',
-  other: 'General Inquiry',
-};
+export interface WorkerEnv {
+  ASSETS: AssetFetcher;
+  EMAIL?: SendEmailBinding;
+  CONTACT_TO_EMAIL?: string;
+  CONTACT_FROM_EMAIL?: string;
+}
 
 function jsonResponse(body: unknown, status: number, extraHeaders?: Record<string, string>): Response {
   return new Response(JSON.stringify(body), {
@@ -28,7 +34,7 @@ function jsonResponse(body: unknown, status: number, extraHeaders?: Record<strin
   });
 }
 
-async function handleContactRequest(request: Request): Promise<Response> {
+export async function handleContactRequest(request: Request, env: WorkerEnv): Promise<Response> {
   if (request.method !== 'POST') {
     return jsonResponse(
       {ok: false, error: 'Method not allowed.'},
@@ -40,13 +46,13 @@ async function handleContactRequest(request: Request): Promise<Response> {
   const contentLengthHeader = request.headers.get('content-length');
   if (contentLengthHeader) {
     const declaredBytes = Number(contentLengthHeader);
-    if (Number.isFinite(declaredBytes) && declaredBytes > MAX_BODY_BYTES) {
+    if (Number.isFinite(declaredBytes) && declaredBytes > MAX_CONTACT_BODY_BYTES) {
       return jsonResponse({ok: false, error: 'Request payload is too large.'}, 413);
     }
   }
 
   const rawBody = await request.text();
-  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+  if (new TextEncoder().encode(rawBody).byteLength > MAX_CONTACT_BODY_BYTES) {
     return jsonResponse({ok: false, error: 'Request payload is too large.'}, 413);
   }
 
@@ -57,42 +63,63 @@ async function handleContactRequest(request: Request): Promise<Response> {
     return jsonResponse({ok: false, error: 'Invalid JSON request body.'}, 400);
   }
 
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    return jsonResponse({ok: false, error: 'Invalid request payload.'}, 400);
+  const validation = validateContactPayload(parsed);
+  if (!validation.ok) {
+    return jsonResponse({ok: false, error: validation.error}, validation.status);
   }
 
-  const body = parsed as Partial<Record<'name' | 'email' | 'subject' | 'message', unknown>>;
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const subjectRaw = typeof body.subject === 'string' ? body.subject.trim() : 'customer';
-  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  const {submission} = validation;
 
-  if (name.length < 2 || name.length > 120) {
-    return jsonResponse({ok: false, error: 'Please provide your name.'}, 400);
-  }
-
-  if (!EMAIL_PATTERN.test(email) || email.length > 180) {
-    return jsonResponse({ok: false, error: 'Please provide a valid email address.'}, 400);
-  }
-
-  if (message.length < 10 || message.length > 2000) {
+  if (submission.isHoneypot) {
     return jsonResponse(
-      {ok: false, error: 'Please enter a message between 10 and 2000 characters.'},
-      400,
+      {
+        ok: true,
+        id: submission.id,
+        receivedAt: submission.receivedAt,
+        message: 'Thank you for reaching out. Your message has been received.',
+      },
+      201,
     );
   }
 
-  const subject = VALID_SUBJECTS.has(subjectRaw) ? subjectRaw : 'other';
-  const id = `zb_${Date.now().toString(36)}`;
-  const receivedAt = new Date().toISOString();
-  const subjectLabel = SUBJECT_LABELS[subject] ?? 'General Inquiry';
+  const toEmail = (env.CONTACT_TO_EMAIL || DEFAULT_CONTACT_TO).trim() || DEFAULT_CONTACT_TO;
+  const fromEmail = (env.CONTACT_FROM_EMAIL || DEFAULT_CONTACT_FROM).trim() || DEFAULT_CONTACT_FROM;
+
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') {
+    return jsonResponse(
+      {
+        ok: false,
+        error: `Cloudflare Email Service is not configured yet. Please email ${toEmail} directly.`,
+      },
+      503,
+    );
+  }
+
+  const emailMessage = buildCloudflareEmailMessage(submission, {toEmail, fromEmail});
+
+  let messageId: string | undefined;
+  try {
+    const result = await env.EMAIL.send(emailMessage);
+    if (result && typeof result === 'object' && typeof result.messageId === 'string') {
+      messageId = result.messageId;
+    }
+  } catch {
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'We could not deliver your message right now. Please try again in a moment.',
+      },
+      502,
+    );
+  }
 
   return jsonResponse(
     {
       ok: true,
-      id,
-      receivedAt,
-      message: `Thank you, ${name}. Your ${subjectLabel.toLowerCase()} has been received and saved for our team.`,
+      id: submission.id,
+      ...(messageId ? {messageId} : {}),
+      receivedAt: submission.receivedAt,
+      message: `Thank you, ${submission.name}. Your ${submission.subjectLabel.toLowerCase()} has been sent to our team.`,
     },
     201,
   );
@@ -103,7 +130,7 @@ const worker = {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/contact') {
-      return handleContactRequest(request);
+      return handleContactRequest(request, env);
     }
 
     if (url.pathname.startsWith('/api/')) {

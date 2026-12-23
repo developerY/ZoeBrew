@@ -6,6 +6,10 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import {join} from 'node:path';
+import {
+  ValidatedContactSubmission,
+  validateContactPayload,
+} from './contact-email';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -14,68 +18,37 @@ const angularApp = new AngularNodeAppEngine();
 
 app.use(express.json({limit: '100kb'}));
 
-interface ContactSubmission {
-  id: string;
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  receivedAt: string;
-}
-
-const VALID_SUBJECTS = new Set(['customer', 'business', 'partnership', 'other']);
-const SUBJECT_LABELS: Record<string, string> = {
-  customer: 'Customer Question',
-  business: 'Business Inquiry',
-  partnership: 'Partnership Opportunity',
-  other: 'General Inquiry',
-};
-const recentSubmissions: ContactSubmission[] = [];
+const recentSubmissions: ValidatedContactSubmission[] = [];
 
 app.post('/api/contact', (req, res) => {
-  const body = req.body as Partial<Record<'name' | 'email' | 'subject' | 'message', unknown>>;
-  const name = typeof body?.name === 'string' ? body.name.trim() : '';
-  const email = typeof body?.email === 'string' ? body.email.trim() : '';
-  const subjectRaw = typeof body?.subject === 'string' ? body.subject.trim() : 'customer';
-  const message = typeof body?.message === 'string' ? body.message.trim() : '';
-
-  if (name.length < 2 || name.length > 120) {
-    res.status(400).json({ok: false, error: 'Please provide your name.'});
+  const validation = validateContactPayload(req.body);
+  if (!validation.ok) {
+    res.status(validation.status).json({ok: false, error: validation.error});
     return;
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email) || email.length > 180) {
-    res.status(400).json({ok: false, error: 'Please provide a valid email address.'});
+  const {submission} = validation;
+
+  if (submission.isHoneypot) {
+    res.status(201).json({
+      ok: true,
+      id: submission.id,
+      receivedAt: submission.receivedAt,
+      message: 'Thank you for reaching out. Your message has been received.',
+    });
     return;
   }
-
-  if (message.length < 10 || message.length > 2000) {
-    res.status(400).json({ok: false, error: 'Please enter a message between 10 and 2000 characters.'});
-    return;
-  }
-
-  const subject = VALID_SUBJECTS.has(subjectRaw) ? subjectRaw : 'other';
-  const submission: ContactSubmission = {
-    id: `zb_${Date.now().toString(36)}`,
-    name,
-    email,
-    subject,
-    message,
-    receivedAt: new Date().toISOString(),
-  };
 
   recentSubmissions.push(submission);
   if (recentSubmissions.length > 100) {
     recentSubmissions.shift();
   }
 
-  const subjectLabel = SUBJECT_LABELS[subject] ?? 'General Inquiry';
   res.status(201).json({
     ok: true,
     id: submission.id,
     receivedAt: submission.receivedAt,
-    message: `Thank you, ${name}. Your ${subjectLabel.toLowerCase()} has been received and saved for our team.`,
+    message: `Thank you, ${submission.name}. Your ${submission.subjectLabel.toLowerCase()} has been received in preview mode (live email delivery runs via Cloudflare Email Service when deployed).`,
   });
 });
 
