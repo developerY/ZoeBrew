@@ -87,6 +87,48 @@ import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
           </div>
         }
 
+        @if (selectedCategory() === 'matcha') {
+          <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 max-w-2xl">
+              <span class="font-label text-label-sm text-sage uppercase">
+                Matcha &amp; Specialty Tea Program · 9 Offerings
+              </span>
+              <h2 class="font-headline text-headline-sm text-on-surface text-balance">
+                A Premium Tea Experience.
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Traditional stone-milled Uji ceremonial matcha, velvety hot and iced matcha lattes,
+                sparkling yuzu creations, fruit-layered matcha pours, cold-steeped green tea
+                selections, and charcoal-roasted specialty tea preparations.
+              </p>
+            </div>
+            <span class="font-label text-label-sm text-primary uppercase whitespace-nowrap shrink-0">
+              Traditional · Lattes · Iced · Fruit · Green Tea
+            </span>
+          </div>
+        }
+
+        @if (selectedCategory() === 'boba') {
+          <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 max-w-2xl">
+              <span class="font-label text-label-sm text-copper uppercase">
+                Boba Tea Program · 9 Offerings
+              </span>
+              <h2 class="font-headline text-headline-sm text-on-surface text-balance">
+                A Creative Bubble Tea Selection.
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Classic and brown sugar milk teas, fruit teas, iced specialty teas, warm tapioca pearls,
+                juicy popping boba, specialty toppings (salted cheese foam, grass jelly, crystal pearls),
+                and customizable drinks tailored to your exact sweetness and ice.
+              </p>
+            </div>
+            <span class="font-label text-label-sm text-primary uppercase whitespace-nowrap shrink-0">
+              Milk Teas · Fruit Teas · Pearls · Toppings · Custom
+            </span>
+          </div>
+        }
+
         @if (selectedCategory() === 'kombucha') {
           <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
             <div class="flex flex-col gap-1 max-w-2xl">

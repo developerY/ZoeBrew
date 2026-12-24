@@ -1105,7 +1105,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 220 kcal | Protein 1 g | Carbs 53 g | Sugars 47 g | Fat 0 g | Caffeine 35 mg"
   },
   "imageAlt": "Mango-Passion Green Tea Boba — Boba Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.mangoPassionBoba
 },
 {
   "id": "03-04-strawberry-matcha-boba",
@@ -1301,7 +1301,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 275 kcal | Protein 6 g | Carbs 54 g | Sugars 41 g | Fat 5 g | Caffeine 30 mg"
   },
   "imageAlt": "Honeydew Garden Milk Tea — Boba Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.honeydewCrystalBoba
 },
 {
   "id": "03-09-yuzu-passion-fruit-tea-boba",
@@ -1456,7 +1456,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 250 kcal | Protein 7 g | Carbs 41 g | Sugars 31 g | Fat 6 g | Caffeine 60 mg"
   },
   "imageAlt": "Strawberry Matcha Latte — Matcha & Green Tea signature recipe",
-  "imageUrl": ZOEBREW_IMAGES.catMatcha
+  "imageUrl": ZOEBREW_IMAGES.strawberryMatchaLatte
 },
 {
   "id": "04-03-yuzu-matcha-tonic",
@@ -1495,7 +1495,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 95 kcal | Protein 1 g | Carbs 23 g | Sugars 21 g | Fat 0 g | Caffeine 60 mg"
   },
   "imageAlt": "Yuzu Matcha Tonic — Matcha & Green Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.yuzuMatchaTonic
 },
 {
   "id": "04-04-hojicha-brown-sugar-latte",
@@ -1574,7 +1574,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 105 kcal | Protein 0 g | Carbs 27 g | Sugars 24 g | Fat 0 g | Caffeine 30 mg"
   },
   "imageAlt": "Jasmine-Pear Green Tea — Matcha & Green Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.jasminePearGreenTea
 },
 {
   "id": "04-06-genmaicha-honey-oat-latte",
@@ -1691,7 +1691,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 105 kcal | Protein 1 g | Carbs 25 g | Sugars 20 g | Fat 0 g | Caffeine 60 mg"
   },
   "imageAlt": "Blueberry Matcha Cooler — Matcha & Green Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.blueberryMatchaCooler
 },
 {
   "id": "04-09-mint-sencha-citrus-cooler",

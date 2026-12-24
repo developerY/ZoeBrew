@@ -58,6 +58,524 @@ export interface DrinkDetail {
 }
 
 export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
+  'classic-assam-pearl-milk-tea': {
+    inspiration:
+      'Honoring the original 1980s Taiwanese teahouse classic, our Classic Assam Pearl Milk Tea brews bold, malty Assam black tea at double strength so real tea aroma shines through silky milk and warm honey-glazed tapioca pearls.',
+    tastingNotes: ['Malty Assam Black Tea', 'Warm Wildflower Honey', 'Silky Sweet Cream', 'Chewy Tapioca Pearls'],
+    bestWayToEnjoy:
+      'Give the glass three brisk swirls so the warm honey-glazed tapioca pearls chill evenly without firming up, then sip through a wide boba straw for tea and pearls in every draw.',
+    bestTimeOfDay: 'Afternoon Treat or Everyday Teahouse Ritual',
+    vessel: '16 oz Flared Crystal Boba Glass & Wide Brass Straw',
+    prepTime: '3 min (with fresh-cooked pearls)',
+    servingTemp: 'Iced · 38°F (3°C) or Hot',
+    sensory: { sweetness: 3, brightness: 2, richness: 4, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Malty Assam tea and toasted black sesame create a deeply comforting bakery pairing.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Delicate floral buttercream brightens the rich caramelized tea finish.',
+      },
+    ],
+    ingredients: [
+      { name: 'Double-strength brewed Taiwanese Assam black tea (chilled)', amount1x: '6 oz (180 ml)', amount2x: '12 oz (360 ml)', role: 'Tea Base' },
+      { name: 'Organic whole milk or barista oat milk', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Creaminess' },
+      { name: 'Warm honey-glazed black tapioca pearls', amount1x: '2.5 oz (70 g)', amount2x: '5 oz (140 g)', role: 'Topping' },
+      { name: 'House raw cane amber syrup & clear ice', amount1x: '0.5 oz + 1 cup ice', amount2x: '1 oz + 2 cups ice', role: 'Sweetness & Chill' },
+    ],
+    steps: [
+      {
+        title: 'Brew Strong Assam Tea',
+        instruction:
+          'Steep loose-leaf Assam black tea at 205°F for 4.5 minutes for full malty tannin structure, then rapidly chill so the tea remains crystal clear.',
+        duration: '5 min ahead',
+      },
+      {
+        title: 'Shake Tea, Milk & Syrup',
+        instruction:
+          'Combine chilled Assam tea, milk, raw cane syrup, and crystal ice in a cocktail shaker and shake vigorously for 12 seconds to build micro-aeration.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Layer Over Warm Pearls',
+        instruction:
+          'Scoop warm, freshly simmered honey tapioca pearls into the bottom of the glass and pour the frothy milk tea cleanly over the top.',
+        duration: '25 sec',
+      },
+    ],
+    baristaTip:
+      'Cook tapioca pearls in small batches every 3 hours and hold warm in light honey syrup so the center stays pillowy-chewy ("QQ"), never hard.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 295,
+      totalFatG: 6,
+      saturatedFatG: 3.5,
+      carbsG: 54,
+      fiberG: 0,
+      sugarsG: 26,
+      addedSugarsG: 18,
+      proteinG: 5,
+      sodiumMg: 75,
+      caffeineMg: 60,
+      allergens: 'Contains milk (dairy). Vegan option available with barista oat milk.',
+    },
+    sourcing:
+      'Single-estate Assam black tea leaves, slow-cooked cassava tapioca pearls, local pasture-raised milk, and raw cane sugar.',
+    customizations: [
+      'Choose sweetness level: 0%, 25%, 50%, 75%, or 100%',
+      'Choose ice level: Regular Ice, Less Ice, or Hot',
+      'Swap dairy for oat, almond, or soy milk; add grass jelly or salted cheese foam',
+    ],
+  },
+
+  'mango-passion-fruit-boba': {
+    inspiration:
+      'Bursting with tropical sunshine, Mango-Passion Popping Fruit Tea pairs fragrant jasmine green tea with silky Alphonso mango, tart passionfruit pulp, and juice-filled mango popping boba for a vibrant, dairy-free refresher.',
+    tastingNotes: ['Ripe Alphonso Mango', 'Tart Passionfruit', 'Fragrant Jasmine Tea', 'Juicy Popping Pearls'],
+    bestWayToEnjoy:
+      'Draw deeply through the wide straw so juicy golden mango popping boba burst alongside crisp jasmine tea and fresh passionfruit seeds.',
+    bestTimeOfDay: 'Bright Midday or Warm Afternoon Lift',
+    vessel: '16 oz Clear Boba Highball & Wide Brass Straw',
+    prepTime: '3 min',
+    servingTemp: 'Chilled · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Zesty tropical passionfruit cuts cleanly through sweet almond macarons.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Refreshing jasmine citrus lifts buttery laminated pastry.',
+      },
+    ],
+    ingredients: [
+      { name: 'Chilled jasmine green tea', amount1x: '7 oz (210 ml)', amount2x: '14 oz (420 ml)', role: 'Tea Base' },
+      { name: 'Alphonso mango puree & diced fresh mango', amount1x: '1.5 oz + 2 tbsp', amount2x: '3 oz + 4 tbsp', role: 'Fruit' },
+      { name: 'Fresh passionfruit pulp with seeds', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Tartness' },
+      { name: 'Golden mango juice popping boba & fresh mint', amount1x: '2 oz + 1 sprig', amount2x: '4 oz + 2 sprigs', role: 'Topping & Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Spoon Popping Boba & Mango',
+        instruction:
+          'Add chilled golden mango popping boba and fresh diced mango cubes cleanly to the base of a 16 oz crystal glass.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Shake Jasmine Fruit Tea',
+        instruction:
+          'Shake chilled jasmine green tea, Alphonso mango puree, and fresh passionfruit pulp with crystal ice for 10 seconds until chilled and frothy.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Pour & Crown with Mint',
+        instruction:
+          'Pour the sunlit tea gently over the popping boba, add fresh ice as needed, and finish with a fresh garden mint crown.',
+        duration: '20 sec',
+      },
+    ],
+    baristaTip:
+      'Brew jasmine green tea at 175°F for 2.5 minutes—never boiling water—so the green tea stays floral and sweet without astringency.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 210,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 51,
+      fiberG: 2,
+      sugarsG: 42,
+      addedSugarsG: 18,
+      proteinG: 1,
+      sodiumMg: 25,
+      caffeineMg: 30,
+      allergens: 'None. Vegan, dairy-free, nut-free, gluten-free.',
+    },
+    sourcing:
+      'Scented Fujian jasmine green tea, Alphonso mango puree, fresh California passionfruit, and natural fruit-juice popping pearls.',
+    customizations: [
+      'Swap popping boba for crystal agar boba, aloe jelly, or classic tapioca pearls',
+      'Adjust sweetness (25%, 50%, 75%, or 100%)',
+      'Make caffeine-free with chilled hibiscus or white rooibos base',
+    ],
+  },
+
+  'strawberry-matcha-layered-boba': {
+    inspiration:
+      'A vibrant three-layer craft showcase uniting Kyoto tea culture with Taiwanese bubble tea: house-macerated ruby strawberries and warm tapioca pearls sit beneath creamy oat milk and freshly whisked emerald Uji ceremonial matcha.',
+    tastingNotes: ['Ceremonial Uji Matcha', 'Ripe Garden Strawberry', 'Creamy Oat Milk', 'Warm Caramel Pearls'],
+    bestWayToEnjoy:
+      'Admire the ruby, ivory, and emerald layers first, then stir briskly with your wide boba straw to swirl sweet berry jam into velvety matcha milk.',
+    bestTimeOfDay: 'Late Morning Treat or Vibrant Afternoon Boost',
+    vessel: '16 oz Curved Boba Glass & Wide Brass Straw',
+    prepTime: '3.5 min',
+    servingTemp: 'Layered Iced · 38°F (3°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 4, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Sweet rose and pistachio echo the strawberry-matcha color and flavor harmony.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Doubles down on first-harvest Uji matcha with flaky buttery crunch.',
+      },
+    ],
+    ingredients: [
+      { name: 'House macerated fresh strawberry compote', amount1x: '1.5 oz (45 ml)', amount2x: '3 oz (90 ml)', role: 'Bottom Layer' },
+      { name: 'Warm brown-sugar tapioca pearls', amount1x: '2 oz (55 g)', amount2x: '4 oz (110 g)', role: 'Topping' },
+      { name: 'Chilled barista-grade oat milk', amount1x: '6.5 oz (195 ml)', amount2x: '13 oz (390 ml)', role: 'Middle Layer' },
+      { name: 'First-harvest Uji ceremonial matcha whisked in 165°F water', amount1x: '3 g + 2 oz water', amount2x: '6 g + 4 oz water', role: 'Top Layer' },
+    ],
+    steps: [
+      {
+        title: 'Build the Strawberry Pearl Base',
+        instruction:
+          'Spoon crushed house strawberry compote and warm tapioca pearls into the bottom of a clear boba glass, gently pressing a few berry slices along the rim.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Add Ice & Chilled Oat Milk',
+        instruction:
+          'Pack carefully with clear crystal ice cubes and pour chilled barista oat milk slowly over the ice so the ruby fruit stays distinct below.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Whisk & Float Ceremonial Matcha',
+        instruction:
+          'Sift ceremonial Uji matcha and briskly whisk in a W-motion with 165°F water until frothy jade microfoam forms, then float gently over the ice.',
+        duration: '45 sec',
+      },
+    ],
+    baristaTip:
+      'Always sift ceremonial matcha through a fine mesh strainer before whisking to guarantee a velvety, clump-free emerald float.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 305,
+      totalFatG: 5,
+      saturatedFatG: 0.5,
+      carbsG: 59,
+      fiberG: 3,
+      sugarsG: 29,
+      addedSugarsG: 16,
+      proteinG: 4,
+      sodiumMg: 95,
+      caffeineMg: 65,
+      allergens: 'Gluten-free oats (processed in facility that handles wheat). Vegan & dairy-free.',
+    },
+    sourcing:
+      'First-harvest Uji shade-grown ceremonial matcha, California strawberries cooked with raw cane sugar, and barista oat milk.',
+    customizations: [
+      'Swap oat milk for organic whole milk or almond milk',
+      'Swap tapioca pearls for strawberry popping boba or crystal agar pearls',
+      'Adjust sweetness (Less Sweet or Standard)',
+    ],
+  },
+
+  'taro-coconut-cloud-boba': {
+    inspiration:
+      'Inspired by beloved Southeast Asian taro-coconut desserts, we steam and mash real lavender-tinted taro root rather than using artificial neon powder—delivering velvety, nutty vanilla warmth crowned with a fluffy coconut cream cloud.',
+    tastingNotes: ['Creamy Real Taro Root', 'Toasted Coconut Cream', 'Soft Vanilla Bean', 'Chewy Tapioca Pearls'],
+    bestWayToEnjoy:
+      'Taste a small spoonful of the lightly salted whipped coconut cloud first, then swirl the lavender taro milk and chewy pearls together.',
+    bestTimeOfDay: 'Cozy Afternoon Indulgence or Evening Caffeine-Free Treat',
+    vessel: '16 oz Curved Boba Glass & Wide Brass Straw',
+    prepTime: '3.5 min',
+    servingTemp: 'Iced · 38°F (3°C)',
+    sensory: { sweetness: 4, brightness: 1, richness: 5, aroma: 4 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Nutty black sesame and earthy matcha contrast smoothly with creamy taro.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Crisp almond shells balance the velvety coconut cloud texture.',
+      },
+    ],
+    ingredients: [
+      { name: 'House steamed real taro root puree', amount1x: '2.5 oz (70 g)', amount2x: '5 oz (140 g)', role: 'Flavor Base' },
+      { name: 'Silky coconut milk & chilled jasmine tea (or tea-free)', amount1x: '6 oz + 2 oz tea', amount2x: '12 oz + 4 oz tea', role: 'Body' },
+      { name: 'Warm honey-simmered tapioca pearls', amount1x: '2 oz (55 g)', amount2x: '4 oz (110 g)', role: 'Topping' },
+      { name: 'Whipped vanilla coconut cream cloud', amount1x: '1.5 oz (45 ml)', amount2x: '3 oz (90 ml)', role: 'Crown' },
+    ],
+    steps: [
+      {
+        title: 'Blend Silky Taro Coconut Base',
+        instruction:
+          'Whisk or blend house-steamed taro root puree with silky coconut milk and chilled jasmine tea until lump-free and naturally pastel lavender.',
+        duration: '40 sec',
+      },
+      {
+        title: 'Layer Over Warm Pearls & Ice',
+        instruction:
+          'Spoon warm tapioca pearls into the bottom of a clear boba glass, pack with crystal ice, and pour the creamy taro mixture gently on top.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Crown with Coconut Cloud',
+        instruction:
+          'Spoon a generous dome of lightly whipped vanilla coconut cream on top and serve with a wide brass straw.',
+        duration: '25 sec',
+      },
+    ],
+    baristaTip:
+      'Steaming fresh taro root with a whisper of purple yam gives authentic earthy sweetness and soft natural lavender hues with zero artificial dyes.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 345,
+      totalFatG: 11,
+      saturatedFatG: 9,
+      carbsG: 58,
+      fiberG: 3,
+      sugarsG: 27,
+      addedSugarsG: 16,
+      proteinG: 3,
+      sodiumMg: 65,
+      caffeineMg: 25,
+      allergens: 'Contains tree nut (coconut). Vegan, dairy-free, gluten-free.',
+    },
+    sourcing:
+      'Freshly steamed taro root, organic cold-pressed coconut milk, fragrant jasmine green tea, and slow-cooked cassava pearls.',
+    customizations: [
+      'Order 100% Caffeine-Free (omit jasmine tea base)',
+      'Swap coconut milk for barista oat or organic whole milk',
+      'Add extra taro mash or crystal agar boba',
+    ],
+  },
+
+  'roasted-oolong-cheese-foam-boba': {
+    inspiration:
+      'Inspired by modern Taiwanese and Cantonese specialty tea bars, deeply charcoal-roasted Tieguanyin oolong meets cooling herbal grass jelly, chewy pearls, and a thick, delicately salted cream cheese foam cap.',
+    tastingNotes: ['Charcoal-Roasted Oolong', 'Silky Herbal Grass Jelly', 'Salted Cream Cheese Foam', 'Toasted Caramel'],
+    bestWayToEnjoy:
+      'Tilt the glass at a 45° angle on your first sip without the straw so cool salted cheese foam glides directly over roasted amber tea, then use the wide straw to draw up silky grass jelly and pearls.',
+    bestTimeOfDay: 'Afternoon Tea Ritual or Savory-Sweet Pick-Me-Up',
+    vessel: '16 oz Rounded Tea Glass & Wide Brass Straw',
+    prepTime: '3.5 min',
+    servingTemp: 'Iced · 38°F (3°C)',
+    sensory: { sweetness: 3, brightness: 2, richness: 5, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Roasted oolong tannins mirror the nutty toasted black sesame glaze.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Subtle sea-salt foam amplifies floral rose and pistachio richness.',
+      },
+    ],
+    ingredients: [
+      { name: 'Chilled charcoal-roasted Tieguanyin oolong tea', amount1x: '8 oz (240 ml)', amount2x: '16 oz (480 ml)', role: 'Tea Base' },
+      { name: 'House-cubed silky herbal grass jelly & amber pearls', amount1x: '2.5 oz (70 g)', amount2x: '5 oz (140 g)', role: 'Specialty Toppings' },
+      { name: 'Whipped sea-salt cream cheese foam cap', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Crown' },
+      { name: 'Light raw cane syrup & roasted oolong dust', amount1x: '0.35 oz + pinch', amount2x: '0.7 oz + 2 pinches', role: 'Sweetness & Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Layer Grass Jelly & Pearls',
+        instruction:
+          'Spoon chilled silky herbal grass jelly cubes and chewy amber pearls into the base of a rounded boba glass.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Pour Roasted Oolong Over Ice',
+        instruction:
+          'Fill with crystal ice cubes and pour lightly sweetened, deeply roasted chilled oolong tea cleanly over the toppings.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Float Salted Cheese Foam',
+        instruction:
+          'Gently spoon or pour a thick 1-inch cap of cold whipped cream cheese, heavy cream, and sea salt over the tea, finishing with a light dusting of ground roasted oolong.',
+        duration: '35 sec',
+      },
+    ],
+    baristaTip:
+      'Whip cream cheese foam only to soft pouring peaks (like melted gelato) so it flows seamlessly with every sip instead of sitting stiffly on top.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 270,
+      totalFatG: 12,
+      saturatedFatG: 7,
+      carbsG: 37,
+      fiberG: 1,
+      sugarsG: 21,
+      addedSugarsG: 15,
+      proteinG: 4,
+      sodiumMg: 210,
+      caffeineMg: 55,
+      allergens: 'Contains milk (cream cheese & cream). Gluten-free.',
+    },
+    sourcing:
+      'Charcoal-roasted Taiwanese Tieguanyin oolong leaves, traditional Mesona chinensis herbal grass jelly, cultured cream cheese, and flaky sea salt.',
+    customizations: [
+      'Adjust sweetness (0%, 25%, 50%, 75%, or 100%)',
+      'Swap grass jelly for aloe vera jelly, coconut jelly, or egg pudding',
+      'Enjoy with dairy-free salted oat cold foam on request',
+    ],
+  },
+
+  'honeydew-crystal-boba': {
+    inspiration:
+      'Reimagining classic boba-shop honeydew milk tea with fresh ripe melon—never neon powder—paired with translucent, crisp-chewy white crystal agar boba pearls for a light, refreshing celadon-green cup.',
+    tastingNotes: ['Fresh Ripe Honeydew', 'Jasmine Milk Tea', 'Bouncy Crystal Agar Pearls', 'Crisp Clean Finish'],
+    bestWayToEnjoy:
+      'Sip cold right after shaking while the fresh melon aroma is at its peak, enjoying the lighter, crisp bite of translucent crystal boba.',
+    bestTimeOfDay: 'Warm Afternoon Refreshment',
+    vessel: '16 oz Clear Boba Glass & Wide Brass Straw',
+    prepTime: '3 min',
+    servingTemp: 'Iced · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 3, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Cool pastel honeydew and sweet pistachio share a crisp, airy elegance.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Fresh melon lightness refreshes the palate alongside flaky butter pastry.',
+      },
+    ],
+    ingredients: [
+      { name: 'Fresh blended ripe honeydew melon puree', amount1x: '3.5 oz (105 ml)', amount2x: '7 oz (210 ml)', role: 'Fresh Fruit' },
+      { name: 'Chilled jasmine green tea & creamy milk (or oat milk)', amount1x: '4 oz tea + 3 oz milk', amount2x: '8 oz tea + 6 oz milk', role: 'Milk Tea Base' },
+      { name: 'Translucent white crystal agar boba pearls', amount1x: '2 oz (55 g)', amount2x: '4 oz (110 g)', role: 'Specialty Topping' },
+      { name: 'Light cane syrup & fresh honeydew melon ball', amount1x: '0.35 oz + 1 garnish', amount2x: '0.7 oz + 2 garnishes', role: 'Sweetness & Finish' },
+    ],
+    steps: [
+      {
+        title: 'Blend Fresh Honeydew Puree',
+        instruction:
+          'Blend chilled, seed-free ripe green honeydew chunks briefly until silky smooth and pale celadon-green.',
+        duration: '35 sec',
+      },
+      {
+        title: 'Shake with Jasmine Milk Tea',
+        instruction:
+          'Combine fresh honeydew puree, chilled jasmine green tea, milk, light syrup, and crystal ice in a shaker and shake briskly for 10 seconds.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Pour Over Crystal Boba',
+        instruction:
+          'Spoon glistening white crystal agar pearls into a clear boba glass, pour the honeydew milk tea cleanly over the top, and serve with a fresh honeydew garnish.',
+        duration: '25 sec',
+      },
+    ],
+    baristaTip:
+      'Crystal agar boba (konjac/agar pearls) stays light, bouncy, and refreshing even in ultra-cold drinks and has fewer calories than classic starch pearls.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 235,
+      totalFatG: 4.5,
+      saturatedFatG: 2.5,
+      carbsG: 45,
+      fiberG: 2,
+      sugarsG: 32,
+      addedSugarsG: 14,
+      proteinG: 4,
+      sodiumMg: 65,
+      caffeineMg: 25,
+      allergens: 'Contains milk (dairy). Vegan option available with barista oat or coconut milk.',
+    },
+    sourcing:
+      'Peak-season California honeydew melons, Fujian jasmine green tea, plant-based konjac crystal boba, and local milk.',
+    customizations: [
+      'Order 100% Vegan with barista oat or coconut milk',
+      'Add salted cream cheese foam or swap to lychee popping boba',
+      'Adjust sweetness (0%, 25%, 50%, 75%, or 100%)',
+    ],
+  },
+
+  'custom-craft-boba-bar': {
+    inspiration:
+      'Designed around ZoeBrew’s joyful customization bar, Build-Your-Own Boba lets you compose your exact bubble tea from five fresh-brewed teas, four milks, five sweetness tiers, three ice levels, and a curated bar of warm pearls, popping boba, jellies, and foams.',
+    tastingNotes: ['Your Brewed Tea Base', 'Exact Sweetness & Ice', 'Warm Pearls or Popping Boba', 'Curated Toppings Bar'],
+    bestWayToEnjoy:
+      'Pair a bold roasted tea (Assam or Oolong) with chewy tapioca pearls and salted cheese foam, or pair bright jasmine green tea with fruit puree, popping boba, and silky aloe jelly.',
+    bestTimeOfDay: 'Anytime Custom Craft',
+    vessel: '16 oz Fluted Boba Glass & Wide Brass Straw',
+    prepTime: '3 min',
+    servingTemp: 'Iced (Regular / Less / No Ice) or Hot',
+    sensory: { sweetness: 3, brightness: 3, richness: 4, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Matches beautifully with custom roasted oolong, Assam, or matcha boba builds.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Complements floral jasmine, lychee, or strawberry custom fruit tea builds.',
+      },
+    ],
+    ingredients: [
+      { name: 'Tea Base Choice (Assam, Roasted Oolong, Jasmine, Matcha, or Hibiscus)', amount1x: '7 oz (210 ml)', amount2x: '14 oz (420 ml)', role: 'Step 1 · Base' },
+      { name: 'Milk or Fruit Style (Whole, Oat, Almond, Coconut, or Pure Fruit Tea)', amount1x: '3.5 oz (105 ml)', amount2x: '7 oz (210 ml)', role: 'Step 2 · Style' },
+      { name: 'Primary Topping (Warm Tapioca Pearls, Mango/Lychee/Strawberry Popping Boba)', amount1x: '2 oz (55 g)', amount2x: '4 oz (110 g)', role: 'Step 3 · Pearls' },
+      { name: 'Specialty Add-On (Grass Jelly, Aloe Jelly, Crystal Boba, or Salted Cheese Foam)', amount1x: '1.5 oz (45 g)', amount2x: '3 oz (90 g)', role: 'Step 4 · Specialty Topping' },
+    ],
+    steps: [
+      {
+        title: 'Choose Tea Base & Milk Style',
+        instruction:
+          'Select from double-strength Assam black, charcoal-roasted oolong, jasmine green, ceremonial matcha, or caffeine-free hibiscus—shaken with dairy, plant milk, or crisp fruit puree.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Dial Sweetness & Ice Level',
+        instruction:
+          'Set exact house cane or brown sugar sweetness (0%, 25%, 50%, 75%, or 100%) and preferred ice level (Regular Ice, Less Ice, No Ice, or Hot).',
+        duration: '20 sec',
+      },
+      {
+        title: 'Layer Pearls & Specialty Toppings',
+        instruction:
+          'Finish with up to two curated toppings—warm honey tapioca pearls, fruit popping boba, crystal agar boba, herbal grass jelly, aloe cubes, or salted cheese foam.',
+        duration: '35 sec',
+      },
+    ],
+    baristaTip:
+      'When pairing fruit purees or brown sugar pearls, 50% sweetness is the house sweet spot—letting real brewed tea aromatics shine cleanly.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml, typical oat jasmine + pearls)',
+      calories: 265,
+      totalFatG: 4.5,
+      saturatedFatG: 0.5,
+      carbsG: 52,
+      fiberG: 1,
+      sugarsG: 24,
+      addedSugarsG: 16,
+      proteinG: 3,
+      sodiumMg: 85,
+      caffeineMg: 45,
+      allergens: 'Depends on selections; 100% vegan, dairy-free, nut-free, and caffeine-free builds available.',
+    },
+    sourcing:
+      'Small-lot whole-leaf Taiwanese & Japanese teas, house-cooked tapioca pearls, real fruit purees, and botanical jellies.',
+    customizations: [
+      'Tea Base: Assam Black, Roasted Oolong, Jasmine Green, Uji Matcha, or Caffeine-Free Hibiscus',
+      'Sweetness: 0% (Unsweetened), 25%, 50% (Recommended), 75%, or 100%',
+      'Toppings: Tapioca Pearls, Lychee/Mango/Strawberry Popping Boba, Crystal Boba, Grass Jelly, Aloe Cubes, or Salted Cheese Foam',
+    ],
+  },
+
   'classic-amber-kombucha': {
     inspiration:
       'Crafted as the purest expression of fermented tea, our House Original Amber Kombucha celebrates a slow small-batch culture of organic Assam black and jasmine green tea—crisp, gently tart, lightly effervescent, and free of heavy sweeteners.',
@@ -1491,6 +2009,730 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
       'Make it sparkling with a splash of mineral soda',
       'Zero added sugar option available',
       'Add lychee popping pearls for playful texture',
+    ],
+  },
+
+  'traditional-ceremonial-matcha': {
+    inspiration:
+      'Rooted in centuries-old Kyoto chado tea practice, our traditional usucha celebrates pure first-harvest, shade-grown Uji tencha leaves—stone-milled slowly in granite mills to preserve vibrant chlorophyll emerald color and sweet L-theanine umami.',
+    tastingNotes: ['Sweet Meadow Umami', 'Fresh Bamboo', 'Creamy Jade Microfoam', 'Clean Mineral Finish'],
+    bestWayToEnjoy:
+      'Hold the warm handcrafted stoneware chawan with both hands and sip slowly while the delicate emerald microfoam is freshly suspended—zero milk or sweetener needed to appreciate its natural sweetness.',
+    bestTimeOfDay: 'Focused Morning Ritual',
+    vessel: 'Handcrafted Stoneware Chawan Tea Bowl',
+    prepTime: '3 min',
+    servingTemp: 'Warm · 170°F',
+    sensory: { sweetness: 2, brightness: 3, richness: 3, aroma: 5 },
+    ingredients: [
+      {
+        name: 'First-Harvest Uji Ceremonial Matcha',
+        amount1x: '2.5 g (1.5 chashaku scoops)',
+        amount2x: '5 g (3 chashaku scoops)',
+        role: 'Fine-sifted immediately before whisking',
+      },
+      {
+        name: 'Soft Filtered Spring Water (175°F)',
+        amount1x: '2.5 oz (75 ml)',
+        amount2x: '5 oz (150 ml)',
+        role: 'Protects sweet amino acids from bitterness',
+      },
+      {
+        name: 'Warming Bowl Rinse Water',
+        amount1x: '2 oz (discarded)',
+        amount2x: '4 oz (discarded)',
+        role: 'Pre-warms the stoneware chawan and bamboo prongs',
+      },
+      {
+        name: 'Chilled Spring Water Side Chaser',
+        amount1x: '2 oz side glass',
+        amount2x: '4 oz side glass',
+        role: 'Palate cleanser before first sip',
+      },
+    ],
+    steps: [
+      {
+        title: 'Warm Bowl & Soften Whisk',
+        instruction:
+          'Warm the stoneware chawan and soak the 100-prong bamboo chasen tines in hot water, then wipe the bowl completely dry.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Sift Ceremonial Matcha',
+        instruction:
+          'Sift first-harvest Uji ceremonial matcha through a fine mesh strainer into the bowl to eliminate static clumps.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Whisk Into Jade Microfoam',
+        instruction:
+          'Pour 175°F soft spring water gently over the powder and whisk briskly in a rapid "M" and "W" motion from the wrist.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Finish Surface Crema',
+        instruction:
+          'Trace a slow spiral stroke across the surface to pop larger bubbles, leaving a uniform, velvety emerald microfoam.',
+        duration: '10 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Delicate floral almond meringue mirrors traditional wagashi sweets served alongside ceremonial usucha.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Toasted black sesame richness pairs naturally with pure unsweetened umami matcha.',
+      },
+    ],
+    baristaTip:
+      'Water temperature makes or breaks ceremonial matcha—at 175°F (80°C) sweet L-theanine shines, while boiling water extracts harsh catechins.',
+    nutrition: {
+      servingSize: '6 fl oz (177 ml)',
+      calories: 15,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 2,
+      fiberG: 1,
+      sugarsG: 0,
+      addedSugarsG: 0,
+      proteinG: 1,
+      sodiumMg: 5,
+      caffeineMg: 70,
+      allergens: 'Free of top 9 allergens. 100% vegan, gluten-free, and zero added sugar.',
+    },
+    sourcing:
+      'Single-cultivar Samidori and Okumidori first-harvest ceremonial tencha from Uji, Kyoto Prefecture, Japan.',
+    customizations: [
+      'Request thick koicha preparation (double ceremonial dose, 4.5 g)',
+      'Serve iced over a single hand-carved clear ice cube',
+      'Optional side of raw wildflower honey on request',
+    ],
+  },
+
+  'iced-coconut-cloud-matcha': {
+    inspiration:
+      'An airy, tropical café interpretation of iced ceremonial matcha: we float hand-whisked emerald Uji matcha over silky chilled young coconut milk and a cloud of aerated oat cold foam for a lush yet featherlight cup.',
+    tastingNotes: ['Fresh Young Coconut', 'Emerald Uji Matcha', 'Vanilla Cloud Foam', 'Silky Finish'],
+    bestWayToEnjoy:
+      'Admire the emerald waterfall cascading through the chilled coconut milk first, then stir gently twice so each sip balances creamy coconut sweetness with bright matcha umami.',
+    bestTimeOfDay: 'Sunlit Midday Refresh',
+    vessel: '16 oz Clear Iced Café Glass',
+    prepTime: '4 min',
+    servingTemp: 'Iced · 38°F',
+    sensory: { sweetness: 3, brightness: 3, richness: 4, aroma: 4 },
+    ingredients: [
+      {
+        name: 'First-Harvest Uji Ceremonial Matcha',
+        amount1x: '2.5 g',
+        amount2x: '5 g',
+        role: 'Whisked smooth with 2 oz 175°F spring water',
+      },
+      {
+        name: 'Chilled Organic Young Coconut Milk',
+        amount1x: '6 oz',
+        amount2x: '12 oz',
+        role: 'Silky tropical base',
+      },
+      {
+        name: 'Aerated Barista Oat Cloud Foam',
+        amount1x: '2.5 oz',
+        amount2x: '5 oz',
+        role: 'Cold-whipped to velvety ribbon peaks',
+      },
+      {
+        name: 'Madagascar Vanilla Bean Syrup',
+        amount1x: '0.5 oz',
+        amount2x: '1 oz',
+        role: 'Aromatic sweetness',
+      },
+      {
+        name: 'Crystal Clear Ice Cubes',
+        amount1x: '1 cup',
+        amount2x: '2 cups',
+        role: 'Slow-melt chill',
+      },
+    ],
+    steps: [
+      {
+        title: 'Whisk Emerald Matcha Shot',
+        instruction:
+          'Sift Uji ceremonial matcha into a spouted katakuchi bowl and whisk briskly with 175°F water until smooth and frothy.',
+        duration: '40 sec',
+      },
+      {
+        title: 'Build Coconut Base',
+        instruction:
+          'Fill a clear 16 oz glass with crystal ice, Madagascar vanilla syrup, and chilled young coconut milk.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Layer Oat Cloud Foam',
+        instruction:
+          'Spoon or pour velvety cold-whipped oat cloud foam cleanly across the top of the coconut milk.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Cascade Matcha Pour',
+        instruction:
+          'Slowly pour the emerald whisked matcha over the cloud foam so delicate green ribbons swirl downward.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Flaky buttery pastry and nutty sesame balance the light tropical coconut cloud.',
+      },
+      {
+        itemId: 'golden-mango-passionfruit',
+        name: 'Golden Mango & Passionfruit',
+        reason: 'Tropical stone-fruit brightness complements coconut milk beautifully for shared tables.',
+      },
+    ],
+    baristaTip:
+      'Pouring the whisked matcha gently against the back of a cold bar spoon creates a clean emerald cascade without collapsing the aerated cloud foam.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 195,
+      totalFatG: 9,
+      saturatedFatG: 7,
+      carbsG: 26,
+      fiberG: 1.5,
+      sugarsG: 17,
+      addedSugarsG: 11,
+      proteinG: 2.5,
+      sodiumMg: 65,
+      caffeineMg: 70,
+      allergens: 'Contains coconut (tree nut) and certified gluten-free oat. 100% vegan and dairy-free.',
+    },
+    sourcing:
+      'First-harvest Uji ceremonial matcha; cold-pressed Thai young coconut milk; house-steeped Madagascar Bourbon vanilla.',
+    customizations: [
+      'Unsweetened or half-sweet vanilla option',
+      'Swap coconut milk for barista oat or almond milk',
+      'Add a pinch of toasted coconut flake garnish',
+    ],
+  },
+
+  'yuzu-sparkling-matcha-tonic': {
+    inspiration:
+      'Inspired by modern Tokyo specialty tea bars that treat ceremonial matcha with the same botanical precision as fine citrus spritzes—aromatic Kochi yuzu and crisp quinine tonic lift matcha’s vibrant green sweetness into an effervescent refresher.',
+    tastingNotes: ['Aromatic Kochi Yuzu', 'Crisp Botanical Tonic', 'Emerald Ceremonial Matcha', 'Fresh Mint'],
+    bestWayToEnjoy:
+      'Take one sip through the straw to taste the sparkling citrus tonic, then swirl gently so the emerald matcha layer mingles into a frothy, electric green spritz.',
+    bestTimeOfDay: 'Crisp Afternoon Pick-Me-Up',
+    vessel: '12 oz Tall Fluted Highball Glass with Brass Straw',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 37°F',
+    sensory: { sweetness: 2, brightness: 5, richness: 1, aroma: 5 },
+    ingredients: [
+      {
+        name: 'First-Harvest Uji Ceremonial Matcha',
+        amount1x: '2 g',
+        amount2x: '4 g',
+        role: 'Whisked with 2 oz 175°F spring water until silky',
+      },
+      {
+        name: 'House Kochi Yuzu Citrus Cordial',
+        amount1x: '0.75 oz',
+        amount2x: '1.5 oz',
+        role: 'Aromatic Japanese citrus lift',
+      },
+      {
+        name: 'Chilled Botanical Quinine Tonic Water',
+        amount1x: '6.5 oz',
+        amount2x: '13 oz',
+        role: 'Effervescent sparkling backbone',
+      },
+      {
+        name: 'Golden Yuzu Wheel & Garden Mint Sprig',
+        amount1x: '1 wheel + 1 sprig',
+        amount2x: '2 wheels + 2 sprigs',
+        role: 'Fresh aromatic garnish',
+      },
+    ],
+    steps: [
+      {
+        title: 'Whisk & Rest Matcha',
+        instruction:
+          'Whisk sifted Uji ceremonial matcha with 175°F spring water until completely smooth and luminous green, then let rest briefly.',
+        duration: '40 sec',
+      },
+      {
+        title: 'Build Sparkling Yuzu Base',
+        instruction:
+          'Fill a tall fluted highball glass with large clear ice cubes, measure in house Kochi yuzu cordial, and top slowly with chilled botanical tonic water.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Float Matcha Layer',
+        instruction:
+          'Pour the whisked matcha gently onto an exposed ice cube so it floats cleanly above the sparkling citrus tonic without foaming over.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Tuck a thin golden citrus wheel and gently slapped mint sprig at the rim and serve immediately with a brass straw.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Nutty pistachio buttercream softens the zesty yuzu and crisp tonic bitterness.',
+      },
+      {
+        itemId: 'yuzu-blossom-green-tea',
+        name: 'Yuzu Blossom Green Tea',
+        reason: 'A natural tasting flight comparing still cold-brew sencha against sparkling ceremonial matcha.',
+      },
+    ],
+    baristaTip:
+      'Pour the matcha onto an exposed ice cube rather than directly into the tonic—the ice disperses the pour cleanly and prevents the carbonation from foaming over.',
+    nutrition: {
+      servingSize: '12 fl oz (355 ml)',
+      calories: 95,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 23,
+      fiberG: 0.5,
+      sugarsG: 20,
+      addedSugarsG: 16,
+      proteinG: 1,
+      sodiumMg: 15,
+      caffeineMg: 60,
+      allergens: 'Free of top 9 allergens. 100% vegan, dairy-free, and gluten-free.',
+    },
+    sourcing:
+      'Uji ceremonial matcha; cold-pressed Kochi Prefecture yuzu juice; small-batch cinchona bark botanical tonic.',
+    customizations: [
+      'Swap tonic water for zero-calorie sparkling mineral water',
+      'Half-sweet yuzu cordial option available',
+      'Add a splash of elderflower botanical mist',
+    ],
+  },
+
+  'strawberry-cream-matcha-latte': {
+    inspiration:
+      'A celebration of peak-season California strawberries and ceremonial Kyoto matcha: we slow-macerate ripe strawberries with cane sugar and a whisper of lemon, then layer them beneath velvety oat milk and freshly hand-whisked Uji matcha microfoam.',
+    tastingNotes: ['Sun-Ripened Strawberry', 'Velvety Oat Cream', 'Ceremonial Uji Matcha', 'Madagascar Vanilla'],
+    bestWayToEnjoy:
+      'Pause to take in the ruby, ivory, and emerald tri-layer presentation, then swirl thoroughly with your straw so juicy strawberry pieces brighten every velvety sip.',
+    bestTimeOfDay: 'Late Morning or Dessert Latte',
+    vessel: '16 oz Clear Ribbed Café Glass',
+    prepTime: '4 min',
+    servingTemp: 'Iced · 39°F',
+    sensory: { sweetness: 4, brightness: 4, richness: 4, aroma: 4 },
+    ingredients: [
+      {
+        name: 'House Macerated Ruby Strawberry Compote',
+        amount1x: '2 oz',
+        amount2x: '4 oz',
+        role: 'Crushed fresh strawberries, organic cane sugar, lemon zest',
+      },
+      {
+        name: 'Chilled Barista Oat Milk',
+        amount1x: '6.5 oz',
+        amount2x: '13 oz',
+        role: 'Velvety middle layer',
+      },
+      {
+        name: 'First-Harvest Uji Ceremonial Matcha',
+        amount1x: '2.5 g',
+        amount2x: '5 g',
+        role: 'Hand-whisked with 2 oz 175°F spring water',
+      },
+      {
+        name: 'Madagascar Vanilla Bean Syrup',
+        amount1x: '0.25 oz',
+        amount2x: '0.5 oz',
+        role: 'Warm floral bridge',
+      },
+      {
+        name: 'Fresh Halved Strawberry Garnish',
+        amount1x: '1 berry',
+        amount2x: '2 berries',
+        role: 'Plated on saucer',
+      },
+    ],
+    steps: [
+      {
+        title: 'Spoon Ruby Strawberry Base',
+        instruction:
+          'Spoon house-macerated ruby strawberry compote into the base of a chilled ribbed glass, gently pressing a few fruit edges along the glass wall.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Layer Ice & Oat Milk',
+        instruction:
+          'Fill three-quarters full with crystal ice, add vanilla syrup, and pour chilled barista oat milk cleanly over the strawberry base.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Whisk Ceremonial Matcha',
+        instruction:
+          'Whisk sifted ceremonial Uji matcha with 175°F spring water until topped with thick, velvety emerald microfoam.',
+        duration: '35 sec',
+      },
+      {
+        title: 'Float Matcha & Plate',
+        instruction:
+          'Float the whisked matcha slowly over the oat milk to form three vivid layers and serve with a fresh halved strawberry on the saucer.',
+        duration: '20 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Berry acidity and pistachio almond sweetness echo classic French patisserie pairings.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Double down on Uji matcha craft with a crisp laminated pastry.',
+      },
+    ],
+    baristaTip:
+      'A tiny pinch of fresh lemon juice in the strawberry compote keeps the ruby color luminous and prevents the fruit layer from tasting overly jammy against creamy oat milk.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 230,
+      totalFatG: 5,
+      saturatedFatG: 0.5,
+      carbsG: 41,
+      fiberG: 2.5,
+      sugarsG: 29,
+      addedSugarsG: 16,
+      proteinG: 3.5,
+      sodiumMg: 85,
+      caffeineMg: 70,
+      allergens: 'Contains certified gluten-free oat. 100% vegan and dairy-free.',
+    },
+    sourcing:
+      'Watsonville organic strawberries macerated in-house daily; first-harvest Uji ceremonial matcha; organic barista oat milk.',
+    customizations: [
+      'Choose whole milk, almond milk, or coconut milk',
+      'Half-sweet strawberry compote option',
+      'Upgrade to double ceremonial matcha for a bolder tea finish',
+    ],
+  },
+
+  'wild-blueberry-matcha-cooler': {
+    inspiration:
+      'Crafted to unite two antioxidant powerhouses in one striking glass: tart wild Maine blueberries simmered briefly with Meyer lemon zest meet chilled oat milk and sweet emerald Uji matcha.',
+    tastingNotes: ['Wild Maine Blueberry', 'Bright Lemon Zest', 'Sweet Ceremonial Matcha', 'Silky Oat Swirl'],
+    bestWayToEnjoy:
+      'Swirl gently before sipping so the violet blueberry ribbons marble through the chilled milk and vivid green matcha.',
+    bestTimeOfDay: 'Bright Midday or Post-Walk Boost',
+    vessel: '14 oz Clear Stemmed Café Glass',
+    prepTime: '4 min',
+    servingTemp: 'Iced · 38°F',
+    sensory: { sweetness: 3, brightness: 4, richness: 3, aroma: 4 },
+    ingredients: [
+      {
+        name: 'House Wild Blueberry & Lemon Compote',
+        amount1x: '1.75 oz',
+        amount2x: '3.5 oz',
+        role: 'Whole wild blueberries gently crushed with Meyer lemon',
+      },
+      {
+        name: 'Chilled Barista Oat Milk',
+        amount1x: '5.5 oz',
+        amount2x: '11 oz',
+        role: 'Silky marbled canvas',
+      },
+      {
+        name: 'First-Harvest Uji Ceremonial Matcha',
+        amount1x: '2.5 g',
+        amount2x: '5 g',
+        role: 'Whisked smooth with 2 oz 175°F spring water',
+      },
+      {
+        name: 'Fresh Wild Blueberries & Garden Mint Garnish',
+        amount1x: '5 berries + 1 sprig',
+        amount2x: '10 berries + 2 sprigs',
+        role: 'Aromatic presentation',
+      },
+    ],
+    steps: [
+      {
+        title: 'Base with Wild Blueberries',
+        instruction:
+          'Spoon chilled wild blueberry compote into the bottom of a stemmed glass, leaving whole berries visible near the glass wall.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Marble with Oat Milk',
+        instruction:
+          'Add crystal ice cubes and pour chilled oat milk slowly down the side so soft violet swirls rise into the milk.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Whisk Emerald Matcha',
+        instruction:
+          'Whisk sifted Uji ceremonial matcha with 175°F spring water until frothy and lump-free.',
+        duration: '35 sec',
+      },
+      {
+        title: 'Float & Garnish',
+        instruction:
+          'Float the emerald matcha over the top and serve with fresh wild blueberries and mint on the stoneware coaster.',
+        duration: '20 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'wild-berry-hibiscus-cloud',
+        name: 'Wild Berry & Hibiscus Cloud',
+        reason: 'Shares dark orchard berry notes for a vibrant antioxidant tasting duo.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Warm toasted sesame pastry pairs cleanly with tart wild blueberry and cool matcha.',
+      },
+    ],
+    baristaTip:
+      'Wild lowbush blueberries pack twice the deep anthocyanin pigment and tangy intensity of cultivated berries, cutting effortlessly through creamy oat milk.',
+    nutrition: {
+      servingSize: '14 fl oz (414 ml)',
+      calories: 190,
+      totalFatG: 4.5,
+      saturatedFatG: 0.5,
+      carbsG: 34,
+      fiberG: 2.5,
+      sugarsG: 22,
+      addedSugarsG: 12,
+      proteinG: 3,
+      sodiumMg: 70,
+      caffeineMg: 70,
+      allergens: 'Contains certified gluten-free oat. 100% vegan and dairy-free.',
+    },
+    sourcing:
+      'Wild Maine lowbush blueberries; Uji first-harvest ceremonial matcha; organic California Meyer lemons.',
+    customizations: [
+      'Make it lighter with chilled spring water instead of oat milk',
+      'Adjust sweetness (0%, 50%, or 100%)',
+      'Swap oat milk for coconut or whole dairy milk',
+    ],
+  },
+
+  'jasmine-pear-cold-brew-green-tea': {
+    inspiration:
+      'Inspired by slow cold-extraction green tea craft across Kyoto and Fujian: scenting spring green tea leaves overnight with fresh night-blooming jasmine blossoms and cold-steeping for 8 hours yields a crystalline, zero-bitterness infusion kissed with crisp Asian pear.',
+    tastingNotes: ['Night-Blooming Jasmine', 'Crisp Asian Pear', 'Sweet Sencha Jade', 'Whisper of Blossom Honey'],
+    bestWayToEnjoy:
+      'Pour directly from the chilled glass carafe over fresh ice and translucent Asian pear slices, inhaling the delicate white floral aroma before your first crisp sip.',
+    bestTimeOfDay: 'Serene Afternoon or Paired with Lunch',
+    vessel: '14 oz Minimalist Tasting Glass with Glass Tea Carafe',
+    prepTime: '3 min (cold-steeped 8 hours in advance)',
+    servingTemp: 'Chilled · 40°F',
+    sensory: { sweetness: 2, brightness: 4, richness: 1, aroma: 5 },
+    ingredients: [
+      {
+        name: '8-Hour Cold-Steeped Fujian Jasmine & Sencha Tea',
+        amount1x: '8 oz',
+        amount2x: '16 oz',
+        role: 'Whole loose-leaf buds steeped at 39°F for silky clarity',
+      },
+      {
+        name: 'Cold-Pressed Asian Pear Nectar',
+        amount1x: '2 oz',
+        amount2x: '4 oz',
+        role: 'Crisp orchard fruit sweetness',
+      },
+      {
+        name: 'Light Wildflower Honey or Agave Syrup',
+        amount1x: '0.25 oz',
+        amount2x: '0.5 oz',
+        role: 'Delicate floral roundness',
+      },
+      {
+        name: 'Fresh Meyer Lemon Squeeze',
+        amount1x: '0.25 oz',
+        amount2x: '0.5 oz',
+        role: 'Bright clean finish',
+      },
+      {
+        name: 'Translucent Asian Pear Slices & White Jasmine Blossoms',
+        amount1x: '2 thin slices + blossoms',
+        amount2x: '4 thin slices + blossoms',
+        role: 'Botanical garnish',
+      },
+    ],
+    steps: [
+      {
+        title: '8-Hour Cold Extraction',
+        instruction:
+          'Cold-steep whole jasmine silver-needle and spring sencha leaves in filtered water at 39°F for 8 hours, then strain cleanly through fine linen.',
+        duration: '8 hr (pre-steeped)',
+      },
+      {
+        title: 'Infuse Pear & Citrus',
+        instruction:
+          'Combine chilled Asian pear nectar, fresh Meyer lemon, and a touch of light blossom syrup in a mixing carafe.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Unite Tea & Carafe',
+        instruction:
+          'Pour in the luminous pale-jade cold-steeped green tea and stir gently to preserve crystalline clarity.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Serve over crystal ice cubes tucked with razor-thin Asian pear slices and delicate white jasmine blossoms.',
+        duration: '20 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Delicate white floral tea lifts the rosewater and pistachio meringue effortlessly.',
+      },
+      {
+        itemId: 'yuzu-blossom-green-tea',
+        name: 'Yuzu Blossom Green Tea',
+        reason: 'Explore floral pear serenity alongside bright Japanese yuzu citrus.',
+      },
+    ],
+    baristaTip:
+      'Cold-steeping green tea extracts fragrant aromatics and sweet L-theanine while leaving astringent tannins behind—resulting in a luminous cup that never turns bitter.',
+    nutrition: {
+      servingSize: '14 fl oz (414 ml)',
+      calories: 75,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 19,
+      fiberG: 0.5,
+      sugarsG: 16,
+      addedSugarsG: 5,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 30,
+      allergens: 'Free of top 9 allergens. 100% vegan (agave default), gluten-free, and low sugar.',
+    },
+    sourcing:
+      'Fujian spring-harvest jasmine-scented green tea buds; Shizuoka sencha; orchard-grown California Asian pears.',
+    customizations: [
+      'Serve unsweetened for pure loose-leaf floral tea character',
+      'Request sparkling pour with crisp mineral soda',
+      'Swap honey for organic raw agave (vegan default)',
+    ],
+  },
+
+  'hojicha-brown-sugar-latte': {
+    inspiration:
+      'Originating in Kyoto in the 1920s, hojicha is Japanese green tea gently roasted over charcoal until its emerald leaves turn warm chestnut brown—transforming grassy notes into cozy roasted cocoa, toasted hazelnut, and naturally low caffeine.',
+    tastingNotes: ['Charcoal-Roasted Tea', 'Okinawa Caramel', 'Toasted Hazelnut', 'Velvety Microfoam'],
+    bestWayToEnjoy:
+      'Order hot in a warmed stoneware cup on cool mornings, or iced over crystal cubes for an afternoon caramel-toasted pick-me-up that won’t keep you awake at night.',
+    bestTimeOfDay: 'Cozy Afternoon or Evening Wind-Down',
+    vessel: '12 oz Ceramic Cup (Hot) or 16 oz Clear Glass (Iced)',
+    prepTime: '4 min',
+    servingTemp: 'Hot · 150°F or Iced · 39°F',
+    sensory: { sweetness: 3, brightness: 1, richness: 4, aroma: 5 },
+    ingredients: [
+      {
+        name: 'Stone-Milled Charcoal-Roasted Kyoto Hojicha Powder',
+        amount1x: '3 g (1.5 tsp)',
+        amount2x: '6 g (3 tsp)',
+        role: 'First-roast karigane stems and leaves for rich sweetness',
+      },
+      {
+        name: 'Filtered Hot Water (185°F)',
+        amount1x: '2 oz',
+        amount2x: '4 oz',
+        role: 'Blooms toasted cocoa aromatics',
+      },
+      {
+        name: 'House Okinawa Brown Sugar Syrup',
+        amount1x: '0.75 oz',
+        amount2x: '1.5 oz',
+        role: 'Mineral caramel depth',
+      },
+      {
+        name: 'Organic Whole Milk or Barista Oat Milk',
+        amount1x: '8 oz',
+        amount2x: '16 oz',
+        role: 'Glossy steamed or chilled texture',
+      },
+      {
+        name: 'Fine Roasted Hojicha Dusting',
+        amount1x: '1 pinch',
+        amount2x: '2 pinches',
+        role: 'Aromatic finish',
+      },
+    ],
+    steps: [
+      {
+        title: 'Whisk Roasted Hojicha Base',
+        instruction:
+          'Sift stone-milled Kyoto hojicha powder into a warm bowl and whisk briskly with 185°F filtered water until deep amber and lump-free.',
+        duration: '35 sec',
+      },
+      {
+        title: 'Sweeten Warm Concentrate',
+        instruction:
+          'Stir in house-simmered Okinawa brown sugar syrup while the roasted tea base is warm so caramel notes integrate seamlessly.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Texture Milk or Pour Iced',
+        instruction:
+          'Steam milk to glossy 150°F microfoam (or pour chilled milk over crystal clear ice cubes for iced service).',
+        duration: '45 sec',
+      },
+      {
+        title: 'Combine & Dust',
+        instruction:
+          'Unite the roasted tea concentrate and velvety milk, finishing with a delicate dusting of roasted hojicha across the foam.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Roasted black sesame and charcoal-roasted hojicha share deep, nutty caramelized harmonies.',
+      },
+      {
+        itemId: 'traditional-ceremonial-matcha',
+        name: 'Traditional Ceremonial Usucha Matcha',
+        reason: 'Experience the full spectrum of Kyoto green tea—unroasted emerald tencha beside charcoal-roasted hojicha.',
+      },
+    ],
+    baristaTip:
+      'Roasting green tea leaves volatilizes most of the caffeine, making hojicha an ideal café latte for late afternoons or guests sensitive to coffee.',
+    nutrition: {
+      servingSize: '12 fl oz Hot (355 ml)',
+      calories: 215,
+      totalFatG: 7,
+      saturatedFatG: 4,
+      carbsG: 31,
+      fiberG: 0.5,
+      sugarsG: 26,
+      addedSugarsG: 14,
+      proteinG: 7,
+      sodiumMg: 105,
+      caffeineMg: 20,
+      allergens: 'Contains dairy (swap for barista oat or almond milk for 100% vegan & dairy-free). Gluten-free.',
+    },
+    sourcing:
+      'Charcoal-roasted Uji karigane hojicha milled fresh in small batches; Okinawa kokuto black sugar; pasture-raised local milk or organic barista oat.',
+    customizations: [
+      'Available hot or iced',
+      'Swap for organic barista oat milk (recommended vegan pairing)',
+      'Adjust brown sugar sweetness (half-sweet or unsweetened)',
     ],
   },
 

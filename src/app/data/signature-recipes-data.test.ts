@@ -54,8 +54,8 @@ test('every recipe has complete measurements, steps, pairings, nutrition, and un
     }
   }
 
-  assert.equal(usedPhotos.size, 43, 'Expected exactly 43 unique featured recipe photographs (zero reuse)');
-  assert.equal(specimenCount, 57, 'Expected 57 bespoke botanical formula specimen plates');
+  assert.equal(usedPhotos.size, 48, 'Expected exactly 48 unique featured recipe photographs (zero reuse)');
+  assert.equal(specimenCount, 52, 'Expected 52 bespoke botanical formula specimen plates');
 });
 
 test('includes collection notes, 14 historical references, and 10 launch checklist items', () => {

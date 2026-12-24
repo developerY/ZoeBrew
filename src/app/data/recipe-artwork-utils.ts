@@ -58,7 +58,7 @@ export interface RecipeSpecimenSpec {
 }
 
 /**
- * 43 unique studio photographs across all 10 categories — zero photographs
+ * 48 unique studio photographs across all 10 categories — zero photographs
  * are reused anywhere on the 100 Signature Recipes page.
  */
 export const FEATURED_RECIPE_PHOTOS: Readonly<Record<string, string>> = {
@@ -76,17 +76,22 @@ export const FEATURED_RECIPE_PHOTOS: Readonly<Record<string, string>> = {
   '02.04': ZOEBREW_IMAGES.blueberrySageKombucha,
   '02.05': ZOEBREW_IMAGES.cucumberMintKombucha,
   '02.09': ZOEBREW_IMAGES.pomegranateRoseKombucha,
-  // 03 Boba Tea (5 unique)
+  // 03 Boba Tea (7 unique)
   '03.01': ZOEBREW_IMAGES.catBoba,
   '03.02': ZOEBREW_IMAGES.taroUbeBoba,
+  '03.03': ZOEBREW_IMAGES.mangoPassionBoba,
   '03.04': ZOEBREW_IMAGES.strawberryMatchaBoba,
   '03.05': ZOEBREW_IMAGES.amberPearlMilkTea,
   '03.06': ZOEBREW_IMAGES.lycheeRosePoppingBoba,
-  // 04 Matcha & Specialty Green Tea (4 unique)
+  '03.08': ZOEBREW_IMAGES.honeydewCrystalBoba,
+  // 04 Matcha & Specialty Green Tea (7 unique)
   '04.01': ZOEBREW_IMAGES.ceremonialMatchaBowl,
-  '04.02': ZOEBREW_IMAGES.catMatcha,
+  '04.02': ZOEBREW_IMAGES.strawberryMatchaLatte,
+  '04.03': ZOEBREW_IMAGES.yuzuMatchaTonic,
   '04.04': ZOEBREW_IMAGES.hojichaBrownSugarLatte,
+  '04.05': ZOEBREW_IMAGES.jasminePearGreenTea,
   '04.07': ZOEBREW_IMAGES.velvetOatMatchaPour,
+  '04.08': ZOEBREW_IMAGES.blueberryMatchaCooler,
   // 05 Smoothies (4 unique)
   '05.01': ZOEBREW_IMAGES.goldenMangoSmoothie,
   '05.02': ZOEBREW_IMAGES.wildBerrySmoothie,
