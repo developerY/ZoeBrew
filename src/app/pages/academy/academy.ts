@@ -7,6 +7,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {MasterclassDetailModal} from '../../shared/masterclass-detail-modal';
 import {AcademyScorecard} from '../../shared/academy-scorecard';
+import {StorySubnav} from '../../shared/story-subnav';
 import {ACCENT_TEXT_CLASS, ZOEBREW_IMAGES} from '../../data/zoebrew-data';
 import {
   ACADEMY_IMAGES,
@@ -55,12 +56,16 @@ type MasteryTabId = 'scorecard' | 'troubleshooting' | 'progression' | 'kiosk' | 
     EditorialImage,
     MasterclassDetailModal,
     AcademyScorecard,
+    StorySubnav,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- Editorial Hero -->
     <section class="bg-surface border-b border-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin py-section-sm lg:py-section-md flex flex-col gap-gutter-xl">
+        <div>
+          <app-story-subnav />
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
           <div class="lg:col-span-5 flex flex-col justify-center gap-gutter-md">
             <span class="font-label text-label-md text-secondary uppercase">

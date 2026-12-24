@@ -1,15 +1,22 @@
 import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {RouterLink} from '@angular/router';
+import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {StorySubnav} from '../../shared/story-subnav';
 import {ZOEBREW_IMAGES} from '../../data/zoebrew-data';
+import {ACADEMY_IMAGES} from '../../data/academy-data';
 
 @Component({
   selector: 'app-our-story',
-  imports: [EditorialImage],
+  imports: [RouterLink, MatIconModule, EditorialImage, StorySubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Story Hero -->
       <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-sm md:pb-section-lg">
+        <div class="mb-gutter-lg">
+          <app-story-subnav />
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
             <span class="font-label text-label-md text-secondary uppercase">Brewing Life · Our Story</span>
@@ -96,9 +103,97 @@ import {ZOEBREW_IMAGES} from '../../data/zoebrew-data';
           </div>
         </div>
       </section>
+
+      <!-- ZoeBrew Academy: Living Expression of Our Craft -->
+      <section id="academy-story" class="bg-surface-container-low border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container shadow-sm aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-80">
+                <app-editorial-image
+                  [src]="academyImages.sensoryFlight"
+                  alt="Sunlit ZoeBrew sensory tasting flight with matcha, ruby kombucha, cold brew, and yuzu spritz beside a tasting notebook"
+                />
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">
+                  Eight-Dimension Sensory Calibration · Café &amp; Kiosk Standards
+                </span>
+                <span class="font-label text-label-sm text-secondary">ZoeBrew Craft Studio</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col justify-center items-start gap-gutter-md">
+              <span class="font-label text-label-md text-copper uppercase">
+                Part of Our Story · ZoeBrew Academy
+              </span>
+
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                Open-Book Craftsmanship, Taught From First Principles.
+              </h2>
+
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Great hospitality begins with mastery. ZoeBrew Academy puts our ZOE + BREW philosophy into
+                practice—publishing the complete training curriculum behind our 10 beverage categories,
+                sensory evaluation protocols, and automated kiosk standards so anyone can build world-class
+                drinks.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant w-full">
+                @for (fact of academyHighlights; track fact.title) {
+                  <div class="flex flex-col gap-1">
+                    <span class="font-body text-title-sm text-primary">{{ fact.title }}</span>
+                    <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                      {{ fact.detail }}
+                    </span>
+                  </div>
+                }
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+                <a
+                  routerLink="/our-story/academy"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 whitespace-nowrap"
+                >
+                  <mat-icon class="text-title-md" aria-hidden="true">school</mat-icon>
+                  <span class="font-label text-label-lg">Explore ZoeBrew Academy</span>
+                </a>
+
+                <a
+                  routerLink="/our-story/academy"
+                  fragment="masterclasses"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-primary text-primary bg-surface hover:bg-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 whitespace-nowrap"
+                >
+                  <span class="font-label text-label-lg">Browse 10 Masterclasses</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   `,
 })
 export class OurStory {
   readonly images = ZOEBREW_IMAGES;
+  readonly academyImages = ACADEMY_IMAGES;
+
+  readonly academyHighlights: readonly {title: string; detail: string}[] = [
+    {
+      title: '10 Category Masterclasses',
+      detail: 'Coffee, kombucha, boba, matcha, smoothies, botanicals, mocktails, refreshers, cold brew & pastries.',
+    },
+    {
+      title: 'Interactive Sensory Lab',
+      detail: 'Evaluate prototypes across 8 criteria with live house-standard verdicts and fault checks.',
+    },
+    {
+      title: '30-Day Mastery Plan',
+      detail: 'Structured daily drills progressing from Apprentice Maker to Beverage Craft Innovator.',
+    },
+    {
+      title: '16 Verified References',
+      detail: 'Grounded in FDA Food Code, Specialty Coffee Association, and university extension standards.',
+    },
+  ];
 }

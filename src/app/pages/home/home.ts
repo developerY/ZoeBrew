@@ -13,6 +13,18 @@ import {
   HOME_KIOSK_TIERS,
   KIOSK_IMAGES,
 } from '../../data/kiosk-data';
+import {ACADEMY_IMAGES, MasterclassId} from '../../data/academy-data';
+
+interface HomeAcademyCard {
+  id: string;
+  kicker: string;
+  title: string;
+  detail: string;
+  imageUrl: string;
+  imageAlt: string;
+  accentTone: 'primary' | 'secondary' | 'copper';
+  masterclassId: MasterclassId;
+}
 
 @Component({
   selector: 'app-home',
@@ -411,8 +423,107 @@ import {
         </div>
       </section>
 
+      <!-- 5b. ZoeBrew Academy Section -->
+      <section id="academy" class="bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <div class="lg:col-span-6 flex flex-col justify-center items-start gap-gutter-md">
+              <span class="font-label text-label-md text-secondary uppercase">
+                ZoeBrew Academy · Learn the Art of Beverage Craft
+              </span>
+
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
+                Master the Craft Behind Every Cup.
+              </h2>
+
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Step inside our complete beverage craft training manual. From dialed espresso ratios and
+                ceremonial matcha whisking to botanical infusions, zero-proof mixology, and sensory
+                calibration—learn how ZoeBrew turns curiosity into repeatable house excellence.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-x-gutter-sm gap-y-1 font-label text-label-sm text-on-surface-variant">
+                <span class="text-primary font-semibold tabular-nums">10 Masterclasses</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span class="tabular-nums">100 Recipe Coaching Maps</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span>Interactive Sensory Lab</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+                <a
+                  routerLink="/our-story/academy"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <mat-icon class="text-title-md" aria-hidden="true">school</mat-icon>
+                  <span class="font-label text-label-lg">Explore ZoeBrew Academy</span>
+                </a>
+
+                <a
+                  routerLink="/our-story/academy"
+                  [queryParams]="{ masterclass: 'creative-coffee' }"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-primary text-primary bg-surface hover:bg-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <span class="font-label text-label-lg">Start Masterclass 01</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container shadow-sm aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-80">
+                <app-editorial-image
+                  [src]="academyImages.heroBaristaCraft"
+                  alt="ZoeBrew craftsperson pouring velvety microfoam beside precision scale, bamboo matcha whisk, and botanical infusion carafes"
+                />
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">
+                  Pour Control · Precision Weighing · Ceremonial Whisking · Botanical Infusions
+                </span>
+                <span class="font-label text-label-sm text-copper">Open-Book Training Manual</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @for (card of academyHighlights; track card.id) {
+              <a
+                routerLink="/our-story/academy"
+                [queryParams]="{ masterclass: card.masterclassId }"
+                class="group h-full flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150 ease-out"
+              >
+                <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                  <app-editorial-image
+                    [src]="card.imageUrl"
+                    [alt]="card.imageAlt"
+                    imgClass="group-hover:scale-105 transition-transform duration-300 ease-out"
+                  />
+                </div>
+                <div class="flex flex-col gap-gutter-xs p-gutter-lg flex-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase" [class]="accentClass[card.accentTone]">
+                      {{ card.kicker }}
+                    </span>
+                    <mat-icon
+                      class="text-title-md text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    >
+                      arrow_forward
+                    </mat-icon>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface">{{ card.title }}</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    {{ card.detail }}
+                  </p>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      </section>
+
       <!-- 6. Closing Call to Action -->
-      <section class="max-w-7xl mx-auto px-page-margin pb-section-lg">
+      <section class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
         <div class="rounded-xl bg-primary text-on-primary px-gutter-xl py-section-sm md:py-section-lg flex flex-col items-center text-center gap-gutter-lg">
           <span class="font-label text-label-md text-on-primary-container uppercase">Brewing Life.</span>
           <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-primary max-w-2xl text-balance">
@@ -432,10 +543,44 @@ import {
 })
 export class Home {
   readonly images = ZOEBREW_IMAGES;
+  readonly academyImages = ACADEMY_IMAGES;
   readonly kioskImages = KIOSK_IMAGES;
   readonly kioskOptions = HOME_KIOSK_OPTIONS;
   readonly kioskTiers = HOME_KIOSK_TIERS;
   readonly categories = BEVERAGE_CATEGORIES;
   readonly signaturePreview = HOME_SIGNATURE_PREVIEW;
   readonly accentClass = ACCENT_TEXT_CLASS;
+
+  readonly academyHighlights: readonly HomeAcademyCard[] = [
+    {
+      id: 'espresso-craft',
+      kicker: 'Masterclass 01 · Coffee',
+      title: 'Espresso & Milk Science',
+      detail: 'Dial in 18–20 g doses, 1:2 extraction curves, and glossy microfoam across dairy and plant milks.',
+      imageUrl: ACADEMY_IMAGES.espressoDial,
+      imageAlt: 'Tiger-striped espresso extracting from a bottomless portafilter onto a precision digital scale',
+      accentTone: 'copper',
+      masterclassId: 'creative-coffee',
+    },
+    {
+      id: 'matcha-craft',
+      kicker: 'Masterclass 04 · Matcha',
+      title: 'Ceremonial Matcha & Green Tea',
+      detail: 'Sift emerald powder, whisk clump-free jade microfoam at 70–80°C, and balance delicate tea curves.',
+      imageUrl: ACADEMY_IMAGES.matchaWhisk,
+      imageAlt: 'Overhead editorial view of vibrant ceremonial matcha being whisked with a bamboo chasen',
+      accentTone: 'primary',
+      masterclassId: 'matcha-green-tea',
+    },
+    {
+      id: 'mocktail-craft',
+      kicker: 'Masterclass 07 · Mixology',
+      title: 'Zero-Proof Mixology',
+      detail: 'Build adult, layered non-alcoholic coupes with structured citrus, bitters alternatives, and expressed oils.',
+      imageUrl: ACADEMY_IMAGES.mocktailCraft,
+      imageAlt: 'Hands expressing pink grapefruit zest over a ruby hibiscus mocktail beside copper shaker tins',
+      accentTone: 'secondary',
+      masterclassId: 'mocktails',
+    },
+  ];
 }

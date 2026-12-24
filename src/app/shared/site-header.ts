@@ -113,24 +113,59 @@ interface NavSubLink {
             }
           </div>
 
-          <a
-            routerLink="/academy"
-            routerLinkActive="text-primary border-b-2 border-primary"
-            [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
-            (click)="closeAll()"
-            class="font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-gutter-xs whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
-          >
-            Academy
-          </a>
+          <!-- Our Story Modern Dropdown -->
+          <div class="relative">
+            <button
+              type="button"
+              (click)="toggleStoryDropdown($event)"
+              [attr.aria-expanded]="storyOpen()"
+              aria-haspopup="menu"
+              aria-controls="desktop-story-menu"
+              class="inline-flex items-center gap-1 font-label text-label-lg hover:text-primary border-b-2 pb-gutter-xs whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm transition-colors duration-150 ease-out"
+              [class]="
+                isStoryActive()
+                  ? 'text-primary border-primary'
+                  : 'text-on-surface-variant border-transparent'
+              "
+            >
+              <span>Our Story</span>
+              <mat-icon class="text-body-md" aria-hidden="true">
+                {{ storyOpen() ? 'expand_less' : 'expand_more' }}
+              </mat-icon>
+            </button>
 
-          <a
-            routerLink="/our-story"
-            routerLinkActive="text-primary border-b-2 border-primary"
-            (click)="closeAll()"
-            class="font-label text-label-lg text-on-surface-variant hover:text-primary border-b-2 border-transparent pb-gutter-xs whitespace-nowrap shrink-0 transition-colors duration-150 ease-out"
-          >
-            Our Story
-          </a>
+            @if (storyOpen()) {
+              <div
+                id="desktop-story-menu"
+                role="menu"
+                aria-label="Our Story pages"
+                class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-80 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-md p-2 flex flex-col gap-1 z-50"
+              >
+                @for (sub of storySubLinks; track sub.path) {
+                  <a
+                    [routerLink]="sub.path"
+                    role="menuitem"
+                    routerLinkActive="bg-surface-container-low text-primary"
+                    [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
+                    (click)="closeAll()"
+                    class="group flex items-start gap-gutter-sm p-3 rounded-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+                  >
+                    <span class="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <mat-icon class="text-title-md" aria-hidden="true">{{ sub.icon }}</mat-icon>
+                    </span>
+                    <span class="flex flex-col gap-0.5 min-w-0">
+                      <span class="font-headline text-title-sm text-on-surface group-hover:text-primary transition-colors">
+                        {{ sub.label }}
+                      </span>
+                      <span class="font-body text-label-sm text-on-surface-variant leading-snug">
+                        {{ sub.description }}
+                      </span>
+                    </span>
+                  </a>
+                }
+              </div>
+            }
+          </div>
 
           <!-- Visit Us Modern Dropdown -->
           <div class="relative">
@@ -281,24 +316,43 @@ interface NavSubLink {
               }
             </div>
 
-            <a
-              routerLink="/academy"
-              routerLinkActive="text-primary font-semibold"
-              [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
-              (click)="closeAll()"
-              class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 border-t border-outline-variant transition-colors duration-150"
-            >
-              Academy
-            </a>
+            <!-- Mobile Our Story Group -->
+            <div class="py-2 border-t border-outline-variant flex flex-col gap-2">
+              <button
+                type="button"
+                (click)="toggleMobileStory()"
+                [attr.aria-expanded]="mobileStoryOpen()"
+                class="w-full flex items-center justify-between font-label text-label-lg py-1 transition-colors"
+                [class]="isStoryActive() ? 'text-primary font-semibold' : 'text-on-surface'"
+              >
+                <span>Our Story</span>
+                <mat-icon class="text-title-md text-on-surface-variant" aria-hidden="true">
+                  {{ mobileStoryOpen() ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </button>
 
-            <a
-              routerLink="/our-story"
-              routerLinkActive="text-primary font-semibold"
-              (click)="closeAll()"
-              class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 border-t border-outline-variant transition-colors duration-150"
-            >
-              Our Story
-            </a>
+              @if (mobileStoryOpen()) {
+                <div class="flex flex-col gap-2 pl-2">
+                  @for (sub of storySubLinks; track sub.path) {
+                    <a
+                      [routerLink]="sub.path"
+                      routerLinkActive="bg-surface-container-lowest border-primary text-primary"
+                      [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
+                      (click)="closeAll()"
+                      class="flex items-start gap-gutter-sm p-3 rounded-lg border border-outline-variant/70 bg-surface-container-lowest/70 hover:bg-surface-container-lowest transition-colors"
+                    >
+                      <mat-icon class="text-title-md text-primary shrink-0 mt-0.5" aria-hidden="true">
+                        {{ sub.icon }}
+                      </mat-icon>
+                      <span class="flex flex-col">
+                        <span class="font-headline text-title-sm text-on-surface">{{ sub.label }}</span>
+                        <span class="font-body text-label-sm text-on-surface-variant">{{ sub.description }}</span>
+                      </span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
 
             <!-- Mobile Visit Us Group -->
             <div class="py-2 border-y border-outline-variant flex flex-col gap-2">
@@ -366,8 +420,10 @@ export class SiteHeader {
 
   readonly menuOpen = signal(false);
   readonly signatureOpen = signal(false);
+  readonly storyOpen = signal(false);
   readonly visitOpen = signal(false);
   readonly mobileSignatureOpen = signal(true);
+  readonly mobileStoryOpen = signal(true);
   readonly mobileVisitOpen = signal(true);
 
   private readonly currentUrl = toSignal(
@@ -381,6 +437,10 @@ export class SiteHeader {
 
   readonly isSignatureActive = computed(() =>
     this.currentUrl().startsWith('/signature-creations'),
+  );
+
+  readonly isStoryActive = computed(
+    () => this.currentUrl().startsWith('/our-story') || this.currentUrl().startsWith('/academy'),
   );
 
   readonly isVisitActive = computed(() => this.currentUrl().startsWith('/visit-us'));
@@ -403,10 +463,19 @@ export class SiteHeader {
       path: '/signature-creations/recipes',
       icon: 'menu_book',
     },
+  ];
+
+  readonly storySubLinks: NavSubLink[] = [
+    {
+      label: 'Our Story',
+      description: 'Our ZOE + BREW philosophy, mission, and modern beverage destination vision',
+      path: '/our-story',
+      icon: 'auto_stories',
+    },
     {
       label: 'ZoeBrew Academy',
-      description: 'World-class beverage craft manual, 10 category masterclasses & sensory lab',
-      path: '/academy',
+      description: 'Learn the art of beverage craft across 10 masterclasses & live sensory lab',
+      path: '/our-story/academy',
       icon: 'school',
     },
   ];
@@ -444,13 +513,22 @@ export class SiteHeader {
 
   toggleSignatureDropdown(event: MouseEvent): void {
     event.stopPropagation();
+    this.storyOpen.set(false);
     this.visitOpen.set(false);
     this.signatureOpen.update((open) => !open);
+  }
+
+  toggleStoryDropdown(event: MouseEvent): void {
+    event.stopPropagation();
+    this.signatureOpen.set(false);
+    this.visitOpen.set(false);
+    this.storyOpen.update((open) => !open);
   }
 
   toggleVisitDropdown(event: MouseEvent): void {
     event.stopPropagation();
     this.signatureOpen.set(false);
+    this.storyOpen.set(false);
     this.visitOpen.update((open) => !open);
   }
 
@@ -458,24 +536,30 @@ export class SiteHeader {
     this.mobileSignatureOpen.update((open) => !open);
   }
 
+  toggleMobileStory(): void {
+    this.mobileStoryOpen.update((open) => !open);
+  }
+
   toggleMobileVisit(): void {
     this.mobileVisitOpen.update((open) => !open);
   }
 
   onDocumentClick(event: MouseEvent): void {
-    if (!this.visitOpen() && !this.signatureOpen()) {
+    if (!this.visitOpen() && !this.signatureOpen() && !this.storyOpen()) {
       return;
     }
     const target = event.target as Node | null;
     if (target && !this.hostRef.nativeElement.contains(target)) {
       this.visitOpen.set(false);
       this.signatureOpen.set(false);
+      this.storyOpen.set(false);
     }
   }
 
   closeAll(): void {
     this.menuOpen.set(false);
     this.signatureOpen.set(false);
+    this.storyOpen.set(false);
     this.visitOpen.set(false);
   }
 }
