@@ -1965,7 +1965,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 240 kcal | Protein 12 g | Carbs 40 g | Sugars 31 g | Fat 4 g"
   },
   "imageAlt": "Peach-Raspberry Yogurt — Smoothies signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.peachRaspberrySmoothie
 },
 {
   "id": "05-06-acai-berry-garden",
@@ -2004,7 +2004,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 260 kcal | Protein 3 g | Carbs 54 g | Sugars 35 g | Fat 5 g"
   },
   "imageAlt": "Acai-Berry Garden — Smoothies signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.acaiBerrySmoothie
 },
 {
   "id": "05-07-tropical-avocado-lime",
@@ -2043,7 +2043,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 285 kcal | Protein 6 g | Carbs 43 g | Sugars 29 g | Fat 12 g"
   },
   "imageAlt": "Tropical Avocado-Lime — Smoothies signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.avocadoLimeSmoothie
 },
 {
   "id": "05-08-orange-carrot-ginger",
@@ -2082,7 +2082,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 215 kcal | Protein 9 g | Carbs 40 g | Sugars 30 g | Fat 2 g"
   },
   "imageAlt": "Orange-Carrot-Ginger — Smoothies signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.citrusCarrotSmoothie
 },
 {
   "id": "05-09-chocolate-peanut-butter-banana",

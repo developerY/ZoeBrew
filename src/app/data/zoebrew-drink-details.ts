@@ -3226,6 +3226,748 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     ],
   },
 
+  'dragonfruit-pineapple-sunset': {
+    inspiration:
+      'A radiant tribute to coastal tropical fruit stands: vibrant ruby-magenta red dragonfruit (pitaya) and golden sun-ripened Maui pineapple are blended separately, then hand-marbled with velvety coconut cream so every draw reveals a dazzling sunset ribbon.',
+    tastingNotes: ['Electric Red Pitaya', 'Golden Maui Pineapple', 'Silky Coconut Cream', 'Bright Key Lime'],
+    bestWayToEnjoy:
+      'Admire the vivid magenta, gold, and ivory sunset marbling first, then sip slowly from bottom to top to taste how sweet golden pineapple lifts tart dragonfruit.',
+    bestTimeOfDay: 'Sunlit Morning or Afternoon Refresh',
+    vessel: '16 oz Tall Fluted Glass with Brass Straw',
+    prepTime: '4 min',
+    servingTemp: 'Frosty Blended · 32°F',
+    sensory: { sweetness: 4, brightness: 4, richness: 3, aroma: 4 },
+    ingredients: [
+      {
+        name: 'Organic Red Pitaya (Dragonfruit) Purée',
+        amount1x: '100 g (3.5 oz)',
+        amount2x: '200 g (7 oz)',
+        role: 'Electric natural magenta pigment & crisp berry-melon flavor',
+      },
+      {
+        name: 'Frozen Sun-Ripened Maui Pineapple Chunks',
+        amount1x: '1 cup',
+        amount2x: '2 cups',
+        role: 'Bright golden tropical core',
+      },
+      {
+        name: 'Chilled Young Coconut Cream & Water',
+        amount1x: '4.5 oz',
+        amount2x: '9 oz',
+        role: 'Silky white marbling ribbons',
+      },
+      {
+        name: 'Frozen Ripe Banana & Fresh Lime Juice',
+        amount1x: '0.5 banana + 0.5 oz lime',
+        amount2x: '1 banana + 1 oz lime',
+        role: 'Natural creamy body & citrus snap',
+      },
+      {
+        name: 'Fresh Pineapple Wedge, Pitaya Slice & Mint',
+        amount1x: '1 garnish set',
+        amount2x: '2 garnish sets',
+        role: 'Sunlit tropical plating',
+      },
+    ],
+    steps: [
+      {
+        title: 'Blend Golden Pineapple Base',
+        instruction:
+          'Pulse frozen Maui pineapple, half a banana, lime juice, and coconut water until thick, bright gold, and silky smooth.',
+        duration: '35 sec',
+      },
+      {
+        title: 'Blend Electric Pitaya Layer',
+        instruction:
+          'Blend frozen red pitaya purée with a splash of chilled coconut water until vibrant magenta and spoonably thick.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Marble with Coconut Cream',
+        instruction:
+          'Ribbon chilled coconut cream along the inside wall of a tall fluted glass, alternating scoops of golden pineapple and magenta pitaya.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Crown with a fresh pineapple triangle, ruby dragonfruit wedge, and crisp mint sprig alongside a brass straw.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Delicate floral almond shells pair effortlessly with bright tropical pitaya and coconut.',
+      },
+      {
+        itemId: 'golden-mango-passionfruit',
+        name: 'Golden Mango & Passionfruit',
+        reason: 'Side-by-side tropical tasting flight showcasing saffron mango beside electric magenta pitaya.',
+      },
+    ],
+    baristaTip:
+      'Blending the golden pineapple and magenta pitaya separately keeps their natural pigments crisp and vivid instead of turning muted orange.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 235,
+      totalFatG: 5,
+      saturatedFatG: 4.5,
+      carbsG: 47,
+      fiberG: 6,
+      sugarsG: 31,
+      addedSugarsG: 0,
+      proteinG: 2.5,
+      sodiumMg: 25,
+      caffeineMg: 0,
+      allergens: 'Contains coconut (tree nut). 100% vegan, dairy-free, gluten-free, and zero added sugar.',
+    },
+    sourcing:
+      'Organic Costa Rican red pitaya; sun-ripened Hawaiian pineapple; cold-pressed Thai young coconut cream.',
+    customizations: [
+      'Add organic hemp hearts or plant protein boost',
+      'Swap coconut cream for Greek yogurt',
+      'Add fresh grated ginger for a zesty tropical kick',
+    ],
+  },
+
+  'acai-blackberry-garden': {
+    inspiration:
+      'Inspired by authentic Brazilian açaí craft in Rio and Belém: we start with deeply rich, unsweetened organic Amazonian açaí berries, blending them with wild blackberries, blueberries, chia seeds, and airy swirls of probiotic coconut yogurt.',
+    tastingNotes: ['Wild Amazonian Açaí', 'Plump Blackberry', 'Dark Cacao Undertone', 'Velvety Coconut Yogurt'],
+    bestWayToEnjoy:
+      'Sip steadily through the wide brass straw so the tangy coconut yogurt ribbons balance the deep, earthy-berry richness of unsweetened açaí.',
+    bestTimeOfDay: 'Antioxidant Morning or Post-Workout Recovery',
+    vessel: '16 oz Clear Tumbler Glass on Stoneware Saucer',
+    prepTime: '4 min',
+    servingTemp: 'Frosty Blended · 33°F',
+    sensory: { sweetness: 3, brightness: 4, richness: 4, aroma: 4 },
+    ingredients: [
+      {
+        name: 'Unsweetened Organic Amazonian Açaí Purée',
+        amount1x: '100 g',
+        amount2x: '200 g',
+        role: 'Deep jewel-violet pigment & antioxidant backbone',
+      },
+      {
+        name: 'Frozen Wild Blackberries & Blueberries',
+        amount1x: '1 cup total',
+        amount2x: '2 cups total',
+        role: 'Rich orchard berry intensity',
+      },
+      {
+        name: 'Whipped Probiotic Coconut Yogurt',
+        amount1x: '2.5 oz',
+        amount2x: '5 oz',
+        role: 'Creamy white interior glass swirl',
+      },
+      {
+        name: 'Organic Black Chia Seeds & Ripe Banana',
+        amount1x: '1.5 tsp chia + 0.5 banana',
+        amount2x: '3 tsp chia + 1 banana',
+        role: 'Omega-3 texture & smooth body',
+      },
+      {
+        name: 'Pressed Organic Apple & Pomegranate Splash',
+        amount1x: '3.5 oz',
+        amount2x: '7 oz',
+        role: 'Bright fruit blend liquid',
+      },
+    ],
+    steps: [
+      {
+        title: 'Swirl Glass with Coconut Yogurt',
+        instruction:
+          'Drag ribbons of chilled probiotic coconut yogurt along the inside of a clear tumbler using the back of a spoon.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Blend Açaí & Dark Berries',
+        instruction:
+          'Blend unsweetened Amazonian açaí purée, wild blackberries, blueberries, banana, and chilled apple-pomegranate splash until deeply velvety.',
+        duration: '45 sec',
+      },
+      {
+        title: 'Fold in Organic Chia',
+        instruction:
+          'Pour smoothly into the yogurt-swirled glass and finish the crown with organic black chia seeds and a crisp mint leaf.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Plate with Fresh Berries',
+        instruction:
+          'Serve on a speckled stoneware saucer alongside fresh plump blackberries and blueberries.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Toasted nutty pastry adds warm crunch beside cool, jewel-toned açaí.',
+      },
+      {
+        itemId: 'cacao-peanut-banana-velvet',
+        name: 'Cacao, Roasted Peanut & Banana Velvet',
+        reason: 'A classic Brazilian bowl duo—deep açaí berries alongside rich cacao and roasted peanut.',
+      },
+    ],
+    baristaTip:
+      'Always use unsweetened açaí packs—its natural dark-berry and subtle cacao notes shine far brighter without refined cane syrup.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 265,
+      totalFatG: 7.5,
+      saturatedFatG: 3,
+      carbsG: 46,
+      fiberG: 9,
+      sugarsG: 26,
+      addedSugarsG: 0,
+      proteinG: 4.5,
+      sodiumMg: 30,
+      caffeineMg: 0,
+      allergens: 'Contains coconut (tree nut). 100% vegan, dairy-free, gluten-free, and zero added sugar.',
+    },
+    sourcing:
+      'Wild-harvested organic Pará Amazonian açaí; Oregon marionberries and blackberries; organic black chia seeds.',
+    customizations: [
+      'Add a spoonful of roasted almond or peanut butter',
+      'Swap coconut yogurt for high-protein Greek yogurt',
+      'Skip banana for a lower-carb berry blend',
+    ],
+  },
+
+  'valencia-orange-carrot-ginger': {
+    inspiration:
+      'Reimagining the classic fresh-pressed carrot-orange-ginger tonic as a lush, sun-drenched smoothie: sweet Valencia orange segments, cold-pressed heirloom carrot juice, ruby blood orange, and zesty ginger root deliver radiant sunrise color and clean energy.',
+    tastingNotes: ['Sun-Sweet Valencia Orange', 'Heirloom Sweet Carrot', 'Warm Golden Ginger', 'Velvety Citrus Cream'],
+    bestWayToEnjoy:
+      'Sip chilled right away while the freshly grated ginger perfume lifts the bright Valencia and blood orange oils.',
+    bestTimeOfDay: 'Bright Immunity Morning',
+    vessel: '16 oz Clear Ribbed Glass with Brass Straw',
+    prepTime: '4 min',
+    servingTemp: 'Chilled Blended · 35°F',
+    sensory: { sweetness: 3, brightness: 5, richness: 2, aroma: 5 },
+    ingredients: [
+      {
+        name: 'Cold-Pressed Heirloom Carrot Juice',
+        amount1x: '4.5 oz',
+        amount2x: '9 oz',
+        role: 'Luminous sunrise orange hue & earthy sweetness',
+      },
+      {
+        name: 'Fresh Peeled Valencia & Blood Orange Segments',
+        amount1x: '1 whole orange',
+        amount2x: '2 whole oranges',
+        role: 'Juicy vitamin-C citrus brightness',
+      },
+      {
+        name: 'Freshly Grated Organic Peruvian Ginger Root',
+        amount1x: '1 tsp',
+        amount2x: '2 tsp',
+        role: 'Warm invigorating spice',
+      },
+      {
+        name: 'Greek Yogurt (or Coconut Yogurt) & Frozen Mango',
+        amount1x: '3 oz yogurt + 0.5 cup mango',
+        amount2x: '6 oz yogurt + 1 cup mango',
+        role: 'Silky sunshine smoothie body',
+      },
+      {
+        name: 'Fresh Valencia Wheel & Blood Orange Wedge',
+        amount1x: '1 wheel + 1 wedge',
+        amount2x: '2 wheels + 2 wedges',
+        role: 'Luminous citrus presentation',
+      },
+    ],
+    steps: [
+      {
+        title: 'Combine Carrot & Whole Citrus',
+        instruction:
+          'Pour cold-pressed heirloom carrot juice into the blender with freshly peeled Valencia orange segments and a squeeze of ruby blood orange.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Add Ginger, Mango & Yogurt',
+        instruction:
+          'Add frozen golden mango, chilled yogurt, freshly grated ginger root, and a handful of crystal ice cubes.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Blend to Luminous Silk',
+        instruction:
+          'Blend on high until completely velvety and glowing tangerine orange with zero fibrous pulp.',
+        duration: '45 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Pour into a ribbed café glass, finish with a pinch of bright ginger-orange zest, and garnish with a Valencia wheel and blood orange wedge.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'blood-orange-rosemary-fizz',
+        name: 'Blood Orange & Rosemary Fizz',
+        reason: 'Double citrus brightness pairing creamy carrot-orange with sparkling rosemary fizz.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Sweet pistachio almond buttercream balances warm ginger spice.',
+      },
+    ],
+    baristaTip:
+      'Using whole peeled Valencia segments instead of orange juice alone retains pectin fiber, creating a naturally velvety emulsion with heirloom carrot juice.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 210,
+      totalFatG: 2,
+      saturatedFatG: 1,
+      carbsG: 41,
+      fiberG: 4.5,
+      sugarsG: 30,
+      addedSugarsG: 0,
+      proteinG: 8,
+      sodiumMg: 95,
+      caffeineMg: 0,
+      allergens: 'Contains Dairy (Greek yogurt; swap for coconut yogurt for 100% vegan). Gluten-free.',
+    },
+    sourcing:
+      'California Valencia and Moro blood oranges; organic Salinas Valley heirloom carrots; fresh Peruvian yellow ginger.',
+    customizations: [
+      'Make 100% vegan with whipped coconut yogurt or oat milk',
+      'Extra ginger kick (+1 tsp fresh cold-pressed ginger)',
+      'Add a pinch of fresh turmeric & cracked black pepper',
+    ],
+  },
+
+  'velvet-avocado-lime-coconut': {
+    inspiration:
+      'Inspired by beloved Southeast Asian avocado shakes (sinh tố bơ) and coastal key-lime crema: ripe Hass avocado lends an impossibly plush, mousse-like creaminess without a drop of dairy, brightened by tart key lime zest and chilled young coconut.',
+    tastingNotes: ['Buttery Hass Avocado', 'Zesty Key Lime', 'Young Coconut Cream', 'Sweet Golden Pineapple'],
+    bestWayToEnjoy:
+      'Draw through the brass straw to experience the cool pistachio-jade velvet beneath the lightly whipped coconut cloud and aromatic lime zest.',
+    bestTimeOfDay: 'Satisfying Midday Meal or Afternoon Treat',
+    vessel: '16 oz Stemmed Café Glass on Ceramic Saucer',
+    prepTime: '4 min',
+    servingTemp: 'Frosty Velvet · 34°F',
+    sensory: { sweetness: 3, brightness: 4, richness: 5, aroma: 4 },
+    ingredients: [
+      {
+        name: 'Ripe California Hass Avocado',
+        amount1x: '0.5 whole avocado',
+        amount2x: '1 whole avocado',
+        role: 'Silky pastel-jade mousse body & heart-healthy fats',
+      },
+      {
+        name: 'Chilled Young Coconut Water & Coconut Cream',
+        amount1x: '5 oz water + 1.5 oz cream',
+        amount2x: '10 oz water + 3 oz cream',
+        role: 'Hydrating tropical richness & cloud topping',
+      },
+      {
+        name: 'Frozen Golden Pineapple & Sweet Banana',
+        amount1x: '0.5 cup pineapple + 0.5 banana',
+        amount2x: '1 cup pineapple + 1 banana',
+        role: 'Bright natural fruit sweetness',
+      },
+      {
+        name: 'Freshly Squeezed Key Lime Juice & Zest',
+        amount1x: '0.75 oz juice + 0.5 tsp zest',
+        amount2x: '1.5 oz juice + 1 tsp zest',
+        role: 'Electric citrus contrast',
+      },
+      {
+        name: 'Fresh Lime Wedge & Ripe Avocado Garnish',
+        amount1x: '1 garnish set',
+        amount2x: '2 garnish sets',
+        role: 'Plated beside stemmed glass',
+      },
+    ],
+    steps: [
+      {
+        title: 'Emulsify Avocado & Coconut',
+        instruction:
+          'Blend ripe Hass avocado with chilled young coconut water and fresh key lime juice first until completely glossy and uniform.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Blend Frozen Fruit',
+        instruction:
+          'Add frozen golden pineapple, half a frozen banana, and ice; blend on high until spoonably plush and pastel pistachio-jade.',
+        duration: '40 sec',
+      },
+      {
+        title: 'Crown with Coconut Cloud',
+        instruction:
+          'Pour smoothly into a stemmed café glass and swirl chilled whipped coconut cream across the top.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Microplane Key Lime Zest',
+        instruction:
+          'Finish with freshly grated bright green lime zest directly over the coconut cloud and serve with a lime wedge on the saucer.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'yuzu-blossom-green-tea',
+        name: 'Yuzu Blossom Green Tea',
+        reason: 'Crisp citrus sencha refreshes the palate alongside velvety avocado-coconut richness.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Flaky warm pastry contrasts wonderfully against cool lime-kissed avocado cream.',
+      },
+    ],
+    baristaTip:
+      'Fresh key lime juice not only brightens the rich avocado—it also prevents oxidation so the smoothie holds its luminous pastel jade color from first sip to last.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 310,
+      totalFatG: 16,
+      saturatedFatG: 6.5,
+      carbsG: 39,
+      fiberG: 7.5,
+      sugarsG: 23,
+      addedSugarsG: 0,
+      proteinG: 4,
+      sodiumMg: 45,
+      caffeineMg: 0,
+      allergens: 'Contains coconut (tree nut). 100% vegan, dairy-free, gluten-free, and zero added sugar.',
+    },
+    sourcing:
+      'California Santa Barbara Hass avocados; organic Thai young coconuts; fresh Florida key limes.',
+    customizations: [
+      'Add a scoop of Uji ceremonial matcha for a vibrant green boost',
+      'Skip whipped coconut cloud for a lighter finish',
+      'Add organic baby spinach for extra greens',
+    ],
+  },
+
+  'cacao-peanut-banana-velvet': {
+    inspiration:
+      'A decadent yet clean-ingredient café favorite: single-origin raw Peruvian cacao, stone-ground roasted peanut butter, sweet caramelized Medjool date, and frozen banana blend into a milkshake-velvety cup with zero refined sugar.',
+    tastingNotes: ['Single-Origin Raw Cacao', 'Roasted Peanut', 'Caramel Medjool Date', 'Flaky Sea Salt'],
+    bestWayToEnjoy:
+      'Sip slowly like a chilled artisanal milkshake—each draw finishes with toasted peanut warmth and a hint of Maldon sea salt.',
+    bestTimeOfDay: 'Sustained Energy Breakfast or Dessert',
+    vessel: '16 oz Heavy Café Glass with Brass Straw',
+    prepTime: '4 min',
+    servingTemp: 'Thick Frosty · 32°F',
+    sensory: { sweetness: 4, brightness: 1, richness: 5, aroma: 4 },
+    ingredients: [
+      {
+        name: 'Single-Origin Raw Peruvian Cacao Powder',
+        amount1x: '2 tbsp (12 g)',
+        amount2x: '4 tbsp (24 g)',
+        role: 'Deep velvety dark chocolate backbone',
+      },
+      {
+        name: 'Stone-Ground Roasted Peanut Butter',
+        amount1x: '2 tbsp',
+        amount2x: '4 tbsp',
+        role: 'Nutty richness & plant protein',
+      },
+      {
+        name: 'Frozen Ripe Banana & Pitted Medjool Date',
+        amount1x: '1 whole banana + 1 date',
+        amount2x: '2 bananas + 2 dates',
+        role: 'Creamy milkshake texture & natural caramel',
+      },
+      {
+        name: 'Chilled Barista Oat Milk',
+        amount1x: '8 oz',
+        amount2x: '16 oz',
+        role: 'Silky plant-based blend',
+      },
+      {
+        name: 'Cacao Nibs & Flaky Sea Salt Garnish',
+        amount1x: '1 tsp nibs + 1 pinch salt',
+        amount2x: '2 tsp nibs + 2 pinches salt',
+        role: 'Crisp chocolate crunch & flavor lift',
+      },
+    ],
+    steps: [
+      {
+        title: 'Blend Liquid & Medjool Date',
+        instruction:
+          'Pulse chilled oat milk with the pitted Medjool date and raw Peruvian cacao powder first so the date breaks down seamlessly.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Add Roasted Peanut & Banana',
+        instruction:
+          'Add stone-ground roasted peanut butter, frozen ripe banana coins, and a small scoop of ice.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Whip to Milkshake Velvet',
+        instruction:
+          'Blend on high until thick, glossy, and deeply chocolate-hued with zero grit.',
+        duration: '45 sec',
+      },
+      {
+        title: 'Finish with Nibs & Sea Salt',
+        instruction:
+          'Pour into a chilled glass and crown with roasted cacao nibs and a delicate pinch of flaky sea salt.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'single-origin-espresso',
+        name: 'Single-Origin Double Espresso',
+        reason: 'Pair alongside a crisp espresso—or ask us to blend a shot right in for a mocha power shake.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Toasted sesame and rich dark cacao make an unforgettable morning indulgence.',
+      },
+    ],
+    baristaTip:
+      'A single pinch of flaky sea salt transforms raw cacao and roasted peanut butter from simple sweetness into patisserie-level depth.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 385,
+      totalFatG: 17,
+      saturatedFatG: 3,
+      carbsG: 49,
+      fiberG: 8,
+      sugarsG: 24,
+      addedSugarsG: 0,
+      proteinG: 13,
+      sodiumMg: 165,
+      caffeineMg: 12,
+      allergens: 'Contains Peanuts and certified gluten-free oat (swap peanut butter for almond or sunflower butter). 100% vegan and dairy-free.',
+    },
+    sourcing:
+      'Organic fair-trade Peruvian Criollo cacao; small-batch roasted Valencia peanuts; Coachella Valley Medjool dates.',
+    customizations: [
+      'Swap peanut butter for roasted almond butter or nut-free sunflower seed butter',
+      'Add a shot of single-origin cold brew or espresso',
+      'Add 20 g organic plant protein powder',
+    ],
+  },
+
+  'green-glow-pineapple-kiwi': {
+    inspiration:
+      'Designed to prove that a deeply nutrient-dense fruit-and-vegetable smoothie can taste bright, crisp, and joyful: tender baby spinach and cool English cucumber disappear into a sunlit burst of sweet golden pineapple, tangy green kiwi, and garden mint.',
+    tastingNotes: ['Sweet Golden Pineapple', 'Tangy Green Kiwi', 'Crisp Garden Cucumber', 'Cool Fresh Mint'],
+    bestWayToEnjoy:
+      'Sip ice-cold for a crisp, revitalizing emerald lift—zero grassy heaviness, pure orchard-and-garden freshness.',
+    bestTimeOfDay: 'Revitalizing Morning or Post-Studio Reset',
+    vessel: '16 oz Clear Highball Glass with Brass Straw',
+    prepTime: '4 min',
+    servingTemp: 'Crisp Frosty · 34°F',
+    sensory: { sweetness: 3, brightness: 5, richness: 2, aroma: 4 },
+    ingredients: [
+      {
+        name: 'Organic Tender Baby Spinach Leaves',
+        amount1x: '1.5 packed cups',
+        amount2x: '3 packed cups',
+        role: 'Vibrant emerald chlorophyll & gentle leafy nutrition',
+      },
+      {
+        name: 'Crisp English Cucumber & Fresh Mint Leaves',
+        amount1x: '0.5 cup cucumber + 6 leaves',
+        amount2x: '1 cup cucumber + 12 leaves',
+        role: 'Cooling botanical hydration',
+      },
+      {
+        name: 'Frozen Golden Pineapple & Ripe Green Kiwi',
+        amount1x: '0.75 cup pineapple + 1 kiwi',
+        amount2x: '1.5 cups pineapple + 2 kiwis',
+        role: 'Bright tropical sweetness & tangy sparkle',
+      },
+      {
+        name: 'Chilled Coconut Water & Meyer Lemon Juice',
+        amount1x: '6 oz coconut water + 0.5 oz lemon',
+        amount2x: '12 oz coconut water + 1 oz lemon',
+        role: 'Electrolyte crispness & vibrant color lock',
+      },
+      {
+        name: 'Fresh Green Kiwi Wheel & Mint Sprig',
+        amount1x: '1 wheel + 1 sprig',
+        amount2x: '2 wheels + 2 sprigs',
+        role: 'Fresh garden garnish',
+      },
+    ],
+    steps: [
+      {
+        title: 'Liquefy Greens & Cucumber First',
+        instruction:
+          'Blend tender baby spinach, English cucumber, mint leaves, and chilled coconut water first until completely emerald and silky.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Add Pineapple, Kiwi & Lemon',
+        instruction:
+          'Add frozen golden pineapple, peeled ripe green kiwi, freshly squeezed Meyer lemon, and crystal ice.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Blend to Crisp Smoothness',
+        instruction:
+          'Blend on high until airy, glowing jade-emerald, and completely smooth.',
+        duration: '35 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Pour into a chilled glass and finish with a fresh sliced kiwi wheel and bright mint sprig.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'cucumber-mint-sparkling-kombucha',
+        name: 'Cucumber Mint Sparkling Kombucha',
+        reason: 'Shares crisp garden cucumber and mint aromatics for a refreshing wellness pairing.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Balances a light, garden-fresh green smoothie with crisp savory-sweet pastry.',
+      },
+    ],
+    baristaTip:
+      'Blending baby spinach and cucumber with liquid before adding frozen fruit eliminates tiny leaf flecks and yields a velvety, restaurant-grade green smoothie.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 165,
+      totalFatG: 0.5,
+      saturatedFatG: 0,
+      carbsG: 39,
+      fiberG: 5.5,
+      sugarsG: 27,
+      addedSugarsG: 0,
+      proteinG: 3.5,
+      sodiumMg: 75,
+      caffeineMg: 0,
+      allergens: 'Contains coconut water (tree nut; swap for filtered spring water if needed). 100% vegan, dairy-free, gluten-free, and zero added sugar.',
+    },
+    sourcing:
+      'Organic Salinas baby spinach; greenhouse English cucumbers; California Hayward green kiwis; young coconut water.',
+    customizations: [
+      'Add a quarter ripe avocado for extra creaminess',
+      'Add fresh grated ginger root for a warming kick',
+      'Swap coconut water for cold-brewed sencha green tea',
+    ],
+  },
+
+  'orchard-peach-raspberry-swirl': {
+    inspiration:
+      'Our signature seasonal stone-fruit creation inspired by sun-warmed orchard peaches and ruby raspberry Melba parfaits: ripe yellow peaches are blended golden and marbled with tart crushed raspberry purée and cool Greek yogurt clouds.',
+    tastingNotes: ['Sun-Ripened Yellow Peach', 'Tart Ruby Raspberry', 'Whipped Greek Yogurt', 'Meyer Lemon Zest'],
+    bestWayToEnjoy:
+      'Drink slowly through the marbled layers so fragrant sweet peach alternates with bright ruby raspberry tang and cool yogurt cream.',
+    bestTimeOfDay: 'Warm Afternoon Seasonal Treat',
+    vessel: '16 oz Tall Clear Glass on Terracotta Saucer',
+    prepTime: '4 min',
+    servingTemp: 'Frosty Marbled · 33°F',
+    sensory: { sweetness: 4, brightness: 4, richness: 3, aroma: 5 },
+    ingredients: [
+      {
+        name: 'Peak-Season Yellow Orchard Peaches',
+        amount1x: '1.25 cups frozen ripe slices',
+        amount2x: '2.5 cups frozen ripe slices',
+        role: 'Fragrant sunlit apricot-gold base',
+      },
+      {
+        name: 'Crushed Ruby Red Raspberry Purée',
+        amount1x: '2 oz',
+        amount2x: '4 oz',
+        role: 'Jewel-red tart marbling ribbons',
+      },
+      {
+        name: 'Whipped Grass-Fed Greek Yogurt',
+        amount1x: '3.5 oz',
+        amount2x: '7 oz',
+        role: 'Cool creamy protein-rich swirl',
+      },
+      {
+        name: 'Organic Wildflower Honey & Meyer Lemon Zest',
+        amount1x: '1 tsp honey + pinch zest',
+        amount2x: '2 tsp honey + 2 pinches zest',
+        role: 'Floral stone-fruit elevation',
+      },
+      {
+        name: 'Fresh Ripe Peach Slice & Plump Raspberries',
+        amount1x: '1 slice + 2 berries',
+        amount2x: '2 slices + 4 berries',
+        role: 'Seasonal orchard garnish',
+      },
+    ],
+    steps: [
+      {
+        title: 'Blend Golden Orchard Peach Base',
+        instruction:
+          'Blend frozen yellow peaches, half of the Greek yogurt, a splash of chilled milk, wildflower honey, and Meyer lemon zest until luminous gold and thick.',
+        duration: '40 sec',
+      },
+      {
+        title: 'Swirl Ruby Raspberry & Yogurt',
+        instruction:
+          'Spoon ribbons of tart crushed raspberry purée and the remaining whipped Greek yogurt along the inside wall of a tall chilled glass.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Pour Marbled Layers',
+        instruction:
+          'Pour the golden peach smoothie smoothly into the glass, pausing midway to add a final ribbon of ruby raspberry for dramatic color marbling.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Perch a fresh ripe peach wedge on the rim alongside two plump red raspberries and a brass straw.',
+        duration: '15 sec',
+      },
+    ],
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Stone-fruit peach and ruby raspberry harmonize like a classic French summer tart.',
+      },
+      {
+        itemId: 'jasmine-pear-cold-brew-green-tea',
+        name: 'Jasmine Pear Cold-Steeped Green Tea',
+        reason: 'Light floral orchard tea pairs effortlessly alongside creamy peach-raspberry fruit.',
+      },
+    ],
+    baristaTip:
+      'A whisper of fresh Meyer lemon zest unlocks the volatile lactone aromatics in peaches, making the orchard fruit taste even brighter when served ice-cold.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 245,
+      totalFatG: 3.5,
+      saturatedFatG: 2,
+      carbsG: 43,
+      fiberG: 5,
+      sugarsG: 33,
+      addedSugarsG: 5,
+      proteinG: 11,
+      sodiumMg: 55,
+      caffeineMg: 0,
+      allergens: 'Contains Dairy (Greek yogurt; swap for coconut yogurt and agave for 100% vegan). Gluten-free.',
+    },
+    sourcing:
+      'Central Valley freestone yellow peaches; California coastal red raspberries; pasture-raised Greek yogurt; local wildflower honey.',
+    customizations: [
+      'Make 100% vegan with whipped coconut yogurt and raw agave',
+      'Skip honey for zero added sweetener',
+      'Add a sprinkle of house toasted granola on top',
+    ],
+  },
+
   'garden-rose-cardamom-mist': {
     inspiration:
       'Inspired by Persian courtyard gardens at dusk, Garden Rose & Cardamom Mist weaves fragrant Damascus rosewater and cracked green cardamom into color-shifting butterfly pea flower tea and crisp spring effervescence.',

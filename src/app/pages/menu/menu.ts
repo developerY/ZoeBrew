@@ -149,6 +149,55 @@ import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
           </div>
         }
 
+        @if (selectedCategory() === 'smoothies') {
+          <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 max-w-2xl">
+                <span class="font-label text-label-sm text-citrus uppercase">
+                  Smoothies Bar · 9 Vibrant Offerings
+                </span>
+                <h2 class="font-headline text-headline-sm text-on-surface text-balance">
+                  Fresh, Colorful &amp; Delicious Blended Drinks.
+                </h2>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Whole sun-ripened tropical fruits, jewel-toned berries, bright citrus-root blends,
+                  velvety creamy creations, emerald fruit-and-vegetable greens, and marbled seasonal
+                  orchard smoothies—100% real color from whole botanicals.
+                </p>
+              </div>
+              <span class="font-label text-label-sm text-primary uppercase whitespace-nowrap shrink-0">
+                Tropical · Berry · Citrus · Creamy · Greens · Seasonal
+              </span>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant/70 flex flex-wrap items-center gap-x-gutter-lg gap-y-2">
+              <span class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+                <span class="h-3 w-3 rounded-full bg-amber-400 border border-black/10" aria-hidden="true"></span>
+                Saffron Mango &amp; Turmeric
+              </span>
+              <span class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+                <span class="h-3 w-3 rounded-full bg-fuchsia-600 border border-black/10" aria-hidden="true"></span>
+                Pitaya &amp; Wild Berries
+              </span>
+              <span class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+                <span class="h-3 w-3 rounded-full bg-purple-800 border border-black/10" aria-hidden="true"></span>
+                Amazonian Açaí &amp; Chia
+              </span>
+              <span class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+                <span class="h-3 w-3 rounded-full bg-orange-500 border border-black/10" aria-hidden="true"></span>
+                Valencia Citrus &amp; Carrot
+              </span>
+              <span class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+                <span class="h-3 w-3 rounded-full bg-emerald-500 border border-black/10" aria-hidden="true"></span>
+                Avocado Lime &amp; Spinach Kiwi
+              </span>
+              <span class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+                <span class="h-3 w-3 rounded-full bg-rose-400 border border-black/10" aria-hidden="true"></span>
+                Orchard Peach &amp; Raspberry
+              </span>
+            </div>
+          </div>
+        }
+
         <div class="mb-gutter-lg flex items-center justify-between gap-gutter-md">
           <p class="font-label text-label-sm text-on-surface-variant tabular-nums">
             Showing {{ filteredItems().length }}

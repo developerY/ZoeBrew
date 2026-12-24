@@ -96,9 +96,9 @@ test('EVERY page across the entire ZoeBrew site has ZERO reused photographs', ()
     ACADEMY_IMAGES.mocktailCraft,
   ]);
 
-  // 100 Signature Recipes (all 48 featured studio photos are 100% unique across the entire 100-recipe page!)
+  // 100 Signature Recipes (all 52 featured studio photos are 100% unique across the entire 100-recipe page!)
   const recipePhotos = SIGNATURE_RECIPES.map((r) => r.imageUrl).filter((u): u is string => u !== null);
-  assert.equal(recipePhotos.length, 48);
+  assert.equal(recipePhotos.length, 52);
   assertAllUnique('100 Signature Recipes', recipePhotos);
   for (const cat of RECIPE_CATEGORIES) {
     const inCat = SIGNATURE_RECIPES.filter((r) => r.categoryId === cat.id);
@@ -137,9 +137,9 @@ test('EVERY page across the entire ZoeBrew site has ZERO reused photographs', ()
   ]);
 });
 
-test('all 52 remaining botanical specimen recipes generate unique valid plate specs', () => {
+test('all 48 remaining botanical specimen recipes generate unique valid plate specs', () => {
   const plateRecipes = SIGNATURE_RECIPES.filter((r) => r.imageUrl === null);
-  assert.equal(plateRecipes.length, 52);
+  assert.equal(plateRecipes.length, 48);
 
   const gradientIds = new Set<string>();
   for (const recipe of plateRecipes) {
@@ -152,7 +152,7 @@ test('all 52 remaining botanical specimen recipes generate unique valid plate sp
     assert.ok(!gradientIds.has(spec.gradientId), `Duplicate SVG gradientId ${spec.gradientId}`);
     gradientIds.add(spec.gradientId);
   }
-  assert.equal(gradientIds.size, 52);
+  assert.equal(gradientIds.size, 48);
 });
 
 test('key menu items and featured recipes match their exact drink photography', () => {
@@ -183,6 +183,13 @@ test('key menu items and featured recipes match their exact drink photography', 
   assert.equal(menuById.get('blueberry-sage-botanical-kombucha')?.imageUrl, ZOEBREW_IMAGES.blueberrySageKombucha);
   assert.equal(menuById.get('pomegranate-rose-seasonal-kombucha')?.imageUrl, ZOEBREW_IMAGES.pomegranateRoseKombucha);
   assert.equal(menuById.get('cucumber-mint-sparkling-kombucha')?.imageUrl, ZOEBREW_IMAGES.cucumberMintKombucha);
+  assert.equal(menuById.get('dragonfruit-pineapple-sunset')?.imageUrl, ZOEBREW_IMAGES.dragonfruitTropicalSmoothie);
+  assert.equal(menuById.get('acai-blackberry-garden')?.imageUrl, ZOEBREW_IMAGES.acaiBerrySmoothie);
+  assert.equal(menuById.get('valencia-orange-carrot-ginger')?.imageUrl, ZOEBREW_IMAGES.citrusCarrotSmoothie);
+  assert.equal(menuById.get('velvet-avocado-lime-coconut')?.imageUrl, ZOEBREW_IMAGES.avocadoLimeSmoothie);
+  assert.equal(menuById.get('cacao-peanut-banana-velvet')?.imageUrl, ZOEBREW_IMAGES.chocolatePbSmoothie);
+  assert.equal(menuById.get('green-glow-pineapple-kiwi')?.imageUrl, ZOEBREW_IMAGES.greenGlowSmoothie);
+  assert.equal(menuById.get('orchard-peach-raspberry-swirl')?.imageUrl, ZOEBREW_IMAGES.peachRaspberrySmoothie);
   assert.equal(menuById.get('smoked-pineapple-mule')?.imageUrl, ZOEBREW_IMAGES.smokedPineappleMule);
   assert.equal(menuById.get('garden-rose-cardamom-mist')?.imageUrl, ZOEBREW_IMAGES.gardenRoseCardamomMist);
   assert.equal(menuById.get('matcha-black-sesame-croissant')?.imageUrl, ZOEBREW_IMAGES.matchaSesameCroissant);
@@ -207,6 +214,10 @@ test('key menu items and featured recipes match their exact drink photography', 
   assert.equal(recipeByCode.get('04.05')?.imageUrl, ZOEBREW_IMAGES.jasminePearGreenTea);
   assert.equal(recipeByCode.get('04.08')?.imageUrl, ZOEBREW_IMAGES.blueberryMatchaCooler);
   assert.equal(recipeByCode.get('05.04')?.imageUrl, ZOEBREW_IMAGES.greenGlowSmoothie);
+  assert.equal(recipeByCode.get('05.05')?.imageUrl, ZOEBREW_IMAGES.peachRaspberrySmoothie);
+  assert.equal(recipeByCode.get('05.06')?.imageUrl, ZOEBREW_IMAGES.acaiBerrySmoothie);
+  assert.equal(recipeByCode.get('05.07')?.imageUrl, ZOEBREW_IMAGES.avocadoLimeSmoothie);
+  assert.equal(recipeByCode.get('05.08')?.imageUrl, ZOEBREW_IMAGES.citrusCarrotSmoothie);
   assert.equal(recipeByCode.get('05.09')?.imageUrl, ZOEBREW_IMAGES.chocolatePbSmoothie);
   assert.equal(recipeByCode.get('07.09')?.imageUrl, ZOEBREW_IMAGES.watermelonLimeCooler);
   assert.equal(recipeByCode.get('09.06')?.imageUrl, ZOEBREW_IMAGES.autumnPumpkinChai);
