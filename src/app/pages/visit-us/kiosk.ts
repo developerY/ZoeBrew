@@ -193,8 +193,8 @@ import {
               <div class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden">
                 <div class="aspect-[16/10] w-full bg-surface-container overflow-hidden">
                   <app-editorial-image
-                    [src]="brandImages.heroBeverages"
-                    alt="Freshly prepared ZoeBrew iced coffee, ceremonial matcha, hibiscus tea, and botanical mocktail ready for mobile or kiosk pickup"
+                    [src]="brandImages.heroDrinkFlight"
+                    alt="Freshly prepared ZoeBrew iced coffee, ceremonial matcha, boba milk tea, and botanical refresher spread ready for mobile or kiosk pickup"
                   />
                 </div>
                 <div class="p-gutter-lg flex flex-col gap-gutter-md">

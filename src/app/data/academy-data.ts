@@ -500,9 +500,9 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
     heroImageAlt: 'Rich tiger-striped espresso extracting from a bottomless portafilter onto a precision scale',
     galleryImages: [
       {
-        url: ZOEBREW_IMAGES.honeyLavenderFlatWhite,
-        alt: 'Velvety Honey Lavender Flat White with rosette latte art',
-        caption: 'Glossy microfoam and restrained floral aromatics',
+        url: ZOEBREW_IMAGES.artisanLatteMocha,
+        alt: 'Artisanal oat milk latte with glossy rosetta microfoam and cinnamon-cocoa dusting',
+        caption: 'Glossy wet-paint microfoam and clean rosetta contrast',
       },
       {
         url: ZOEBREW_IMAGES.copperCremaColdBrew,
@@ -510,9 +510,9 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
         caption: 'Standardized cold-brew dilution and stable cold foam',
       },
       {
-        url: ZOEBREW_IMAGES.catCoffee,
-        alt: 'Iced specialty coffee layered in ribbed glass',
-        caption: 'Ice-accounted iced coffee structure',
+        url: ZOEBREW_IMAGES.honeyLavenderFlatWhite,
+        alt: 'Velvety Honey Lavender Flat White with rosette latte art',
+        caption: 'Restrained floral syrup calibration without masking espresso',
       },
     ],
     keyHighlights: [
@@ -870,9 +870,9 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
         caption: 'Delicate floral restraint and fruit-tea clarity',
       },
       {
-        url: ZOEBREW_IMAGES.storyCraft,
-        alt: 'Craft beverage preparation studio',
-        caption: 'Precision batch cooling and topping portion control',
+        url: ZOEBREW_IMAGES.taroUbeBoba,
+        alt: 'Pastel lavender taro and ube milk tea with dark tapioca pearls and coconut cream cap',
+        caption: 'Creamy taro & ube layering with calibrated pearl chew',
       },
     ],
     keyHighlights: [
@@ -1374,9 +1374,9 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
     heroImageAlt: 'Flat-lay of crimson hibiscus petals, Damascus rosebuds, fresh rosemary, green cardamom, and glass infusion carafes',
     galleryImages: [
       {
-        url: ZOEBREW_IMAGES.catBotanical,
-        alt: 'Rose and hibiscus botanical drink garnished with edible petals',
-        caption: 'Elegant floral aroma without perfumey overload',
+        url: ZOEBREW_IMAGES.gardenRoseCardamomMist,
+        alt: 'Sparkling butterfly pea violet and rosewater drink with green cardamom pods',
+        caption: 'Translucent butterfly-pea and rosewater layering with green cardamom',
       },
       {
         url: ZOEBREW_IMAGES.elderflowerMintInfusion,
@@ -1384,9 +1384,9 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
         caption: 'Crystal clarity and cool garden refreshment',
       },
       {
-        url: ZOEBREW_IMAGES.seasonalFloral,
-        alt: 'Seasonal floral craft drink in sunlit studio',
-        caption: 'Verified culinary blossoms and clean tweezers plating',
+        url: ZOEBREW_IMAGES.catBotanical,
+        alt: 'Rose and hibiscus botanical drink garnished with edible petals',
+        caption: 'Luminous crimson hibiscus steep with rosemary restraint',
       },
     ],
     keyHighlights: [
@@ -1713,9 +1713,9 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
         caption: 'Bittersweet structure, fine bubbles, and expressed peel oil',
       },
       {
-        url: ACADEMY_IMAGES.botanicalLab,
-        alt: 'Culinary botanicals and citrus wheels for zero-proof infusions',
-        caption: 'Verified food-grade aromatics and 0.0% ingredient audits',
+        url: ZOEBREW_IMAGES.smokedPineappleMule,
+        alt: 'Zero-proof Smoked Pineapple Mule in copper mug over crushed ice with charred pineapple and jalapeño',
+        caption: 'Crushed-ice ginger mule with charred pineapple and fresh jalapeño bite',
       },
     ],
     keyHighlights: [
@@ -1875,8 +1875,8 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
     heroImageAlt: 'Seasonal floral signature beverage crafted in warm studio sunlight',
     galleryImages: [
       {
-        url: ZOEBREW_IMAGES.heroBeverages,
-        alt: 'Full ZoeBrew seasonal beverage spread',
+        url: ZOEBREW_IMAGES.heroDrinkFlight,
+        alt: 'Five-drink sunlit seasonal beverage flight across coffee, matcha, hibiscus, mango, and citrus',
         caption: 'Cohesive color stories across spring, summer, autumn, and winter',
       },
       {
@@ -2041,18 +2041,18 @@ export const CATEGORY_MASTERCLASSES: readonly CategoryMasterclass[] = [
     galleryImages: [
       {
         url: ZOEBREW_IMAGES.matchaSesameCroissant,
-        alt: 'Flaky butter croissants plated cleanly on travertine',
-        caption: 'Crisp honeycomb crust preserved through proper steam rest',
+        alt: 'Twice-baked French butter croissant drizzled with Uji matcha glaze and black sesame seeds',
+        caption: 'Crisp laminated honeycomb crust with Uji matcha and black sesame glaze',
       },
       {
         url: ZOEBREW_IMAGES.rosePistachioMacarons,
-        alt: 'Rose and pistachio macarons arranged on stone',
+        alt: 'Three blush Damascus rose and pistachio French macarons on travertine dish',
         caption: 'Delicate floral restraint and clear tree-nut labeling',
       },
       {
-        url: ZOEBREW_IMAGES.visitInterior,
-        alt: 'Sunlit ZoeBrew café interior and pastry bar',
-        caption: 'Protected display presentation and FIFO rotation',
+        url: ZOEBREW_IMAGES.butterCroissantsCrop,
+        alt: 'Flaky butter croissants plated beside espresso on travertine',
+        caption: 'Protected display presentation and FIFO morning rotation',
       },
     ],
     keyHighlights: [
