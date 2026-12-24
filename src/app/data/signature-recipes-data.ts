@@ -3028,7 +3028,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 70 kcal | Protein 0 g | Carbs 18 g | Sugars 16 g | Fat 0 g"
   },
   "imageAlt": "Cucumber-Mint Garden Spritz — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.cucumberMintGardenSpritz
 },
 {
   "id": "08-03-tropical-passion-mojito-zero",
@@ -3068,7 +3068,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 145 kcal | Protein 1 g | Carbs 36 g | Sugars 31 g | Fat 0 g"
   },
   "imageAlt": "Tropical Passion Mojito Zero — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.tropicalPassionMojito
 },
 {
   "id": "08-04-velvet-espresso-nightcap-zero",
@@ -3109,7 +3109,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 145 kcal | Protein 1 g | Carbs 31 g | Sugars 26 g | Fat 0 g | Caffeine 125 mg"
   },
   "imageAlt": "Velvet Espresso Nightcap Zero — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.velvetEspressoNightcap
 },
 {
   "id": "08-05-ginger-pear-mule-zero",
@@ -3187,7 +3187,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 135 kcal | Protein 0 g | Carbs 34 g | Sugars 31 g | Fat 0 g"
   },
   "imageAlt": "Rose-Lychee Royale Zero — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.roseLycheeRoyale
 },
 {
   "id": "08-07-blood-orange-bitter-style-spritz",
@@ -3228,7 +3228,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 120 kcal | Protein 1 g | Carbs 30 g | Sugars 27 g | Fat 0 g"
   },
   "imageAlt": "Blood Orange Bitter-Style Spritz — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.bloodOrangeBitterSpritz
 },
 {
   "id": "08-08-pineapple-sage-colada-zero",
@@ -3307,7 +3307,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 125 kcal | Protein 1 g | Carbs 30 g | Sugars 26 g | Fat 0 g"
   },
   "imageAlt": "Blackberry-Lavender Sour Zero — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.blackberryLavenderSour
 },
 {
   "id": "08-10-pomegranate-spice-celebration-punch",

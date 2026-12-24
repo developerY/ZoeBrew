@@ -5597,6 +5597,573 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     ],
   },
 
+  'cucumber-mint-garden-spritz': {
+    inspiration:
+      'Inspired by sunlit conservatory aperitifs, this crisp botanical spritz captures the cooling clarity of cold-pressed English cucumber, clapped garden spearmint, and key lime over crystal-clear sparkling mineral water.',
+    tastingNotes: ['Crisp English Cucumber', 'Cool Garden Spearmint', 'Bright Key Lime', 'Dry Mineral Sparkle'],
+    bestWayToEnjoy:
+      'Hold the stemmed wine glass by its stem to keep the spritz icy cold—inhale the aromatic mint bouquet on every sip before the refreshing cucumber finish lands.',
+    bestTimeOfDay: 'Sunlit Aperitif Hour or Afternoon Refresh',
+    vessel: '12 oz Tall Stemmed Crystal Wine Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 34°F (1°C)',
+    sensory: { sweetness: 2, brightness: 5, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'hibiscus-coastal-spritz-menu',
+        name: 'Hibiscus Coastal Spritz',
+        reason: 'Creates a refined emerald-and-ruby botanical spritz flight for two.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Crisp cucumber and lime lift delicate floral almond buttercream.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-pressed English cucumber juice', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Garden Base' },
+      { name: 'Freshly squeezed key lime juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Citrus Snap' },
+      { name: 'Organic cane simple syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Gentle Balance' },
+      { name: 'Fresh garden spearmint leaves', amount1x: '6 leaves + crown', amount2x: '12 leaves + 2 crowns', role: 'Botanical Aroma' },
+      { name: 'High-sparkle mineral water', amount1x: '5 oz (150 ml)', amount2x: '10 oz (300 ml)', role: 'Effervescence' },
+      { name: 'Coiled cucumber ribbon & lime wheel', amount1x: '1 ribbon + 1 wheel', amount2x: '2 ribbons + 2 wheels', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Ribbon the Glass',
+        instruction:
+          'Shave a paper-thin lengthwise ribbon of crisp English cucumber and gently coil it along the inside wall of a chilled stemmed crystal wine glass, then fill with clear ice cubes.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Clap Mint & Shake Base',
+        instruction:
+          'Clap 6 fresh spearmint leaves once between your palms to release volatile oils without bruising, then shake briefly with cold-pressed cucumber juice, key lime, and cane syrup.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Fine-Strain Over Ice',
+        instruction:
+          'Double-strain the emerald-clear cucumber base into the ribbon-lined wine glass so the liquid stays luminous and clean.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Top with Sparkle & Crown',
+        instruction:
+          'Pour chilled sparkling mineral water gently down the glass side, lift once with a bar spoon, and crown with a lush mint sprig and skewered lime wheel.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Never muddle mint aggressively—a single firm clap releases bright menthol aromatics while keeping chlorophyll bitterness completely out of the glass.',
+    nutrition: {
+      servingSize: '12 fl oz (355 ml)',
+      calories: 70,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 18,
+      fiberG: 0.5,
+      sugarsG: 16,
+      addedSugarsG: 12,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'Hydroponic seedless English cucumbers cold-pressed each morning; fresh greenhouse spearmint; organic key limes; alpine mineral spring water.',
+    customizations: [
+      'Unsweetened Dry Aperitif (omit cane syrup)',
+      'Add a splash of European elderflower cordial',
+    ],
+  },
+
+  'tropical-passion-mojito-zero': {
+    inspiration:
+      'Reimagining the beloved Cuban mojito through a sun-drenched tropical lens—tangy golden passionfruit and sweet pressed pineapple replace rum while hand-clapped mint and crisp lime keep every sip vibrant and feather-light.',
+    tastingNotes: ['Tangy Golden Passionfruit', 'Sun-Sweet Pineapple', 'Crisp Key Lime', 'Fresh Garden Mint'],
+    bestWayToEnjoy:
+      'Give the glass one gentle swirl with the bamboo straw so the ruby-speckled passionfruit purée lifts into the sparkling crushed ice alongside the mint aroma.',
+    bestTimeOfDay: 'Warm Afternoon Patio or Festive Social',
+    vessel: '12 oz Cut-Crystal Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Crushed Ice · 33°F (1°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'smoked-pineapple-mule',
+        name: 'Smoked Pineapple Mule',
+        reason: 'Pairs lush tropical tang against fiery ginger-jalapeño warmth.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Bright passionfruit acidity cuts through crisp almond-meringue sweetness.',
+      },
+    ],
+    ingredients: [
+      { name: 'Golden passionfruit purée (with crisp seeds)', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Tropical Core' },
+      { name: 'Cold-pressed golden pineapple juice', amount1x: '3 oz (90 ml)', amount2x: '6 oz (180 ml)', role: 'Lush Fruit' },
+      { name: 'Freshly pressed lime juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Citrus Snap' },
+      { name: 'Unrefined organic cane syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Sweet Balance' },
+      { name: 'Fresh garden mint leaves + sparkling soda water', amount1x: '6 leaves + 3 oz soda', amount2x: '12 leaves + 6 oz soda', role: 'Lift & Fizz' },
+      { name: 'Pineapple fronds, lime wheel & mint bouquet', amount1x: '1 lavish crown', amount2x: '2 lavish crowns', role: 'Artisan Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Awaken the Mint & Lime',
+        instruction:
+          'Clap 6 fresh garden mint leaves and place them in a chilled cut-crystal highball with freshly squeezed lime juice and organic cane syrup.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Layer Passionfruit & Pineapple',
+        instruction:
+          'Pour golden passionfruit purée and chilled cold-pressed pineapple juice into the glass, then pack generously with sparkling crushed ice.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Swizzle & Lift with Soda',
+        instruction:
+          'Top with crisp mineral soda water and lift gently from the base with a brass bar spoon to create a glowing sunset gradient.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Crown with Tropical Botanicals',
+        instruction:
+          'Tuck two crisp pineapple fronds, a bright lime wheel, and a generous fresh mint bouquet into the crushed ice dome.',
+        duration: '20 sec',
+      },
+    ],
+    baristaTip:
+      'Leave a spoonful of crisp passionfruit seeds suspended in the crushed ice—they add unmistakable visual drama and authentic tropical crunch.',
+    nutrition: {
+      servingSize: '12 fl oz (355 ml)',
+      calories: 145,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 36,
+      fiberG: 1.5,
+      sugarsG: 31,
+      addedSugarsG: 11,
+      proteinG: 1,
+      sodiumMg: 10,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'Ecuadorian yellow passionfruit purée; ripe Costa Rican golden pineapples cold-pressed daily; organic spearmint and key limes.',
+    customizations: [
+      'Lighter Sweetness (half cane syrup)',
+      'Add a pinch of Tajín chili-lime along half the rim',
+    ],
+  },
+
+  'blood-orange-bitter-spritz': {
+    inspiration:
+      'Crafted in homage to the golden-hour Italian aperitivo ritual—deep ruby Sicilian blood orange meets our house 0.0% gentian-and-rhubarb bitter aperitif syrup and dealcoholized sparkling white grape for grown-up bittersweet complexity.',
+    tastingNotes: ['Sicilian Blood Orange', 'Botanical Gentian Bitter', 'Crisp Sparkling Grape', 'Aromatic Fresh Rosemary'],
+    bestWayToEnjoy:
+      'Serve over large slow-melting crystal ice cubes in a stemmed balloon glass so the rosemary and dehydrated citrus bouquet blooms at the rim.',
+    bestTimeOfDay: 'Golden Hour Aperitivo or Dinner Pairing',
+    vessel: '12 oz Italian Crystal Balloon Aperitif Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 35°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Bittersweet citrus oils slice cleanly through rich laminated French butter.',
+      },
+      {
+        itemId: 'cucumber-mint-garden-spritz',
+        name: 'Cucumber-Mint Garden Spritz',
+        reason: 'Balances bold Italian bitter citrus with cool, garden-crisp green herbs.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-pressed Sicilian blood-orange juice', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Ruby Citrus' },
+      { name: 'House 0.0% bitter aperitif botanical syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Aperitivo Bitter' },
+      { name: 'Fresh Eureka lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Acid Balance' },
+      { name: 'Dealcoholized sparkling white grape (0.0% ABV)', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Wine-Like Lift' },
+      { name: 'Crisp sparkling mineral water', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Fine Sparkle' },
+      { name: 'Dehydrated blood-orange wheel & rosemary sprig', amount1x: '1 wheel + 1 sprig', amount2x: '2 wheels + 2 sprigs', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Chill the Balloon Glass',
+        instruction:
+          'Fill a wide-bowled crystal Italian balloon glass with crystal-clear large ice cubes and swirl briefly to chill the rim.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Combine Citrus & Bitter Botanicals',
+        instruction:
+          'Pour cold-pressed blood-orange juice, fresh lemon juice, and house-steeped 0.0% gentian-orange-peel bitter syrup directly over the ice.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Layer Sparkling Grape & Soda',
+        instruction:
+          'Float dealcoholized sparkling white grape beverage and crisp mineral water slowly down the glass, lifting once gently to preserve lively effervescence.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Garnish for Aperitivo Aroma',
+        instruction:
+          'Tuck a translucent dehydrated Sicilian blood-orange wheel against the ice and crown with a fresh piney sprig of garden rosemary.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Give the rosemary sprig a light tap against the rim before tucking it in—its pine-resin aroma transforms the first sip into a true Venetian aperitivo.',
+    nutrition: {
+      servingSize: '12 fl oz (355 ml)',
+      calories: 120,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 30,
+      fiberG: 0.5,
+      sugarsG: 27,
+      addedSugarsG: 10,
+      proteinG: 1,
+      sodiumMg: 12,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'Moro Sicilian blood oranges; house botanical bitter reduction steeped with gentian root, cinchona bark, bitter orange peel, and rhubarb; 0.0% European sparkling grape.',
+    customizations: [
+      'Extra Bittersweet (double botanical bitter reduction)',
+      'Swap rosemary for expressed grapefruit peel',
+    ],
+  },
+
+  'rose-lychee-royale-zero': {
+    inspiration:
+      'Designed for toasts and celebrations without a drop of alcohol—inspired by French Champagne cocktails and Persian rose-fruit sharbat, uniting succulent white lychee and Damascus rose with delicate sparkling white grape.',
+    tastingNotes: ['Juicy White Lychee', 'Velvety Damascus Rose', 'Crisp Meyer Lemon', 'Fine Celebratory Bubbles'],
+    bestWayToEnjoy:
+      'Sip chilled straight from the slender crystal flute—enjoy the skewered whole lychee midway through as a fragrant, jewel-like palate cleanser.',
+    bestTimeOfDay: 'Celebratory Toast, Brunch or Evening Lounge',
+    vessel: '10 oz Slender Crystal Champagne Flute',
+    prepTime: '3 min',
+    servingTemp: 'Chilled · 38°F (3°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Echoes the Damascus rose bouquet for an unforgettable celebratory pairing.',
+      },
+      {
+        itemId: 'blackberry-lavender-sour-zero',
+        name: 'Blackberry-Lavender Sour Zero',
+        reason: 'Pairs airy sparkling blush elegance with silky velvet floral depth.',
+      },
+    ],
+    ingredients: [
+      { name: 'Chilled white lychee purée', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Fragrant Fruit' },
+      { name: 'House Damascus rose petal cordial', amount1x: '0.25 oz (7 ml)', amount2x: '0.5 oz (15 ml)', role: 'Floral Heart' },
+      { name: 'Freshly pressed lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Crisp Finish' },
+      { name: 'Dealcoholized sparkling white grape (0.0% ABV)', amount1x: '5 oz (150 ml)', amount2x: '10 oz (300 ml)', role: 'Fine Bubbles' },
+      { name: 'Peeled whole lychee on brass cocktail pick', amount1x: '1 whole lychee', amount2x: '2 whole lychees', role: 'Jewel Garnish' },
+      { name: 'Organic food-grade blush rose petal', amount1x: '1 fresh petal', amount2x: '2 fresh petals', role: 'Aromatic Crown' },
+    ],
+    steps: [
+      {
+        title: 'Frost the Crystal Flute',
+        instruction:
+          'Pull a slender crystal champagne flute straight from the chiller so every delicate bubble rises slowly and cleanly.',
+        duration: '10 sec',
+      },
+      {
+        title: 'Stir Lychee, Rose & Lemon',
+        instruction:
+          'Combine chilled white lychee purée, measured Damascus rose cordial, and freshly pressed lemon juice in a mixing glass with ice, stirring until silky and bright.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Strain & Top with Sparkling Pour',
+        instruction:
+          'Fine-strain the chilled blush base into the flute and tilt the glass at 45 degrees while pouring dealcoholized sparkling white grape slowly down the side.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Place Lychee & Rose Petal',
+        instruction:
+          'Balance a glistening peeled whole lychee on a brass pick across the flute rim and float one velvety blush rose petal gently on the effervescent crown.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Keep the rose cordial precisely at ¼ oz—just enough to perfume the rim and lift the lychee without ever turning perfumey.',
+    nutrition: {
+      servingSize: '10 fl oz (295 ml)',
+      calories: 135,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 34,
+      fiberG: 0.5,
+      sugarsG: 31,
+      addedSugarsG: 8,
+      proteinG: 0,
+      sodiumMg: 8,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'Orchard-picked white lychees; organic Bulgarian Damascus rose hydrosol cordial; European 0.0% sparkling white grape; certified edible organic garden petals.',
+    customizations: [
+      'Dry Brut Style (replace half the lychee purée with extra lemon & sparkling water)',
+      'Serve in a wide crystal coupe for dramatic petal aroma',
+    ],
+  },
+
+  'blackberry-lavender-sour-zero': {
+    inspiration:
+      'A classic shaken sour reimagined as a jewel-toned floral showpiece—crushed late-summer blackberries, fresh Eureka lemon, and restrained culinary lavender dry-shaken with plant-based aquafaba for an impossibly silky snow-white foam cap.',
+    tastingNotes: ['Crushed Dark Blackberry', 'Restrained Culinary Lavender', 'Zesty Eureka Lemon', 'Silky Velvet Foam'],
+    bestWayToEnjoy:
+      'Sip cleanly through the lush foam cap without a straw so the pillowy aquafaba texture frames the tart blackberry-lavender acidity underneath.',
+    bestTimeOfDay: 'Evening Lounge or Elevated Afternoon Ritual',
+    vessel: '8 oz Chilled Vintage Ribbed Crystal Coupe',
+    prepTime: '4 min',
+    servingTemp: 'Chilled Up · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 3, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Botanical berry-lavender tartness balances delicate almond-meringue cream.',
+      },
+      {
+        itemId: 'velvet-espresso-nightcap-zero',
+        name: 'Velvet Espresso Nightcap Zero',
+        reason: 'Creates a showstopping coupe-glass tasting flight from bright floral to dark velvet.',
+      },
+    ],
+    ingredients: [
+      { name: 'Crushed organic blackberry purée (strained)', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Jewel Berry' },
+      { name: 'Freshly pressed Eureka lemon juice', amount1x: '0.75 oz (22 ml)', amount2x: '1.5 oz (45 ml)', role: 'Sour Structure' },
+      { name: 'Measured culinary lavender syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Floral Restraint' },
+      { name: 'Chilled organic aquafaba (plant-based foam)', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Silky Foam Cap' },
+      { name: 'Chilled filtered water', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Clean Balance' },
+      { name: 'Purple lavender sprig & 2 blackberries on brass pick', amount1x: '1 sprig + 2 berries', amount2x: '2 sprigs + 4 berries', role: 'Coupe Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Dry Shake for Velvet Foam',
+        instruction:
+          'Combine strained blackberry purée, fresh lemon juice, lavender syrup, chilled water, and aquafaba in a shaker tin without ice; shake vigorously for 12 seconds to whip a dense, glossy meringue-like foam.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Wet Shake Until Frosty',
+        instruction:
+          'Add generous clear ice cubes to the tin and shake hard for another 10 seconds until the exterior frosts over and the sour is thoroughly chilled.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Double-Strain Into Ribbed Coupe',
+        instruction:
+          'Pass through a Hawthorne strainer and fine-mesh conical strainer into a pre-chilled vintage ribbed crystal coupe, letting the thick snow-white foam rise cleanly to the rim.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Crown with Lavender & Berries',
+        instruction:
+          'Lay a petite purple culinary lavender sprig lightly across the foam beside two plump blackberries threaded on a brass cocktail pick.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Always dry-shake first, wet-shake second—the two-stage aeration builds a stable ½-inch velvet foam pillow that holds its crisp violet-and-white layering to the very last sip.',
+    nutrition: {
+      servingSize: '8 fl oz (240 ml)',
+      calories: 125,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 30,
+      fiberG: 1,
+      sugarsG: 26,
+      addedSugarsG: 12,
+      proteinG: 1,
+      sodiumMg: 15,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens (uses chickpea aquafaba, zero egg). 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'Pacific Northwest Marion blackberries; organic Provence culinary lavender blossoms steeped gently; cold-pressed Eureka lemons; organic unsalted aquafaba.',
+    customizations: [
+      'Extra Tart (add ¼ oz fresh lemon juice)',
+      'Serve over a single large crystal cube in a rocks glass',
+    ],
+  },
+
+  'pomegranate-spice-celebration-punch': {
+    inspiration:
+      'Inspired by heirloom orchard punches and celebratory ruby toasts—tart cold-pressed pomegranate and steeped hibiscus blossoms meet warm Ceylon cinnamon-clove syrup, bright lime, and freshly expressed citrus oils.',
+    tastingNotes: ['Ruby Cold-Pressed Pomegranate', 'Tart Hibiscus Petal', 'Warm Cinnamon-Clove Spice', 'Expressed Citrus Zest'],
+    bestWayToEnjoy:
+      'Pause for a moment as the expressed citrus peel oils settle over the ruby surface—the bright zest meets warm spice before the crisp sparkling finish.',
+    bestTimeOfDay: 'Celebrations, Holiday Gatherings or Evening Social',
+    vessel: '12 oz Stemmed Crystal Coupe',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Chilled · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Warm baking spices and tart pomegranate complement toasted sesame butter.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Brings together jewel-toned Persian fruit, spice, and Bronte pistachio.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-pressed ruby pomegranate juice', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Ruby Fruit' },
+      { name: 'Chilled organic hibiscus petal tea', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Botanical Depth' },
+      { name: 'Freshly pressed lime juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Citrus Lift' },
+      { name: 'House Ceylon cinnamon-clove syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Warm Spice' },
+      { name: 'Crisp sparkling mineral water', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Festive Fizz' },
+      { name: 'Fresh citrus peel expression & garden thyme sprig', amount1x: '1 twist + 1 sprig', amount2x: '2 twists + 2 sprigs', role: 'Aromatic Finish' },
+    ],
+    steps: [
+      {
+        title: 'Blend Fruit & Warm Spice',
+        instruction:
+          'Stir cold-pressed ruby pomegranate juice, chilled hibiscus tea, fresh lime juice, and house-simmered Ceylon cinnamon-clove syrup in a mixing glass with ice until brilliantly chilled.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Strain Into Chilled Coupe',
+        instruction:
+          'Fine-strain the deep garnet blend into a stemmed crystal coupe over a small crystal ice cube or served cleanly up.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Top with Sparkling Mineral Water',
+        instruction:
+          'Gently add crisp sparkling mineral water to awaken delicate ruby effervescence.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Express Citrus Oils & Garnish',
+        instruction:
+          'Express a fresh swatch of ruby citrus peel directly over the coupe to mist aromatic oils across the rim, then tuck in a fresh sprig of garden thyme.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Always express the citrus peel right before serving—the invisible micro-mist of essential oils transforms the first impression from simple punch to fine-bar mixology.',
+    nutrition: {
+      servingSize: '12 fl oz (355 ml)',
+      calories: 120,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 30,
+      fiberG: 0.5,
+      sugarsG: 27,
+      addedSugarsG: 10,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'California Wonderful pomegranates cold-pressed in-house; sun-dried organic hibiscus sabdariffa; true Ceylon cinnamon quills and whole Zanzibar cloves.',
+    customizations: [
+      'Serve warm as a spiced winter ruby cider upon request',
+      'Extra dry (half spice syrup, extra lime)',
+    ],
+  },
+
+  'velvet-espresso-nightcap-zero': {
+    inspiration:
+      'All the theatrical glamour and velvet crema of a late-night espresso martini—crafted 100% alcohol-free with chilled single-origin espresso, warm Medjool date caramel, Madagascar vanilla, and glossy plant-based microfoam.',
+    tastingNotes: ['Dark Velvet Espresso', 'Medjool Date Caramel', 'Madagascar Vanilla Bean', 'Silky Crema Microfoam'],
+    bestWayToEnjoy:
+      'Sip immediately while the chilled espresso is brisk and the glossy caramel microfoam stands tall beneath the three traditional roasted coffee beans.',
+    bestTimeOfDay: 'After-Dinner Nightcap or Luxe Afternoon Pick-Me-Up',
+    vessel: '6 oz Chilled Crystal Coupe on Brass Coaster',
+    prepTime: '4 min',
+    servingTemp: 'Chilled Up · 35°F (2°C)',
+    sensory: { sweetness: 3, brightness: 2, richness: 5, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Roasted espresso caramel and toasted black sesame are natural evening companions.',
+      },
+      {
+        itemId: 'blackberry-lavender-sour-zero',
+        name: 'Blackberry-Lavender Sour Zero',
+        reason: 'Contrasts lush dark-roast richness with bright floral berry tartness.',
+      },
+    ],
+    ingredients: [
+      { name: 'Freshly pulled single-origin double espresso (flash-chilled)', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Dark Espresso Core' },
+      { name: 'Chilled slow-steeped decaf coffee concentrate', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Velvet Body' },
+      { name: 'Madagascar bourbon vanilla bean syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Silky Aroma' },
+      { name: 'House Medjool date caramel syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Deep Sweetness' },
+      { name: 'Chilled organic aquafaba (or cocktail foam)', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Golden Crema Cap' },
+      { name: 'Whole dark-roasted espresso beans', amount1x: '3 beans', amount2x: '6 beans', role: 'Classic Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Pull & Flash-Chill Espresso',
+        instruction:
+          'Pull a syrupy double shot of single-origin ZoeBrew espresso and flash-chill immediately in a cold metal tin so volatile chocolate-caramel aromatics lock in.',
+        duration: '45 sec',
+      },
+      {
+        title: 'Dry Shake for Silky Crema',
+        instruction:
+          'Combine chilled espresso, decaf concentrate, vanilla syrup, Medjool date caramel, and aquafaba; dry-shake vigorously for 10 seconds to build an ultra-fine caramel foam.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Hard Shake Over Ice',
+        instruction:
+          'Add solid ice cubes and shake forcefully for 12 seconds until the tin is ice-cold and the microfoam turns glossy and dense.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Double-Strain & Crown with Three Beans',
+        instruction:
+          'Double-strain cleanly into a frosted crystal coupe resting on a brushed brass coaster; wait 10 seconds for the foam to settle, then place three glistening roasted coffee beans delicately at the center.',
+        duration: '20 sec',
+      },
+    ],
+    baristaTip:
+      'Always flash-chill the hot espresso before adding aquafaba and ice—pouring hot espresso straight over ice causes excess dilution and collapses that signature thick crema.',
+    nutrition: {
+      servingSize: '6 fl oz (180 ml)',
+      calories: 145,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 31,
+      fiberG: 0.5,
+      sugarsG: 26,
+      addedSugarsG: 14,
+      proteinG: 1,
+      sodiumMg: 12,
+      caffeineMg: 125,
+      allergens: 'Free of top 9 allergens (plant-based aquafaba foam). 100% Non-Alcoholic (0.0% ABV), vegan, and gluten-free.',
+    },
+    sourcing:
+      'ZoeBrew flagship single-origin espresso (cocoa & toasted hazelnut notes); California Medjool date reduction; whole Madagascar bourbon vanilla pods.',
+    customizations: [
+      'Full Decaf Swiss-Water Nightcap (0 mg caffeine for late-evening sipping)',
+      'Add a whisper of toasted orange zest oil across the crema',
+    ],
+  },
+
   'matcha-black-sesame-croissant': {
     inspiration:
       'Baked fresh before sunrise each morning, this twice-baked French viennoiserie bridges Parisian lamination craft with Kyoto café flavors—shatteringly crisp butter layers folded around velvety Uji matcha almond cream and roasted black sesame.',
