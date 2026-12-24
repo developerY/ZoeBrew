@@ -37,7 +37,7 @@ test('Academy includes all 10 Category Masterclasses with rich imagery and 100 v
 
   for (const masterclass of CATEGORY_MASTERCLASSES) {
     assert.ok(masterclass.heroImageUrl.length > 0, `Missing hero image for ${masterclass.id}`);
-    assert.equal(masterclass.galleryImages.length, 3, `Expected 3 gallery images for ${masterclass.id}`);
+    assert.equal(masterclass.galleryImages.length, 2, `Expected 2 unique gallery images for ${masterclass.id}`);
     assert.equal(
       masterclass.recipeCoachingMap.length,
       10,

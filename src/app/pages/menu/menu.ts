@@ -48,7 +48,7 @@ import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
               type="button"
               (click)="selectFilter(filter.id)"
               [attr.aria-pressed]="selectedCategory() === filter.id"
-              class="inline-flex items-center px-gutter-md py-gutter-sm rounded-full whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+              class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
               [class]="
                 selectedCategory() === filter.id
                   ? 'bg-primary text-on-primary border border-primary'
@@ -56,6 +56,9 @@ import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
               "
             >
               <span class="font-label text-label-md">{{ filter.label }}</span>
+              <span class="font-label text-label-sm opacity-75 tabular-nums">
+                {{ getCategoryCount(filter.id) }}
+              </span>
             </button>
           }
         </div>
@@ -63,6 +66,47 @@ import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
 
       <!-- Menu Product Grid -->
       <section class="max-w-7xl mx-auto px-page-margin pb-section-lg">
+        @if (selectedCategory() === 'coffee') {
+          <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 max-w-2xl">
+              <span class="font-label text-label-sm text-copper uppercase">
+                Specialty Coffee Program · 12 Offerings
+              </span>
+              <h2 class="font-headline text-headline-sm text-on-surface text-balance">
+                A Complete Specialty Coffee Experience.
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                From precision single-origin espresso, americanos, cappuccinos, lattes, flat whites, and
+                dark cacao mochas to 18-hour cold brew, flash-chilled iced coffee, iced &amp; flavored
+                lattes, seasonal releases, and creative signature coffee pours.
+              </p>
+            </div>
+            <span class="font-label text-label-sm text-primary uppercase whitespace-nowrap shrink-0">
+              Hot · Iced · Sparkling · Seasonal
+            </span>
+          </div>
+        }
+
+        @if (selectedCategory() === 'kombucha') {
+          <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 max-w-2xl">
+              <span class="font-label text-label-sm text-rose uppercase">
+                Fermented Tea Program · 7 Offerings
+              </span>
+              <h2 class="font-headline text-headline-sm text-on-surface text-balance">
+                A Selection of Refreshing Fermented Tea Beverages.
+              </h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Explore classic raw kombucha, fruit-infused pours, botanical infusions, seasonal
+                flavor combinations, and lively sparkling kombucha creations crafted to order.
+              </p>
+            </div>
+            <span class="font-label text-label-sm text-primary uppercase whitespace-nowrap shrink-0">
+              Classic · Fruit · Botanical · Seasonal · Sparkling
+            </span>
+          </div>
+        }
+
         <div class="mb-gutter-lg flex items-center justify-between gap-gutter-md">
           <p class="font-label text-label-sm text-on-surface-variant tabular-nums">
             Showing {{ filteredItems().length }}
@@ -205,6 +249,13 @@ export class Menu {
       queryParams: id === 'all' ? {} : { category: id },
       replaceUrl: true,
     });
+  }
+
+  getCategoryCount(id: MenuCategoryId): number {
+    if (id === 'all') {
+      return MENU_ITEMS.length;
+    }
+    return MENU_ITEMS.filter((item) => item.category === id).length;
   }
 
   formatPrice(value: number): string {

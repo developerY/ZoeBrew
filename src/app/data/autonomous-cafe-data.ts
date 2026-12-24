@@ -216,9 +216,9 @@ export const CAFE_FORMATS: readonly CafeFormatSpec[] = [
     subtitle: 'High-Volume Flagship Destination',
     description:
       'A larger flagship architectural format combining walk-up access, drive-through service, and an optional guest lounge—powered by the exact same automation platform with expanded multi-station capacity and food variety.',
-    image: AUTONOMOUS_HERO_IMAGE,
+    image: '/src/assets/images/autonomous_flagship_lounge_1798074714648.jpg',
     imageAlt:
-      'ZoeBrew Flagship Automated Beverage House pavilion at dusk with botanical green cladding, copper fascia, glass craft stations, and smart pickup window',
+      'Sunlit interior of a ZoeBrew Flagship Automated Beverage House featuring deep green fluted wood, travertine arches, copper automated craft stations, and lounge seating',
     idealVenues: [
       'Flagship Urban Districts',
       'Entertainment Venues',

@@ -846,7 +846,7 @@ type MasteryTabId = 'scorecard' | 'troubleshooting' | 'progression' | 'kiosk' | 
                 <div class="lg:col-span-5 flex flex-col gap-gutter-md">
                   <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/60">
                     <app-editorial-image
-                      [src]="zoebrewImages.storyCraft"
+                      src="/src/assets/images/kiosk_automation_interior_1797968746757.jpg"
                       alt="Precision beverage craft translated into automated ZoeBrew kiosk parameters"
                     />
                   </div>

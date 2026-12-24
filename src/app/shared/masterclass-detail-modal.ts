@@ -117,7 +117,7 @@ type MasterclassTabId = 'craft' | 'faults' | 'coaching' | 'drills';
           </div>
 
           <!-- Secondary Craft Photo Strip -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             @for (photo of masterclass().galleryImages; track photo.url) {
               <figure class="flex flex-col gap-1.5">
                 <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface-container">

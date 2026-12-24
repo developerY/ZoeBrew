@@ -32,7 +32,10 @@ test('contains all 10 categories and exactly 100 unique signature recipes', () =
   }
 });
 
-test('every recipe has complete measurements, steps, pairings, nutrition, and valid photo', () => {
+test('every recipe has complete measurements, steps, pairings, nutrition, and unique visual assignment', () => {
+  const usedPhotos = new Set<string>();
+  let specimenCount = 0;
+
   for (const recipe of SIGNATURE_RECIPES) {
     assert.match(recipe.code, /^\d{2}\.\d{2}$/);
     assert.ok(recipe.name.length > 2);
@@ -42,8 +45,17 @@ test('every recipe has complete measurements, steps, pairings, nutrition, and va
     assert.ok(recipe.inspiration.length > 10);
     assert.ok(recipe.pairWith.length > 5);
     assert.ok(recipe.nutrition.calories > 0, `Expected calories on ${recipe.code}`);
-    assert.ok(validImageUrls.has(recipe.imageUrl), `Invalid image URL on ${recipe.code}: ${recipe.imageUrl}`);
+    if (recipe.imageUrl !== null) {
+      assert.ok(validImageUrls.has(recipe.imageUrl), `Invalid image URL on ${recipe.code}: ${recipe.imageUrl}`);
+      assert.ok(!usedPhotos.has(recipe.imageUrl), `Reused photo URL on ${recipe.code}: ${recipe.imageUrl}`);
+      usedPhotos.add(recipe.imageUrl);
+    } else {
+      specimenCount++;
+    }
   }
+
+  assert.equal(usedPhotos.size, 43, 'Expected exactly 43 unique featured recipe photographs (zero reuse)');
+  assert.equal(specimenCount, 57, 'Expected 57 bespoke botanical formula specimen plates');
 });
 
 test('includes collection notes, 14 historical references, and 10 launch checklist items', () => {

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from './editorial-image';
+import {RecipeSpecimenArt} from './recipe-specimen-art';
 import {ACCENT_TEXT_CLASS} from '../data/zoebrew-data';
 import {
   COLLECTION_NOTES,
@@ -21,7 +22,7 @@ import {formatStepNumber} from '../data/drink-detail-utils';
 
 @Component({
   selector: 'app-recipe-detail-modal',
-  imports: [MatIconModule, EditorialImage],
+  imports: [MatIconModule, EditorialImage, RecipeSpecimenArt],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown.escape)': 'closed.emit()',
@@ -82,11 +83,15 @@ import {formatStepNumber} from '../data/drink-detail-utils';
           <!-- Editorial Hero Split -->
           <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
             <div class="md:col-span-5 aspect-[4/3] w-full rounded-xl bg-surface-container overflow-hidden">
-              <app-editorial-image
-                [src]="recipe().imageUrl"
-                [alt]="recipe().imageAlt"
-                loading="eager"
-              />
+              @if (recipe().imageUrl; as imgUrl) {
+                <app-editorial-image
+                  [src]="imgUrl"
+                  [alt]="recipe().imageAlt"
+                  loading="eager"
+                />
+              } @else {
+                <app-recipe-specimen-art [recipe]="recipe()" />
+              }
             </div>
 
             <div class="md:col-span-7 flex flex-col gap-gutter-sm">
