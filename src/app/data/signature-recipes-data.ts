@@ -2596,7 +2596,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 95 kcal | Protein 0 g | Carbs 25 g | Sugars 23 g | Fat 0 g"
   },
   "imageAlt": "Classic Meyer Lemon Mintade — Lemonades & Refreshers signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.meyerLemonMintade
 },
 {
   "id": "07-02-strawberry-basil-lemonade",
@@ -2675,7 +2675,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 135 kcal | Protein 0 g | Carbs 35 g | Sugars 31 g | Fat 0 g"
   },
   "imageAlt": "Mango-Lime Fizz — Lemonades & Refreshers signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.mangoLimeFizz
 },
 {
   "id": "07-04-cucumber-elderflower-sparkler",
@@ -2714,7 +2714,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 75 kcal | Protein 0 g | Carbs 19 g | Sugars 17 g | Fat 0 g"
   },
   "imageAlt": "Cucumber-Elderflower Sparkler — Lemonades & Refreshers signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.cucumberElderflowerSparkler
 },
 {
   "id": "07-05-blood-orange-rosemary-soda",
@@ -2792,7 +2792,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 125 kcal | Protein 0 g | Carbs 32 g | Sugars 28 g | Fat 0 g"
   },
   "imageAlt": "Pineapple-Jalapeño Limeade — Lemonades & Refreshers signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.pineappleJalapenoLimeade
 },
 {
   "id": "07-07-blackberry-sage-lemon-fizz",
@@ -2831,7 +2831,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 120 kcal | Protein 0 g | Carbs 30 g | Sugars 27 g | Fat 0 g"
   },
   "imageAlt": "Blackberry-Sage Lemon Fizz — Lemonades & Refreshers signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.blackberrySageSoda
 },
 {
   "id": "07-08-yuzu-honey-citrus-soda",
@@ -2950,7 +2950,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 115 kcal | Protein 0 g | Carbs 29 g | Sugars 25 g | Fat 0 g | Caffeine 15 mg"
   },
   "imageAlt": "Peach-Ginger Sparkling Tea — Lemonades & Refreshers signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.peachGingerSparkler
 },
 {
   "id": "08-01-hibiscus-paloma-zero",

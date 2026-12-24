@@ -4701,6 +4701,88 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     ],
   },
 
+  'classic-meyer-lemon-mintade': {
+    inspiration:
+      'Our pure gold standard of fresh lemonade—pressed to order from sweet-floral California Meyer lemons and lifted with freshly clapped garden spearmint for sunlit, zero-bitterness clarity.',
+    tastingNotes: ['Sweet-Tart Meyer Lemon', 'Fresh Garden Spearmint', 'Clean Unrefined Cane', 'Crisp Chilled Finish'],
+    bestWayToEnjoy:
+      'Drink icy cold straight through the fresh mint bouquet—Meyer lemon has a naturally rounder, subtly tangerine-scented acidity that shines without heavy sugar.',
+    bestTimeOfDay: 'Bright Morning Through Sunlit Afternoon',
+    vessel: '16 oz Tall Ribbed Highball Tumbler',
+    prepTime: '2 min',
+    servingTemp: 'Iced · 35°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 1, aroma: 4 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Pure fresh-pressed lemon slices cleanly through crisp cultured butter layers.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Sunny Meyer lemon zest balances nutty roasted Bronte pistachio.',
+      },
+    ],
+    ingredients: [
+      { name: 'Freshly hand-pressed Meyer lemon juice', amount1x: '1.5 oz (45 ml)', amount2x: '3 oz (90 ml)', role: 'Citrus Core' },
+      { name: 'Unrefined organic cane simple syrup', amount1x: '0.75 oz (22 ml)', amount2x: '1.5 oz (45 ml)', role: 'Gentle Balance' },
+      { name: 'Chilled filtered spring water (or sparkling)', amount1x: '8 oz (240 ml)', amount2x: '16 oz (480 ml)', role: 'Crisp Base' },
+      { name: 'Fresh garden spearmint leaves & top sprig', amount1x: '5 leaves & 1 sprig', amount2x: '10 leaves & 2 sprigs', role: 'Cooling Aroma' },
+      { name: 'Fresh Meyer lemon wheels', amount1x: '2 wheels', amount2x: '4 wheels', role: 'Garnish & Oils' },
+      { name: 'Crystal clear ice cubes', amount1x: '1.25 cups (170 g)', amount2x: '2.5 cups (340 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Press Fresh Meyer Lemons',
+        instruction:
+          'Press ripe California Meyer lemons right before service and strain out seeds while preserving bright citrus oils.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Integrate Lemon & Cane Syrup',
+        instruction:
+          'Stir fresh Meyer lemon juice with unrefined cane syrup and chilled spring water until crystal clear and balanced.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Clap Mint & Build Over Ice',
+        instruction:
+          'Lightly clap fresh spearmint leaves between your palms, drop them over clear crystal ice in a tall ribbed tumbler, and pour the lemonade over top.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Finish with Lemon Wheels',
+        instruction:
+          'Tuck one Meyer lemon wheel flat against the glass wall and perch a second beside a crisp mint crown.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Because Meyer lemons are a natural cross between lemon and mandarin, they require nearly a third less sweetener than standard lemons for perfect balance.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 95,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 25,
+      fiberG: 0,
+      sugarsG: 23,
+      addedSugarsG: 18,
+      proteinG: 0,
+      sodiumMg: 5,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'California orchard Meyer lemons; locally grown organic spearmint; unrefined fair-trade cane sugar.',
+    customizations: [
+      'Choose Still or Sparkling mineral water',
+      'Half-sweet option for bright tart citrus purity',
+      'Add a splash of fresh ginger syrup for a zesty kick',
+    ],
+  },
+
   'strawberry-basil-lemonade': {
     inspiration:
       'Our coastal summer classic—fresh-pressed California Eureka lemons shaken hard with sweet macerated strawberries and aromatic garden basil for a jewel-pink refresher that tastes like sunshine in a glass.',
@@ -4783,6 +4865,250 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     ],
   },
 
+  'pineapple-jalapeno-limeade': {
+    inspiration:
+      'Inspired by bright tropical street-fruit cups dusted with lime and green chile, this electric golden-chartreuse limeade marries sweet golden pineapple with crisp key lime and a gentle, exhilarating jalapeño tingle.',
+    tastingNotes: ['Sun-Sweet Golden Pineapple', 'Zesty Key Lime', 'Crisp Green Jalapeño', 'Clean Blue Agave'],
+    bestWayToEnjoy:
+      'Sip icy cold—the fresh green jalapeño slice adds lively garden warmth on the finish without ever overpowering the juicy pineapple and lime.',
+    bestTimeOfDay: 'Warm Afternoon Pick-Me-Up or Patio Refreshment',
+    vessel: '16 oz Faceted Crystal Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Iced · 35°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 1, aroma: 4 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Sweet-spicy pineapple limeade cuts brilliantly through flaky butter pastry.',
+      },
+      {
+        itemId: 'golden-mango-passionfruit',
+        name: 'Golden Mango & Passionfruit',
+        reason: 'Tropical pineapple and bright lime pair naturally with sunlit mango.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-pressed golden pineapple juice', amount1x: '2.5 oz (75 ml)', amount2x: '5 oz (150 ml)', role: 'Tropical Heart' },
+      { name: 'Freshly pressed key lime juice', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Citrus Snap' },
+      { name: 'Raw organic blue agave nectar', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Smooth Sweetness' },
+      { name: 'Thin fresh green jalapeño slices (seeded)', amount1x: '2 thin rings', amount2x: '4 thin rings', role: 'Gentle Heat' },
+      { name: 'Chilled filtered or sparkling spring water', amount1x: '7 oz (210 ml)', amount2x: '14 oz (420 ml)', role: 'Crisp Lengthener' },
+      { name: 'Fresh pineapple wedge, lime wheel & garden mint', amount1x: '1 wedge, 1 wheel, 1 sprig', amount2x: '2 wedges, 2 wheels, 2 sprigs', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Lightly Press Jalapeño with Agave',
+        instruction:
+          'Place one thin seeded jalapeño ring in a shaker with raw blue agave and press very gently twice to release crisp pepper aroma without harsh spice.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Shake Pineapple & Key Lime',
+        instruction:
+          'Add cold-pressed golden pineapple juice, fresh lime juice, and ice; shake briskly for 10 seconds to chill and naturally froth the pineapple.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Strain Over Clear Ice',
+        instruction:
+          'Fine-strain into a faceted highball packed with crystal ice and lengthen with chilled still or sparkling spring water.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Skewer Garnish Crown',
+        instruction:
+          'Garnish with a golden pineapple wedge, crisp green lime wheel, two fresh jalapeño rings on a bamboo pick, and a bright mint sprig.',
+        duration: '20 sec',
+      },
+    ],
+    baristaTip:
+      'Removing the inner pith and seeds from the jalapeño gives you vibrant green-pepper freshness and a gentle tingle instead of lingering heat.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 120,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 30,
+      fiberG: 0.5,
+      sugarsG: 26,
+      addedSugarsG: 11,
+      proteinG: 0.5,
+      sodiumMg: 10,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Cold-pressed Costa Rican golden pineapple; fresh key limes; locally grown green jalapeños; organic raw blue agave.',
+    customizations: [
+      'Order mild (garnish-only jalapeño) or extra spicy (with seeds)',
+      'Upgrade to sparkling mineral water for a tropical craft fizz',
+      'Add a pinch of flaky chili-lime salt on the rim',
+    ],
+  },
+
+  'mango-lime-sparkling-fizz': {
+    inspiration:
+      'Inspired by sunlit tropical fruit spritzers, Golden Mango & Key Lime Fizz lifts lush Alphonso mango purée with high-carbonation mineral bubbles so every sip feels feather-light, bright, and effervescent.',
+    tastingNotes: ['Ripe Alphonso Mango', 'Zesty Key Lime', 'Crisp Mineral Bubbles', 'Clean Agave Finish'],
+    bestWayToEnjoy:
+      'Give one gentle upward stir so the sunlit mango nectar ribbons through the sparkling water without flattening the lively bubbles.',
+    bestTimeOfDay: 'Sunlit Lunch or Warm Afternoon Refresh',
+    vessel: '16 oz Cut Crystal Highball Glass',
+    prepTime: '2.5 min',
+    servingTemp: 'Sparkling Iced · 35°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 2, aroma: 4 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Sparkling tropical mango brightens delicate floral almond macarons.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Zesty lime effervescence refreshes the palate between rich flaky bites.',
+      },
+    ],
+    ingredients: [
+      { name: 'Velvety Alphonso mango purée', amount1x: '1.75 oz (52 ml)', amount2x: '3.5 oz (105 ml)', role: 'Fruit Heart' },
+      { name: 'Freshly pressed key lime juice', amount1x: '0.75 oz (22 ml)', amount2x: '1.5 oz (45 ml)', role: 'Citrus Snap' },
+      { name: 'Organic raw blue agave nectar', amount1x: '0.4 oz (12 ml)', amount2x: '0.8 oz (24 ml)', role: 'Balance' },
+      { name: 'High-sparkle chilled mineral water', amount1x: '8 oz (240 ml)', amount2x: '16 oz (480 ml)', role: 'Effervescent Lift' },
+      { name: 'Fresh green lime wheel & golden mango ribbon', amount1x: '1 wheel & 1 ribbon', amount2x: '2 wheels & 2 ribbons', role: 'Garnish' },
+      { name: 'Crystal clear ice cubes', amount1x: '1.25 cups (170 g)', amount2x: '2.5 cups (340 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Whisk Mango, Lime & Agave',
+        instruction:
+          'Whisk ripe Alphonso mango purée, fresh key lime juice, and blue agave at the base of a chilled crystal highball until silky smooth.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Fill with Crystal Ice',
+        instruction:
+          'Add generous clear ice cubes so the sparkling water stays crisp and tightly carbonated from first pour to last.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Slow-Pour Mineral Fizz',
+        instruction:
+          'Pour chilled sparkling mineral water slowly down the glass side and perform one gentle vertical lift with a bar spoon to marble the sunset gold hue.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Garnish with Lime & Mango Ribbon',
+        instruction:
+          'Perch a crisp lime wheel and a delicate fresh golden mango peel ribbon on the glass rim.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Whisking mango purée with lime juice before pouring the sparkling water prevents foam overflow and keeps pinpoint bubbles dancing longer.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 125,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 32,
+      fiberG: 1,
+      sugarsG: 28,
+      addedSugarsG: 9,
+      proteinG: 0.5,
+      sodiumMg: 15,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Sun-ripened Alphonso mango purée; cold-pressed key limes; naturally mineralized sparkling spring water.',
+    customizations: [
+      'Skip agave for pure fruit-sweetened tropical sparkle',
+      'Add a pinch of fresh grated ginger or a thin jalapeño ring',
+    ],
+  },
+
+  'cucumber-elderflower-sparkler': {
+    inspiration:
+      'Inspired by alpine garden waters and European botanical tonics, Cucumber & Elderflower Mineral Sparkler pairs cold-pressed English cucumber with airy elderflower blossom cordial and electric mineral fizz.',
+    tastingNotes: ['Crisp English Cucumber', 'Honeyed Elderflower Blossom', 'Bright Meyer Lemon', 'Pure Mineral Sparkle'],
+    bestWayToEnjoy:
+      'Sip icy cold—the long spiral cucumber ribbon cools the palate and subtly scents every effervescent sip with fresh garden crispness.',
+    bestTimeOfDay: 'Anytime Hydration · Crisp Midday Refresh',
+    vessel: '16 oz Tall Slender Crystal Highball',
+    prepTime: '3 min',
+    servingTemp: 'Extra Sparkling · 35°F (2°C)',
+    sensory: { sweetness: 2, brightness: 4, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Crisp cucumber and light elderflower keep sweet floral pastry airy.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Ultra-clean mineral bubbles reset the palate effortlessly.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-pressed English cucumber juice', amount1x: '1.5 oz (45 ml)', amount2x: '3 oz (90 ml)', role: 'Garden Crispness' },
+      { name: 'Artisan European elderflower cordial', amount1x: '0.6 oz (18 ml)', amount2x: '1.25 oz (37 ml)', role: 'Floral Lift' },
+      { name: 'Freshly pressed lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Citrus Clarity' },
+      { name: 'Ultra-crisp sparkling mineral water', amount1x: '8.5 oz (255 ml)', amount2x: '17 oz (510 ml)', role: 'Effervescence' },
+      { name: 'Long peeled English cucumber ribbon & lemon wheel', amount1x: '1 ribbon & 1 wheel', amount2x: '2 ribbons & 2 wheels', role: 'Infusion & Garnish' },
+      { name: 'Delicate white elderflower blossom cluster', amount1x: '1 cluster', amount2x: '2 clusters', role: 'Floral Crown' },
+    ],
+    steps: [
+      {
+        title: 'Coil Fresh Cucumber Ribbon',
+        instruction:
+          'Use a Y-peeler to slice a translucent lengthwise ribbon of chilled English cucumber and spiral it gracefully along the inside of a tall slender glass.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Combine Cucumber, Elderflower & Lemon',
+        instruction:
+          'Stir cold-pressed cucumber juice, artisan elderflower cordial, and fresh lemon juice directly into the base of the glass.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Add Crystal Ice & Mineral Fizz',
+        instruction:
+          'Pack gently with crystal clear ice cubes and top slowly with cold sparkling mineral water so micro-bubbles shimmer along the cucumber spiral.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Crown with Lemon & Blossoms',
+        instruction:
+          'Finish with a crisp yellow lemon wheel on the rim and a fresh cluster of fragrant white elderflower blossoms.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Using cold-pressed cucumber juice alongside the fresh cucumber ribbon gives immediate garden flavor from the very first sip instead of waiting for infusion.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 70,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 18,
+      fiberG: 0,
+      sugarsG: 16,
+      addedSugarsG: 13,
+      proteinG: 0,
+      sodiumMg: 15,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Organic greenhouse English cucumbers; hand-foraged European elderflower cordial; mineral-rich sparkling spring water.',
+    customizations: [
+      'Half-sweet cordial option for a spa-light 40-calorie sparkler',
+      'Add fresh muddled mint leaves for extra cooling aroma',
+    ],
+  },
+
   'blood-orange-rosemary-fizz': {
     inspiration:
       'Inspired by Sicilian aperitivo hour—completely zero-proof. Deep crimson blood oranges bring berry-like citrus richness that meets piney, lightly charred rosemary and fine mineral bubbles over pebble ice.',
@@ -4861,6 +5187,251 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     customizations: [
       'Unsweetened option (omit rosemary syrup, keep charred sprig)',
       'Add a splash of zero-proof botanical bitters for extra aperitivo depth',
+    ],
+  },
+
+  'blackberry-sage-lemon-soda': {
+    inspiration:
+      'Inspired by late-summer berry brambles and artisanal Italian craft sodas, this jewel-violet fizz weaves crushed ripe blackberries with savory-velvety culinary sage and bright Eureka lemon.',
+    tastingNotes: ['Juicy Dark Blackberry', 'Velvety Garden Sage', 'Bright Eureka Lemon', 'Crisp Craft Soda Fizz'],
+    bestWayToEnjoy:
+      'Sip over crisp pebble ice—the savory sage leaf elevates sweet dark berries into a remarkably grown-up, vibrant craft soda.',
+    bestTimeOfDay: 'Afternoon Craft Soda Break or Evening Zero-Proof Pour',
+    vessel: '16 oz Cut Crystal Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 34°F (1°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Savory sage and tart blackberry complement toasted black sesame beautifully.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Jewel-toned berry acidity balances sweet pistachio buttercream.',
+      },
+    ],
+    ingredients: [
+      { name: 'House crushed dark blackberry purée', amount1x: '1.25 oz (37 ml)', amount2x: '2.5 oz (75 ml)', role: 'Berry Jewel Base' },
+      { name: 'Freshly pressed Eureka lemon juice', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Tart Snap' },
+      { name: 'House culinary sage simple syrup', amount1x: '0.6 oz (18 ml)', amount2x: '1.25 oz (37 ml)', role: 'Herbal Complexity' },
+      { name: 'High-effervescence chilled soda water', amount1x: '8 oz (240 ml)', amount2x: '16 oz (480 ml)', role: 'Craft Soda Lift' },
+      { name: 'Whole glossy blackberries, sage leaf & lemon twist', amount1x: '2 berries, 1 leaf, 1 twist', amount2x: '4 berries, 2 leaves, 2 twists', role: 'Garnish' },
+      { name: 'Crisp pebble ice', amount1x: '1.5 cups (200 g)', amount2x: '3 cups (400 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Steep House Sage Syrup',
+        instruction:
+          'Steep freshly picked silvery-green culinary sage leaves in warm organic cane syrup off-heat for 12 minutes, then fine-strain and chill.',
+        duration: 'Prepared ahead',
+      },
+      {
+        title: 'Blend Blackberry, Lemon & Sage',
+        instruction:
+          'Stir fine-strained blackberry purée, fresh Eureka lemon juice, and culinary sage syrup in a cut-crystal glass until deep amethyst-violet.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Pack Pebble Ice & Top with Soda',
+        instruction:
+          'Fill with crisp pebble ice and pour chilled sparkling soda water gently over top so sparkling magenta-violet ribbons rise through the glass.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Crown with Berries, Sage & Zest',
+        instruction:
+          'Skewer two plump blackberries beside an aromatic sage leaf and express a bright yellow lemon peel twist over the surface.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Expressing the fresh lemon peel directly over the velvet sage leaf releases zesty limonene oils that bridge sweet blackberry and savory herb notes.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 115,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 29,
+      fiberG: 1.5,
+      sugarsG: 25,
+      addedSugarsG: 14,
+      proteinG: 0.5,
+      sodiumMg: 15,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Pacific Northwest Marion & dark blackberries; organic garden culinary sage; California Eureka lemons.',
+    customizations: [
+      'Order half-sweet for a tart, dry botanical berry soda',
+      'Swap sage for sweet garden basil upon request',
+    ],
+  },
+
+  'watermelon-lime-sea-salt-cooler': {
+    inspiration:
+      'Inspired by Mexican agua fresca stands on peak summer afternoons—cold-pressed ruby watermelon juice brightened with fresh lime, cooling garden mint, and a delicate whisper of coastal sea salt that makes the melon sweetness pop.',
+    tastingNotes: ['Cold-Pressed Ruby Watermelon', 'Zesty Key Lime', 'Flaky Coastal Sea Salt', 'Fresh Garden Spearmint'],
+    bestWayToEnjoy:
+      'Sip right away while frothy and chilled—the tiny trace of mineral sea salt amplifies ripe watermelon’s natural hydration without tasting salty.',
+    bestTimeOfDay: 'Hot Summer Afternoon or Post-Sun Hydration',
+    vessel: '16 oz Cut Crystal Highball Glass (Half Sea-Salt Rim)',
+    prepTime: '2.5 min',
+    servingTemp: 'Iced · 35°F (2°C)',
+    sensory: { sweetness: 3, brightness: 5, richness: 1, aroma: 4 },
+    pairings: [
+      {
+        itemId: 'golden-mango-passionfruit',
+        name: 'Golden Mango & Passionfruit',
+        reason: 'Pure sunlit fruit refreshment for patio afternoons.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Crisp salted watermelon refreshes sweet delicate meringue.',
+      },
+    ],
+    ingredients: [
+      { name: 'Freshly cold-pressed seedless watermelon juice', amount1x: '6 oz (180 ml)', amount2x: '12 oz (360 ml)', role: 'Melon Heart' },
+      { name: 'Freshly squeezed key lime juice', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Citrus Pop' },
+      { name: 'Light organic cane syrup (optional)', amount1x: '0.35 oz (10 ml)', amount2x: '0.75 oz (22 ml)', role: 'Gentle Balance' },
+      { name: 'Chilled filtered or sparkling spring water', amount1x: '3.5 oz (105 ml)', amount2x: '7 oz (210 ml)', role: 'Light Finish' },
+      { name: 'Flaky coastal sea salt (pinch + optional rim)', amount1x: '1 pinch', amount2x: '2 pinches', role: 'Flavor Amplifier' },
+      { name: 'Fresh watermelon triangle, lime wheel & mint bouquet', amount1x: '1 wedge, 1 wheel, 1 sprig', amount2x: '2 wedges, 2 wheels, 2 sprigs', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Rim Half the Glass (Optional)',
+        instruction:
+          'Swipe a fresh lime wedge along half the rim of a chilled crystal highball and dip lightly into flaky coastal sea salt with fine lime zest.',
+        duration: '15 sec',
+      },
+      {
+        title: 'Shake Watermelon, Lime & Pinch of Salt',
+        instruction:
+          'Combine cold-pressed ruby watermelon juice, fresh lime juice, a tiny pinch of sea salt, and ice in a shaker; shake briefly for 8 seconds to chill and lightly aerate.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Pour Over Clear Ice',
+        instruction:
+          'Strain over fresh crystal ice cubes and top with chilled spring water (or sparkling mineral water for extra fizz).',
+        duration: '20 sec',
+      },
+      {
+        title: 'Garnish with Melon & Mint',
+        instruction:
+          'Tuck a crisp crimson watermelon wedge, a fresh green lime wheel, and an upright spearmint sprig into the top.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'A tiny pinch of mineral sea salt suppresses perceived bitterness in lime rind while naturally magnifying watermelon’s juicy sweetness.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 100,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 26,
+      fiberG: 0.5,
+      sugarsG: 23,
+      addedSugarsG: 6,
+      proteinG: 1,
+      sodiumMg: 95,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Peak-season seedless crimson watermelon pressed daily; fresh key limes; Pacific flaky sea salt.',
+    customizations: [
+      'Order 100% unsweetened (pure pressed watermelon & lime)',
+      'Upgrade to sparkling mineral water for a fizzy watermelon spritz',
+      'Skip the salted rim or request chili-lime salt rim',
+    ],
+  },
+
+  'peach-ginger-sparkling-cooler': {
+    inspiration:
+      'Inspired by sunlit Southern orchard peach iced tea elevated with cold-pressed spicy ginger root and fine champagne-bright sparkling water for a golden, energizing seasonal refresher.',
+    tastingNotes: ['Juicy Yellow Orchard Peach', 'Zesty Fresh Ginger Root', 'Crisp Cold-Brewed Ceylon Tea', 'Lively Sparkling Lift'],
+    bestWayToEnjoy:
+      'Sip slowly in golden afternoon light—ripe stone-fruit nectar meets bright ginger warmth and clean, sparkling black tea tannins.',
+    bestTimeOfDay: 'Golden Afternoon Lift or Seasonal Patio Sip',
+    vessel: '16 oz Tall Fluted Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Warming ginger and juicy peach echo flaky caramelized butter pastry.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Crisp sparkling peach tea balances nutty sweet macarons.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-brewed single-estate Ceylon black tea', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Crisp Tea Spine' },
+      { name: 'Sun-ripened yellow orchard peach purée', amount1x: '1.5 oz (45 ml)', amount2x: '3 oz (90 ml)', role: 'Stone-Fruit Body' },
+      { name: 'House cold-pressed fresh ginger syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Vibrant Zest' },
+      { name: 'Freshly squeezed lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Bright Acidity' },
+      { name: 'Chilled sparkling spring water', amount1x: '5 oz (150 ml)', amount2x: '10 oz (300 ml)', role: 'Sparkling Lift' },
+      { name: 'Ripe peach wedge, thin fresh ginger coin & mint sprig', amount1x: '1 wedge, 1 coin, 1 sprig', amount2x: '2 wedges, 2 coins, 2 sprigs', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Cold-Brew Ceylon Tea',
+        instruction:
+          'Steep whole-leaf Ceylon black tea in cold spring water for 10 hours refrigerated for luminous amber clarity and zero bitterness.',
+        duration: '10 hrs ahead',
+      },
+      {
+        title: 'Integrate Peach, Ginger & Lemon',
+        instruction:
+          'Whisk ripe yellow peach purée, cold-pressed house ginger syrup, and fresh lemon juice together at the base of a tall fluted glass.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Layer Tea, Ice & Sparkling Fizz',
+        instruction:
+          'Add clear crystal ice cubes, pour in the cold-brewed Ceylon black tea, and top gently with chilled sparkling spring water.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Crown with Peach, Ginger & Mint',
+        instruction:
+          'Perch a juicy yellow peach wedge, a translucent fresh ginger coin, and a crisp green mint sprig on the rim.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Cold-pressed raw ginger juice (never boiled ginger powder) delivers clean, electric citrus-ginger brightness that dances right alongside ripe peach.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 110,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 28,
+      fiberG: 1,
+      sugarsG: 24,
+      addedSugarsG: 11,
+      proteinG: 0.5,
+      sodiumMg: 10,
+      caffeineMg: 15,
+      allergens: 'Free of top 9 allergens. 100% vegan and gluten-free.',
+    },
+    sourcing:
+      'Orchard-ripened California yellow peaches; organic Peruvian fresh ginger root; single-estate Nuwara Eliya Ceylon tea.',
+    customizations: [
+      'Make 100% caffeine-free by swapping Ceylon tea for chilled spring water',
+      'Extra ginger boost for a bolder spicy-peach sparkler',
+      'Order still iced tea instead of sparkling',
     ],
   },
 
