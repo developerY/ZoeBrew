@@ -14,12 +14,13 @@ import {
 } from './drink-detail-utils';
 
 test('every menu item has a complete culinary dossier in DRINK_DETAILS_BY_ID', () => {
-  assert.equal(MENU_ITEMS.length, 54);
+  assert.equal(MENU_ITEMS.length, 61);
   assert.equal(MENU_ITEMS.filter((m) => m.category === 'coffee').length, 12);
   assert.equal(MENU_ITEMS.filter((m) => m.category === 'matcha').length, 9);
   assert.equal(MENU_ITEMS.filter((m) => m.category === 'boba').length, 9);
   assert.equal(MENU_ITEMS.filter((m) => m.category === 'kombucha').length, 7);
   assert.equal(MENU_ITEMS.filter((m) => m.category === 'smoothies').length, 9);
+  assert.equal(MENU_ITEMS.filter((m) => m.category === 'botanical').length, 9);
 
   for (const item of MENU_ITEMS) {
     const detail = getDrinkDetail(item.id);

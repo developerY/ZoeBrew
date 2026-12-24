@@ -2281,7 +2281,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 105 kcal | Protein 0 g | Carbs 27 g | Sugars 25 g | Fat 0 g"
   },
   "imageAlt": "Lavender-Lemon Honey Cooler — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.lavenderLemonCooler
 },
 {
   "id": "06-04-jasmine-pear-garden-cooler",
@@ -2321,7 +2321,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 115 kcal | Protein 0 g | Carbs 29 g | Sugars 25 g | Fat 0 g | Caffeine 20 mg"
   },
   "imageAlt": "Jasmine-Pear Garden Cooler — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.jasmineBlossomSpritz
 },
 {
   "id": "06-05-elderflower-cucumber-lime",
@@ -2400,7 +2400,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 125 kcal | Protein 0 g | Carbs 31 g | Sugars 28 g | Fat 0 g | Caffeine 10 mg"
   },
   "imageAlt": "Orange Blossom Peach Nectar — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.orangeBlossomPeach
 },
 {
   "id": "06-07-violet-blueberry-lemonade",
@@ -2478,7 +2478,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 95 kcal | Protein 1 g | Carbs 24 g | Sugars 20 g | Fat 0 g"
   },
   "imageAlt": "Rosemary-Grapefruit Spritz — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.rosemaryGrapefruitSpritz
 },
 {
   "id": "06-09-saffron-rose-almond-cooler",
@@ -2517,7 +2517,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 125 kcal | Protein 2 g | Carbs 24 g | Sugars 21 g | Fat 3 g"
   },
   "imageAlt": "Saffron-Rose Almond Cooler — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.saffronRoseElixir
 },
 {
   "id": "06-10-lemon-verbena-peach-iced-tea",
@@ -2556,7 +2556,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 120 kcal | Protein 0 g | Carbs 30 g | Sugars 27 g | Fat 0 g | Caffeine 20 mg"
   },
   "imageAlt": "Lemon Verbena Peach Iced Tea — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.mintVerbenaCooler
 },
 {
   "id": "07-01-classic-meyer-lemon-mintade",

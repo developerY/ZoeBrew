@@ -198,6 +198,46 @@ import {getAdjacentMenuItem} from '../../data/drink-detail-utils';
           </div>
         }
 
+        @if (selectedCategory() === 'botanical') {
+          <div class="mb-gutter-xl rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 max-w-2xl">
+                <span class="font-label text-label-sm text-lavender uppercase">
+                  ZoeBrew Botanical Apothecary · 9 Signature Infusions
+                </span>
+                <h2 class="font-headline text-headline-sm text-on-surface text-balance">
+                  Distinctive Botanical &amp; Floral Craft.
+                </h2>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Our signature house identity—whole steeped petals, distilled hydrosols, fresh garden
+                  herbs, and pressed citrus woven into luminous, 100% non-alcoholic infusions that
+                  celebrate aroma, clarity, and natural botanical color.
+                </p>
+              </div>
+              <span class="font-label text-label-sm text-primary uppercase whitespace-nowrap shrink-0">
+                Petals · Herbs · Citrus · Apothecary Elixirs
+              </span>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant/70 flex flex-wrap items-center gap-x-gutter-md gap-y-1.5 font-label text-label-sm text-on-surface-variant">
+              <span>Hibiscus</span>
+              <span aria-hidden="true">·</span>
+              <span>Damascus Rose</span>
+              <span aria-hidden="true">·</span>
+              <span>Culinary Lavender</span>
+              <span aria-hidden="true">·</span>
+              <span>Elderflower</span>
+              <span aria-hidden="true">·</span>
+              <span>White Jasmine</span>
+              <span aria-hidden="true">·</span>
+              <span>Garden Mint &amp; Lemon Verbena</span>
+              <span aria-hidden="true">·</span>
+              <span>Ruby Citrus &amp; Rosemary</span>
+              <span aria-hidden="true">·</span>
+              <span>Orange Blossom &amp; Saffron</span>
+            </div>
+          </div>
+        }
+
         <div class="mb-gutter-lg flex items-center justify-between gap-gutter-md">
           <p class="font-label text-label-sm text-on-surface-variant tabular-nums">
             Showing {{ filteredItems().length }}

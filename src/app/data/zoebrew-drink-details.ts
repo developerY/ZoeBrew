@@ -3968,6 +3968,88 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     ],
   },
 
+  'hibiscus-rosemary-ruby-infusion': {
+    inspiration:
+      'Drawing from Latin American agua de jamaica and sunlit Mediterranean herb gardens, this ruby-crimson infusion pairs tart whole hibiscus calyces with a savory-pine whisper of fresh rosemary and bright key lime.',
+    tastingNotes: ['Tart Crimson Hibiscus', 'Aromatic Garden Rosemary', 'Crisp Key Lime', 'Clean Berry-Cranberry Finish'],
+    bestWayToEnjoy:
+      'Sip chilled over crystal ice—give the rosemary sprig a gentle brush as you raise the glass to release its evergreen aroma ahead of each tart, jewel-bright sip.',
+    bestTimeOfDay: 'Warm Afternoon Reset or Vibrant Midday Sip',
+    vessel: '16 oz Cut Crystal Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Iced · 36°F (2°C)',
+    sensory: { sweetness: 2, brightness: 5, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Tart ruby hibiscus cuts cleanly through sweet floral buttercream.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Piney rosemary and crisp acidity refresh buttery laminated pastry.',
+      },
+    ],
+    ingredients: [
+      { name: 'Strong cold-chilled organic hibiscus infusion', amount1x: '6 oz (180 ml)', amount2x: '12 oz (360 ml)', role: 'Botanical Heart' },
+      { name: 'Filtered chilled spring water', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Clarity' },
+      { name: 'Freshly squeezed key lime juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Citrus Lift' },
+      { name: 'Organic raw blue agave nectar', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Gentle Balance' },
+      { name: 'Fresh garden rosemary sprig & dried hibiscus petals', amount1x: '1 sprig & 1 tsp petals', amount2x: '2 sprigs & 2 tsp petals', role: 'Aromatic Garnish' },
+      { name: 'Crystal clear ice cubes', amount1x: '1.25 cups (170 g)', amount2x: '2.5 cups (340 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Steep Whole Hibiscus Calyces',
+        instruction:
+          'Steep dried organic Hibiscus sabdariffa petals in 200°F water for 10 minutes until deep ruby-crimson, strain through fine mesh, and chill completely.',
+        duration: 'Chilled ahead',
+      },
+      {
+        title: 'Balance Lime & Agave',
+        instruction:
+          'Stir fresh key lime juice and raw blue agave with the chilled hibiscus infusion and filtered spring water until seamless.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Pour Over Crystal Ice',
+        instruction:
+          'Fill a faceted cut-crystal highball glass with clear ice and pour the luminous ruby infusion gently over the cubes.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Awaken & Garnish with Rosemary',
+        instruction:
+          'Lightly slap a fresh rosemary sprig between your palms to unlock its essential oils and tuck it beside a scatter of dried hibiscus petals.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Cold-steeping or quickly chilling hibiscus prevents bitter tannins and preserves its jewel-bright cranberry-rose vibrancy.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 65,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 16,
+      fiberG: 0,
+      sugarsG: 14,
+      addedSugarsG: 12,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Organic sun-dried Hibiscus sabdariffa calyces; locally grown culinary rosemary; raw organic blue agave.',
+    customizations: [
+      'Order sparkling with crisp mineral fizz instead of still water',
+      'Order unsweetened for a bold, tart botanical tea',
+      'Swap rosemary for muddled garden mint leaves',
+    ],
+  },
+
   'garden-rose-cardamom-mist': {
     inspiration:
       'Inspired by Persian courtyard gardens at dusk, Garden Rose & Cardamom Mist weaves fragrant Damascus rosewater and cracked green cardamom into color-shifting butterfly pea flower tea and crisp spring effervescence.',
@@ -4049,6 +4131,88 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     ],
   },
 
+  'lavender-lemon-honey-cooler': {
+    inspiration:
+      'Inspired by sun-warmed Provençal lavender terraces and classic honey-lemon tonics, this luminous lilac cooler keeps fresh Meyer lemon in the lead while culinary lavender drifts gently across the finish.',
+    tastingNotes: ['Fresh Meyer Lemon', 'Soft Provençal Lavender', 'Golden Wildflower Honey', 'Crisp Mineral Bubbles'],
+    bestWayToEnjoy:
+      'Sip freshly poured while the sparkling spring water lifts the floral lavender-honey bouquet right to the rim.',
+    bestTimeOfDay: 'Bright Mid-Morning or Restorative Afternoon Break',
+    vessel: '16 oz Cut Crystal Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Citrus-led lavender echoes delicate floral confections without turning heavy.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Bright Meyer lemon acidity lifts rich cultured French butter.',
+      },
+    ],
+    ingredients: [
+      { name: 'House lavender-wildflower honey syrup', amount1x: '0.75 oz (22 ml)', amount2x: '1.5 oz (45 ml)', role: 'Floral Sweetener' },
+      { name: 'Freshly pressed Meyer lemon juice', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Citrus Core' },
+      { name: 'Chilled butterfly pea blossom whisper (natural hue)', amount1x: '1 oz (30 ml)', amount2x: '2 oz (60 ml)', role: 'Lilac Shimmer' },
+      { name: 'Chilled filtered & sparkling spring water', amount1x: '9 oz (270 ml)', amount2x: '18 oz (540 ml)', role: 'Crisp Lift' },
+      { name: 'Fresh purple lavender sprig & Meyer lemon wheel', amount1x: '1 sprig & 1 wheel', amount2x: '2 sprigs & 2 wheels', role: 'Garnish' },
+      { name: 'Crystal clear ice cubes', amount1x: '1.25 cups (170 g)', amount2x: '2.5 cups (340 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Infuse Light Lavender-Honey Syrup',
+        instruction:
+          'Steep culinary Lavandula angustifolia buds gently in warm wildflower honey water for only 4 minutes, then fine-strain thoroughly so the flavor remains floral and never soapy.',
+        duration: 'Prepared ahead',
+      },
+      {
+        title: 'Combine Lemon & Lavender Honey',
+        instruction:
+          'Stir fresh Meyer lemon juice, lavender-honey syrup, and chilled still water together in the glass until completely dissolved.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Layer Ice, Lilac Shimmer & Fizz',
+        instruction:
+          'Pack the cut-crystal highball with clear ice, add the touch of chilled butterfly pea infusion to bloom soft violet-lilac, and top with sparkling spring water.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Garnish & Serve',
+        instruction:
+          'Tuck a crisp yellow Meyer lemon wheel and a fresh culinary lavender stem into the ice.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Restraint is everything with lavender—a short 4-minute steep yields sweet meadow perfume instead of overpowering camphor notes.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 95,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 24,
+      fiberG: 0,
+      sugarsG: 22,
+      addedSugarsG: 20,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 0,
+      allergens: 'Contains wildflower honey (swap for blue agave to make 100% vegan). Gluten-free & caffeine-free.',
+    },
+    sourcing:
+      'Organic culinary Lavandula angustifolia buds; raw local wildflower honey; California Meyer lemons.',
+    customizations: [
+      'Make 100% vegan by substituting organic blue agave for wildflower honey',
+      'Order still without carbonation for a calm evening cooler',
+      'Half-sweet option for extra tart lemon brightness',
+    ],
+  },
+
   'elderflower-mint-infusion': {
     inspiration:
       'Modeled after English conservatory teas in late spring, Elderflower & Mint Infusion balances honeyed elderflower blossoms with delicate silver-needle white tea, crisp cucumber ribbon, and freshly muddled garden mint.',
@@ -4127,6 +4291,413 @@ export const DRINK_DETAILS_BY_ID: Record<string, DrinkDetail> = {
     customizations: [
       'Top with sparkling mineral water for a botanical spritz',
       'Half-sweet cordial option available',
+    ],
+  },
+
+  'jasmine-blossom-pear-spritz': {
+    inspiration:
+      'Modeled after celebratory champagne flutes without a drop of alcohol, Jasmine Blossom & Pear Spritz marries night-scented jasmine white tea with delicate orchard pear nectar and crystalline sparkling bubbles.',
+    tastingNotes: ['Night-Scented White Jasmine', 'Crisp Orchard Pear', 'Delicate Citrus Mist', 'Fine Champagne-Like Fizz'],
+    bestWayToEnjoy:
+      'Sip slowly from the chilled flute while the tiny rising bubbles carry fragrant jasmine blossom aroma and crisp pear sweetness.',
+    bestTimeOfDay: 'Celebratory Brunch or Elegant Afternoon Toast',
+    vessel: '14 oz Tall Fluted Crystal Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 4, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Delicate white jasmine and crisp pear harmonize effortlessly with almond meringue.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Fine sparkling effervescence keeps flaky pastry tasting feather-light.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-steeped Fujian jasmine white tea', amount1x: '5 oz (150 ml)', amount2x: '10 oz (300 ml)', role: 'Floral Tea Base' },
+      { name: 'Orchard pear nectar (pressed Bartlett & Anjou)', amount1x: '2 oz (60 ml)', amount2x: '4 oz (120 ml)', role: 'Silky Fruit Heart' },
+      { name: 'Freshly squeezed lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Crisp Lift' },
+      { name: 'Light organic cane syrup', amount1x: '0.35 oz (10 ml)', amount2x: '0.75 oz (22 ml)', role: 'Balance' },
+      { name: 'Chilled sparkling spring water', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Effervescence' },
+      { name: 'Translucent fresh pear fan & edible white jasmine blossoms', amount1x: '2 slices & 2 blossoms', amount2x: '4 slices & 4 blossoms', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Cold-Steep Jasmine White Tea',
+        instruction:
+          'Steep jasmine-scented silver-needle white tea buds in cold spring water for 8 hours so the perfume blooms pure and sweet without astringency.',
+        duration: '8 hrs ahead',
+      },
+      {
+        title: 'Blend Tea, Pear & Citrus',
+        instruction:
+          'Stir chilled jasmine tea, pressed orchard pear nectar, lemon juice, and light cane syrup in a mixing tin until crystal clear.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Build in a Chilled Crystal Flute',
+        instruction:
+          'Add small crystal ice cubes to a tall fluted glass, pour in the jasmine-pear blend, and top gently with sparkling spring water.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Crown with Pear Fan & Jasmine',
+        instruction:
+          'Nestle two paper-thin slices of fresh pear and a cluster of edible white jasmine blossoms gracefully on the rim.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Pour sparkling water down the inside edge of the flute so you preserve the fine pinpoint carbonation that elevates white jasmine aroma.',
+    nutrition: {
+      servingSize: '14 fl oz (414 ml)',
+      calories: 105,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 26,
+      fiberG: 1,
+      sugarsG: 23,
+      addedSugarsG: 9,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 18,
+      allergens: 'Free of top 9 allergens. 100% vegan and gluten-free.',
+    },
+    sourcing:
+      'Fujian jasmine-scented white tea; Pacific Northwest pressed pear nectar; edible organic white blossoms.',
+    customizations: [
+      'Order still over ice for an extra-silky orchard tea',
+      'Skip cane syrup for pure fruit-sweetened elegance',
+    ],
+  },
+
+  'mint-lemon-verbena-infusion': {
+    inspiration:
+      'Inspired by Moroccan mint tea hospitality and French herb-garden tisanes, this emerald-tinted cooler layers whole lemon verbena leaves and lush spearmint over chilled white tea and ripe orchard peach.',
+    tastingNotes: ['Fresh Garden Spearmint', 'Fragrant Lemon Verbena', 'Sun-Ripened Yellow Peach', 'Crisp White Tea'],
+    bestWayToEnjoy:
+      'Breathe in the abundant fresh mint and lemon verbena bouquet before each sip—the herbs continue scenting the glass cleanly from first pour to last.',
+    bestTimeOfDay: 'Sunlit Midday Refresh or Post-Walk Revival',
+    vessel: '16 oz Tall Ribbed Crystal Tumbler',
+    prepTime: '3 min',
+    servingTemp: 'Iced · 36°F (2°C)',
+    sensory: { sweetness: 2, brightness: 4, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Lemony verbena and cool spearmint cut effortlessly through rich toasted pastry.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Herbaceous mint brings a crisp garden counterpoint to floral macarons.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-steeped white tea & lemon verbena infusion', amount1x: '8 oz (240 ml)', amount2x: '16 oz (480 ml)', role: 'Herb-Tea Base' },
+      { name: 'Fresh garden spearmint leaves & lush top sprig', amount1x: '10 leaves & 1 sprig', amount2x: '20 leaves & 2 sprigs', role: 'Mint Heart' },
+      { name: 'House lemon verbena botanical syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Aromatic Lift' },
+      { name: 'Ripe yellow peach purée & fresh slices', amount1x: '1 oz (30 ml) + 2 slices', amount2x: '2 oz (60 ml) + 4 slices', role: 'Stone-Fruit Softness' },
+      { name: 'Freshly squeezed lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Brightness' },
+      { name: 'Crystal clear ice cubes & lemon wheel', amount1x: '1.25 cups & 1 wheel', amount2x: '2.5 cups & 2 wheels', role: 'Chill & Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Infuse Lemon Verbena & White Tea',
+        instruction:
+          'Steep whole dried and fresh Aloysia citrodora (lemon verbena) leaves with white tea at 175°F for 4 minutes, then chill immediately to lock in bright citrus-leaf aroma.',
+        duration: 'Chilled ahead',
+      },
+      {
+        title: 'Clap Spearmint & Layer Peach',
+        instruction:
+          'Gently clap fresh spearmint leaves between your palms and layer them inside a ribbed crystal tumbler with thin yellow peach slices and ice.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Stir Verbena Syrup & Pour',
+        instruction:
+          'Combine the chilled tea-verbena base with lemon verbena syrup and fresh lemon juice, then pour over the layered ice and herbs.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Crown with Garden Bouquet',
+        instruction:
+          'Finish with a generous sprig of fresh spearmint, a lemon verbena stem, a lemon wheel, and a crisp peach wedge.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Lemon verbena gives a pure, perfumy lemon-zest aroma without adding sharp acid—making the infusion remarkably smooth and thirst-quenching.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 85,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 22,
+      fiberG: 1,
+      sugarsG: 19,
+      addedSugarsG: 10,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 12,
+      allergens: 'Free of top 9 allergens. 100% vegan and gluten-free.',
+    },
+    sourcing:
+      'Farm-harvested organic spearmint and whole lemon verbena leaves; sun-ripened yellow peaches; silver-needle white tea.',
+    customizations: [
+      'Make 100% caffeine-free using pure lemon verbena herbal tisane',
+      'Top with sparkling mineral water for a crisp garden fizz',
+      'Order unsweetened to highlight pure mint and citrus leaf clarity',
+    ],
+  },
+
+  'rosemary-grapefruit-botanical-spritz': {
+    inspiration:
+      'Inspired by sunlit Mediterranean terraces and Italian aperitivo culture, Rosemary & Pink Grapefruit Spritz balances ruby grapefruit’s refined bittersweet edge with piney house rosemary syrup and brisk mineral effervescence.',
+    tastingNotes: ['Cold-Pressed Ruby Grapefruit', 'Piney Garden Rosemary', 'Zesty Key Lime', 'Dry Aperitivo Sparkle'],
+    bestWayToEnjoy:
+      'Enjoy crisp and freshly poured—this grown-up citrus-herb spritz is at its finest when the grapefruit oils and rosemary needles sparkle over crystal ice.',
+    bestTimeOfDay: 'Golden Hour Aperitivo or Crisp Afternoon Lift',
+    vessel: '16 oz Faceted Crystal Highball Glass',
+    prepTime: '3 min',
+    servingTemp: 'Sparkling Iced · 36°F (2°C)',
+    sensory: { sweetness: 2, brightness: 5, richness: 1, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Savory-herbal rosemary and bittersweet grapefruit cleanse the palate beautifully.',
+      },
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Zesty ruby citrus contrasts sweet roasted pistachio buttercream.',
+      },
+    ],
+    ingredients: [
+      { name: 'Cold-pressed ruby pink grapefruit juice', amount1x: '4 oz (120 ml)', amount2x: '8 oz (240 ml)', role: 'Citrus Core' },
+      { name: 'House-infused fresh rosemary botanical syrup', amount1x: '0.6 oz (18 ml)', amount2x: '1.25 oz (37 ml)', role: 'Herbal Spine' },
+      { name: 'Freshly squeezed lime juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Crisp Acid' },
+      { name: 'Chilled sparkling mineral spring water', amount1x: '6 oz (180 ml)', amount2x: '12 oz (360 ml)', role: 'Aperitivo Fizz' },
+      { name: 'Fresh ruby grapefruit half-moon & upright rosemary sprig', amount1x: '1 slice & 1 sprig', amount2x: '2 slices & 2 sprigs', role: 'Garnish' },
+      { name: 'Crystal clear ice cubes', amount1x: '1.25 cups (170 g)', amount2x: '2.5 cups (340 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Infuse House Rosemary Syrup',
+        instruction:
+          'Simmer unrefined cane sugar and water briefly, then steep whole bruised rosemary sprigs off-heat for 15 minutes and strain clean.',
+        duration: 'Prepared ahead',
+      },
+      {
+        title: 'Combine Grapefruit, Lime & Rosemary',
+        instruction:
+          'Stir cold-pressed ruby pink grapefruit juice, fresh lime juice, and rosemary syrup together at the base of a faceted crystal highball.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Add Ice & Mineral Effervescence',
+        instruction:
+          'Fill the glass with crystal clear ice, tuck a fresh half-moon of pink grapefruit against the glass wall, and top gently with sparkling mineral water.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Aromatic Rosemary Finish',
+        instruction:
+          'Lightly slap a tall upright rosemary sprig between your palms and place it beside the grapefruit wheel for immediate Mediterranean aroma.',
+        duration: '15 sec',
+      },
+    ],
+    baristaTip:
+      'Pressing grapefruit to order preserves its fragrant coral oils and gentle natural bitterness—creating genuine aperitivo depth with 0.0% alcohol.',
+    nutrition: {
+      servingSize: '16 fl oz (473 ml)',
+      calories: 90,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 22,
+      fiberG: 0,
+      sugarsG: 19,
+      addedSugarsG: 10,
+      proteinG: 1,
+      sodiumMg: 15,
+      caffeineMg: 0,
+      allergens: 'Free of top 9 allergens. 100% vegan, caffeine-free, and gluten-free.',
+    },
+    sourcing:
+      'Cold-pressed Texas & California ruby red grapefruit; organic culinary rosemary; mineral-rich sparkling spring water.',
+    customizations: [
+      'Add a pinch of flaky coastal sea salt on the rim',
+      'Half-sweet rosemary syrup for an ultra-dry zero-proof aperitivo',
+    ],
+  },
+
+  'orange-blossom-peach-nectar': {
+    inspiration:
+      'Inspired by sun-drenched Levantine orange groves and peak-summer white peaches, this apricot-gold nectar floats pure distilled Neroli orange-blossom water over velvety peach purée and chilled silver-needle white tea.',
+    tastingNotes: ['Distilled Neroli Orange Blossom', 'Velvety White Peach', 'Honeyed Citrus Zest', 'Silky White Tea'],
+    bestWayToEnjoy:
+      'Sip from the stemmed crystal coupe with no straw so the intoxicating scent of white orange blossoms greets you on every sip.',
+    bestTimeOfDay: 'Sunlit Late Morning or Unhurried Afternoon',
+    vessel: '14 oz Stemmed Crystal Coupe Glass',
+    prepTime: '3 min',
+    servingTemp: 'Chilled Over Ice · 36°F (2°C)',
+    sensory: { sweetness: 3, brightness: 3, richness: 2, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'Orange blossom and pistachio are timeless Levantine culinary companions.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Silky stone-fruit nectar softens toasty black sesame and green tea notes.',
+      },
+    ],
+    ingredients: [
+      { name: 'Velvety white peach purée', amount1x: '1.75 oz (52 ml)', amount2x: '3.5 oz (105 ml)', role: 'Stone-Fruit Body' },
+      { name: 'Cold-steeped silver-needle white tea', amount1x: '5 oz (150 ml)', amount2x: '10 oz (300 ml)', role: 'Delicate Base' },
+      { name: 'Food-grade Neroli orange-blossom honey syrup', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Floral Signature' },
+      { name: 'Freshly squeezed lemon juice', amount1x: '0.5 oz (15 ml)', amount2x: '1 oz (30 ml)', role: 'Bright Balance' },
+      { name: 'Chilled sparkling spring water', amount1x: '2.5 oz (75 ml)', amount2x: '5 oz (150 ml)', role: 'Light Lift' },
+      { name: 'Fanned fresh white peach slices & edible white citrus blossoms', amount1x: '4 thin slices & 2 blossoms', amount2x: '8 thin slices & 4 blossoms', role: 'Garnish' },
+    ],
+    steps: [
+      {
+        title: 'Blend White Peach & Citrus',
+        instruction:
+          'Whisk ripe white peach purée, fresh lemon juice, and orange-blossom botanical syrup together until luminous apricot-gold.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Fold in Chilled White Tea',
+        instruction:
+          'Add cold-steeped silver-needle white tea and stir gently so the floral Neroli aroma remains bright and airy.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Pour Over Crystal Ice in Coupe',
+        instruction:
+          'Fill a wide stemmed crystal coupe with small clear ice cubes, pour in the peach-blossom tea, and finish with a gentle splash of sparkling water.',
+        duration: '25 sec',
+      },
+      {
+        title: 'Fan Peach & Citrus Blossoms',
+        instruction:
+          'Arrange four thin white peach slices in a neat fan along the rim beside delicate edible white orange blossoms.',
+        duration: '20 sec',
+      },
+    ],
+    baristaTip:
+      'True steam-distilled Neroli orange-blossom water is wonderfully potent—just a few drops perfume the entire peach nectar with Mediterranean spring.',
+    nutrition: {
+      servingSize: '14 fl oz (414 ml)',
+      calories: 115,
+      totalFatG: 0,
+      saturatedFatG: 0,
+      carbsG: 29,
+      fiberG: 1,
+      sugarsG: 26,
+      addedSugarsG: 11,
+      proteinG: 0,
+      sodiumMg: 10,
+      caffeineMg: 10,
+      allergens: 'Free of top 9 allergens (prepared with organic agave-nectar option for 100% vegan guests). Gluten-free.',
+    },
+    sourcing:
+      'Steam-distilled Mediterranean Neroli orange-blossom water; orchard-ripened white peaches; Fujian silver-needle white tea.',
+    customizations: [
+      'Make 100% caffeine-free by swapping white tea for chilled spring water',
+      'Request extra sparkling lift for a lighter spritz style',
+    ],
+  },
+
+  'saffron-rose-almond-elixir': {
+    inspiration:
+      'Our crown jewel of ZoeBrew’s Botanical Apothecary—inspired by royal Persian and South Asian saffron-rose cooling sharbats, pairing jewel-gold steeped Kashmiri saffron threads with blush Damascus rose cordial, silky house almond milk, and crushed green pistachios.',
+    tastingNotes: ['Precious Golden Saffron', 'Velvety Damascus Rose', 'Silky Toasted Almond', 'Crushed Bronte Pistachio'],
+    bestWayToEnjoy:
+      'Admire the sunlit gold-to-blush sunset layers, then stir gently so the saffron infusion, rosewater, and chilled almond milk unite into liquid silk.',
+    bestTimeOfDay: 'Signature Ritual or Evening Zero-Proof Indulgence',
+    vessel: '14 oz Footed Apothecary Crystal Glass',
+    prepTime: '4 min',
+    servingTemp: 'Chilled Over Ice · 38°F (3°C)',
+    sensory: { sweetness: 3, brightness: 2, richness: 4, aroma: 5 },
+    pairings: [
+      {
+        itemId: 'rose-pistachio-macarons',
+        name: 'Rose & Pistachio Macarons',
+        reason: 'The ultimate ZoeBrew botanical signature pairing—saffron, rose, and pistachio in perfect harmony.',
+      },
+      {
+        itemId: 'matcha-black-sesame-croissant',
+        name: 'Matcha Black Sesame Croissant',
+        reason: 'Warm aromatic saffron and silky almond complement earthy matcha frangipane.',
+      },
+    ],
+    ingredients: [
+      { name: 'Chilled steeped Kashmiri saffron thread infusion', amount1x: '2.5 oz (75 ml)', amount2x: '5 oz (150 ml)', role: 'Golden Base' },
+      { name: 'House-pressed unsweetened almond milk', amount1x: '5 oz (150 ml)', amount2x: '10 oz (300 ml)', role: 'Velvety Body' },
+      { name: 'Damascus rose & green cardamom cordial', amount1x: '0.75 oz (22 ml)', amount2x: '1.5 oz (45 ml)', role: 'Blush Floral Layer' },
+      { name: 'Fresh lemon juice whisper', amount1x: '0.25 oz (7 ml)', amount2x: '0.5 oz (15 ml)', role: 'Subtle Lift' },
+      { name: 'Crimson saffron threads, dried rosebud & crushed pistachios', amount1x: '3 strands, 1 bud, 1 tsp', amount2x: '6 strands, 2 buds, 2 tsp', role: 'Apothecary Crown' },
+      { name: 'Crystal clear ice cubes', amount1x: '1 cup (140 g)', amount2x: '2 cups (280 g)', role: 'Chill' },
+    ],
+    steps: [
+      {
+        title: 'Bloom Saffron Threads',
+        instruction:
+          'Crush a pinch of crimson saffron threads gently in a mortar and bloom in warm water for 15 minutes until intensely golden-amber, then chill completely.',
+        duration: 'Chilled ahead',
+      },
+      {
+        title: 'Pour Golden Saffron Base',
+        instruction:
+          'Add crystal ice to a footed apothecary crystal glass and pour the chilled golden saffron infusion into the lower half of the glass.',
+        duration: '20 sec',
+      },
+      {
+        title: 'Whisk Blush Rose Almond Cloud',
+        instruction:
+          'Whisk chilled unsweetened almond milk with Damascus rose-cardamom cordial and a bright drop of lemon until blush-pink and silky, then float gently over the golden saffron.',
+        duration: '30 sec',
+      },
+      {
+        title: 'Crown with Apothecary Garnishes',
+        instruction:
+          'Top with three intact crimson saffron strands, a single dried pink Damascus rosebud, and a light dusting of crushed emerald green pistachios.',
+        duration: '20 sec',
+      },
+    ],
+    baristaTip:
+      'Blooming saffron threads over ice or warm water ahead of service unlocks both their honeyed-hay aroma and natural crocin gold color.',
+    nutrition: {
+      servingSize: '14 fl oz (414 ml)',
+      calories: 125,
+      totalFatG: 3.5,
+      saturatedFatG: 0.3,
+      carbsG: 21,
+      fiberG: 1,
+      sugarsG: 18,
+      addedSugarsG: 15,
+      proteinG: 2,
+      sodiumMg: 45,
+      caffeineMg: 0,
+      allergens: 'Contains tree nuts (almonds, optional pistachio garnish). 100% vegan, dairy-free, gluten-free, and caffeine-free.',
+    },
+    sourcing:
+      'Grade-A Kashmiri saffron threads; organic Damascus rosewater; house-pressed California almond milk; Sicilian Bronte pistachios.',
+    customizations: [
+      'Swap almond milk for barista oat milk and omit pistachio garnish for a 100% nut-free elixir',
+      'Serve warm as a soothing caffeine-free evening latte',
+      'Half-sweet option for deeper saffron-almond purity',
     ],
   },
 

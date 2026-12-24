@@ -58,7 +58,7 @@ export interface RecipeSpecimenSpec {
 }
 
 /**
- * 52 unique studio photographs across all 10 categories — zero photographs
+ * 58 unique studio photographs across all 10 categories — zero photographs
  * are reused anywhere on the 100 Signature Recipes page.
  */
 export const FEATURED_RECIPE_PHOTOS: Readonly<Record<string, string>> = {
@@ -101,10 +101,16 @@ export const FEATURED_RECIPE_PHOTOS: Readonly<Record<string, string>> = {
   '05.07': ZOEBREW_IMAGES.avocadoLimeSmoothie,
   '05.08': ZOEBREW_IMAGES.citrusCarrotSmoothie,
   '05.09': ZOEBREW_IMAGES.chocolatePbSmoothie,
-  // 06 Botanical & Floral (3 unique)
+  // 06 Botanical & Floral (9 unique)
   '06.01': ZOEBREW_IMAGES.gardenRoseCardamomMist,
   '06.02': ZOEBREW_IMAGES.catBotanical,
+  '06.03': ZOEBREW_IMAGES.lavenderLemonCooler,
+  '06.04': ZOEBREW_IMAGES.jasmineBlossomSpritz,
   '06.05': ZOEBREW_IMAGES.elderflowerMintInfusion,
+  '06.06': ZOEBREW_IMAGES.orangeBlossomPeach,
+  '06.08': ZOEBREW_IMAGES.rosemaryGrapefruitSpritz,
+  '06.09': ZOEBREW_IMAGES.saffronRoseElixir,
+  '06.10': ZOEBREW_IMAGES.mintVerbenaCooler,
   // 07 Lemonades & Sparkling Refreshers (4 unique)
   '07.02': ZOEBREW_IMAGES.catRefreshers,
   '07.05': ZOEBREW_IMAGES.bloodOrangeRosemaryFizz,
