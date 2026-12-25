@@ -32,9 +32,8 @@ test('contains all 10 categories and exactly 100 unique signature recipes', () =
   }
 });
 
-test('every recipe has complete measurements, steps, pairings, nutrition, and unique visual assignment', () => {
+test('every recipe has complete measurements, steps, pairings, nutrition, and unique studio photograph', () => {
   const usedPhotos = new Set<string>();
-  let specimenCount = 0;
 
   for (const recipe of SIGNATURE_RECIPES) {
     assert.match(recipe.code, /^\d{2}\.\d{2}$/);
@@ -45,17 +44,12 @@ test('every recipe has complete measurements, steps, pairings, nutrition, and un
     assert.ok(recipe.inspiration.length > 10);
     assert.ok(recipe.pairWith.length > 5);
     assert.ok(recipe.nutrition.calories > 0, `Expected calories on ${recipe.code}`);
-    if (recipe.imageUrl !== null) {
-      assert.ok(validImageUrls.has(recipe.imageUrl), `Invalid image URL on ${recipe.code}: ${recipe.imageUrl}`);
-      assert.ok(!usedPhotos.has(recipe.imageUrl), `Reused photo URL on ${recipe.code}: ${recipe.imageUrl}`);
-      usedPhotos.add(recipe.imageUrl);
-    } else {
-      specimenCount++;
-    }
+    assert.ok(validImageUrls.has(recipe.imageUrl), `Invalid image URL on ${recipe.code}: ${recipe.imageUrl}`);
+    assert.ok(!usedPhotos.has(recipe.imageUrl), `Reused photo URL on ${recipe.code}: ${recipe.imageUrl}`);
+    usedPhotos.add(recipe.imageUrl);
   }
 
-  assert.equal(usedPhotos.size, 70, 'Expected exactly 70 unique featured recipe photographs (zero reuse)');
-  assert.equal(specimenCount, 30, 'Expected 30 bespoke botanical formula specimen plates');
+  assert.equal(usedPhotos.size, 100, 'Expected all 100 signature recipes to have unique studio photographs (zero drawings, zero reuse)');
 });
 
 test('includes collection notes, 14 historical references, and 10 launch checklist items', () => {

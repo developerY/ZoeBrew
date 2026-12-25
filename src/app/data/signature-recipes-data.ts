@@ -53,7 +53,7 @@ export interface SignatureRecipe {
   inspiration: string;
   pairWith: string;
   nutrition: RecipeNutrition;
-  imageUrl: string | null;
+  imageUrl: string;
   imageAlt: string;
 }
 
@@ -359,7 +359,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 285 kcal | Protein 10 g | Carbs 34 g | Sugars 29 g | Fat 12 g | Caffeine 125 mg"
   },
   "imageAlt": "Rose-Pistachio Mocha — Creative Coffee signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.rosePistachioMocha
 },
 {
   "id": "01-05-orange-blossom-cortado",
@@ -436,7 +436,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 170 kcal | Protein 2 g | Carbs 22 g | Sugars 17 g | Fat 8 g | Caffeine 170 mg"
   },
   "imageAlt": "Coconut Cloud Cold Brew — Creative Coffee signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.coconutCloudColdBrew
 },
 {
   "id": "01-07-midnight-cinnamon-mocha",
@@ -476,7 +476,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 260 kcal | Protein 10 g | Carbs 35 g | Sugars 29 g | Fat 9 g | Caffeine 125 mg"
   },
   "imageAlt": "Midnight Cinnamon Mocha — Creative Coffee signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.midnightCinnamonMocha
 },
 {
   "id": "01-08-lavender-honey-latte",
@@ -553,7 +553,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 245 kcal | Protein 8 g | Carbs 34 g | Sugars 27 g | Fat 9 g | Caffeine 125 mg"
   },
   "imageAlt": "Maple-Tahini Iced Latte — Creative Coffee signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.cardamomBrownSugarLatte
 },
 {
   "id": "01-10-citrus-tonic-espresso",
@@ -829,7 +829,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 105 kcal | Protein 0 g | Carbs 26 g | Sugars 23 g | Fat 0 g | Caffeine 25 mg"
   },
   "imageAlt": "Peach-Jasmine Kombucha — Kombucha signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.peachJasmineKombucha
 },
 {
   "id": "02-07-pineapple-turmeric-glow",
@@ -870,7 +870,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 115 kcal | Protein 0 g | Carbs 28 g | Sugars 24 g | Fat 0 g | Caffeine 15 mg"
   },
   "imageAlt": "Pineapple-Turmeric Glow — Kombucha signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.pineappleTurmericGlow
 },
 {
   "id": "02-08-blood-orange-rosemary-spark",
@@ -909,7 +909,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 90 kcal | Protein 0 g | Carbs 22 g | Sugars 19 g | Fat 0 g | Caffeine 15 mg"
   },
   "imageAlt": "Blood Orange-Rosemary Spark — Kombucha signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.bloodOrangeRosemarySpark
 },
 {
   "id": "02-09-pomegranate-rose-cooler",
@@ -989,7 +989,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 105 kcal | Protein 0 g | Carbs 26 g | Sugars 23 g | Fat 0 g | Caffeine 15 mg"
   },
   "imageAlt": "Apple-Cinnamon Orchard Brew — Kombucha signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.classicAmberKombucha
 },
 {
   "id": "03-01-brown-sugar-pearl-milk-tea",
@@ -1263,7 +1263,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 360 kcal | Protein 6 g | Carbs 58 g | Sugars 30 g | Fat 12 g | Caffeine 45 mg"
   },
   "imageAlt": "Black Sesame Oat Milk Tea — Boba Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.blackSesameOatMilkTea
 },
 {
   "id": "03-08-honeydew-garden-milk-tea",
@@ -1341,7 +1341,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 185 kcal | Protein 0 g | Carbs 46 g | Sugars 41 g | Fat 0 g | Caffeine 30 mg"
   },
   "imageAlt": "Yuzu-Passion Fruit Tea Boba — Boba Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.yuzuPassionFruitBoba
 },
 {
   "id": "03-10-ube-vanilla-milk-tea",
@@ -1380,7 +1380,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 315 kcal | Protein 6 g | Carbs 60 g | Sugars 39 g | Fat 6 g | Caffeine 45 mg"
   },
   "imageAlt": "Ube Vanilla Milk Tea — Boba Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.ubeVanillaMilkTea
 },
 {
   "id": "04-01-classic-ceremonial-matcha",
@@ -1611,7 +1611,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 155 kcal | Protein 3 g | Carbs 27 g | Sugars 17 g | Fat 4 g | Caffeine 25 mg"
   },
   "imageAlt": "Genmaicha Honey Oat Latte — Matcha & Green Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.goldenVanillaLatte
 },
 {
   "id": "04-07-coconut-matcha-cloud",
@@ -1731,7 +1731,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 75 kcal | Protein 0 g | Carbs 19 g | Sugars 16 g | Fat 0 g | Caffeine 25 mg"
   },
   "imageAlt": "Mint-Sencha Citrus Cooler — Matcha & Green Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.mintSenchaCitrusCooler
 },
 {
   "id": "04-10-vanilla-bean-matcha-frapp",
@@ -1770,7 +1770,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 285 kcal | Protein 7 g | Carbs 48 g | Sugars 39 g | Fat 7 g | Caffeine 60 mg"
   },
   "imageAlt": "Vanilla Bean Matcha Frappé — Matcha & Green Tea signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.vanillaBeanMatchaFrappe
 },
 {
   "id": "05-01-mango-pineapple-passion",
@@ -1887,7 +1887,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 245 kcal | Protein 10 g | Carbs 42 g | Sugars 31 g | Fat 4 g"
   },
   "imageAlt": "Blueberry-Kefir Lemon — Smoothies signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.blueberryKefirLemon
 },
 {
   "id": "05-04-green-glow-pineapple-kiwi",
@@ -2162,7 +2162,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 310 kcal | Protein 6 g | Carbs 47 g | Sugars 33 g | Fat 12 g"
   },
   "imageAlt": "Cherry-Cacao Almond — Smoothies signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.cherryCacaoAlmond
 },
 {
   "id": "06-01-persian-rose-cardamom-sharbat",
@@ -2439,7 +2439,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 130 kcal | Protein 0 g | Carbs 33 g | Sugars 30 g | Fat 0 g"
   },
   "imageAlt": "Violet-Blueberry Lemonade — Botanical & Floral signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.violetBlueberryLemonade
 },
 {
   "id": "06-08-rosemary-grapefruit-spritz",
@@ -3267,7 +3267,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 230 kcal | Protein 2 g | Carbs 30 g | Sugars 25 g | Fat 12 g"
   },
   "imageAlt": "Pineapple-Sage Colada Zero — Mocktails signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.pineappleSageColadaZero
 },
 {
   "id": "08-09-blackberry-lavender-sour-zero",
@@ -3425,7 +3425,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 150 kcal | Protein 2 g | Carbs 23 g | Sugars 18 g | Fat 5 g | Caffeine 170 mg"
   },
   "imageAlt": "Spring Lemon-Verbena Cold Brew — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.flashIcedCoffee
 },
 {
   "id": "09-03-summer-peach-hibiscus-sparkler",
@@ -3464,7 +3464,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 125 kcal | Protein 0 g | Carbs 32 g | Sugars 29 g | Fat 0 g"
   },
   "imageAlt": "Summer Peach-Hibiscus Sparkler — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.summerPeachHibiscusSparkler
 },
 {
   "id": "09-04-summer-mango-chili-boba",
@@ -3505,7 +3505,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 235 kcal | Protein 1 g | Carbs 57 g | Sugars 48 g | Fat 0 g | Caffeine 30 mg"
   },
   "imageAlt": "Summer Mango-Chili Boba — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.summerMangoChiliBoba
 },
 {
   "id": "09-05-summer-watermelon-cucumber-spritz",
@@ -3545,7 +3545,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 100 kcal | Protein 1 g | Carbs 25 g | Sugars 22 g | Fat 0 g"
   },
   "imageAlt": "Summer Watermelon-Cucumber Spritz — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.summerWatermelonCucumberSpritz
 },
 {
   "id": "09-06-autumn-maple-pumpkin-chai-latte",
@@ -3624,7 +3624,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 170 kcal | Protein 2 g | Carbs 32 g | Sugars 26 g | Fat 4 g | Caffeine 170 mg"
   },
   "imageAlt": "Autumn Spiced Pear Cold Brew — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.longBlackAmericano
 },
 {
   "id": "09-08-winter-orange-clove-mocha",
@@ -3663,7 +3663,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 275 kcal | Protein 10 g | Carbs 37 g | Sugars 32 g | Fat 9 g | Caffeine 125 mg"
   },
   "imageAlt": "Winter Orange-Clove Mocha — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.winterOrangeCloveMocha
 },
 {
   "id": "09-09-winter-pomegranate-rose-kombucha",
@@ -3703,7 +3703,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 100 kcal | Protein 0 g | Carbs 25 g | Sugars 23 g | Fat 0 g | Caffeine 15 mg"
   },
   "imageAlt": "Winter Pomegranate-Rose Kombucha — Seasonal Creations signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.winterPomegranateRoseKombucha
 },
 {
   "id": "09-10-new-year-yuzu-citrus-celebration",
@@ -3857,7 +3857,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 310 kcal | Protein 4 g | Carbs 39 g | Sugars 24 g | Fat 15 g"
   },
   "imageAlt": "Lemon Olive-Oil Loaf — Pastries & Light Bites signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.lemonOliveOilLoaf
 },
 {
   "id": "10-04-blueberry-lemon-cream-scone",
@@ -3894,7 +3894,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 360 kcal | Protein 6 g | Carbs 48 g | Sugars 19 g | Fat 16 g"
   },
   "imageAlt": "Blueberry-Lemon Cream Scone — Pastries & Light Bites signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.blueberryLemonCreamScone
 },
 {
   "id": "10-05-maple-pecan-kouign-amann-bite",
@@ -4005,7 +4005,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 215 kcal | Protein 4 g | Carbs 20 g | Sugars 14 g | Fat 14 g"
   },
   "imageAlt": "Almond-Raspberry Financier — Pastries & Light Bites signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.almondRaspberryFinancier
 },
 {
   "id": "10-08-feta-spinach-hand-pie",
@@ -4044,7 +4044,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 320 kcal | Protein 10 g | Carbs 31 g | Sugars 3 g | Fat 18 g"
   },
   "imageAlt": "Feta-Spinach Hand Pie — Pastries & Light Bites signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.fetaSpinachHandPie
 },
 {
   "id": "10-09-tomato-mozzarella-pesto-croissant",
@@ -4083,7 +4083,7 @@ export const SIGNATURE_RECIPES: readonly SignatureRecipe[] = [
     "summary": "Est. 390 kcal | Protein 14 g | Carbs 35 g | Sugars 4 g | Fat 22 g"
   },
   "imageAlt": "Tomato-Mozzarella Pesto Croissant — Pastries & Light Bites signature recipe",
-  "imageUrl": null
+  "imageUrl": ZOEBREW_IMAGES.butterCroissantsCrop
 },
 {
   "id": "10-10-dark-chocolate-sea-salt-cookie",

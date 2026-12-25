@@ -7,7 +7,6 @@ import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {SignatureSubnav} from '../../shared/signature-subnav';
 import {RecipeDetailModal} from '../../shared/recipe-detail-modal';
-import {RecipeSpecimenArt} from '../../shared/recipe-specimen-art';
 import {ACCENT_TEXT_CLASS} from '../../data/zoebrew-data';
 import {
   COLLECTION_NOTES,
@@ -25,7 +24,7 @@ import {formatStepNumber} from '../../data/drink-detail-utils';
 
 @Component({
   selector: 'app-signature-recipes',
-  imports: [ReactiveFormsModule, MatIconModule, EditorialImage, SignatureSubnav, RecipeDetailModal, RecipeSpecimenArt],
+  imports: [ReactiveFormsModule, MatIconModule, EditorialImage, SignatureSubnav, RecipeDetailModal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
@@ -326,132 +325,60 @@ import {formatStepNumber} from '../../data/drink-detail-utils';
                   }
                 </div>
 
-                <!-- Featured Studio Photography Builds (Unique Photos Only — Zero Reuse) -->
-                @let photoRecipes = getPhotoRecipes(group.recipes);
-                @let plateRecipes = getPlateRecipes(group.recipes);
-
-                @if (photoRecipes.length > 0) {
-                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                    @for (recipe of photoRecipes; track recipe.id) {
-                      <button
-                        type="button"
-                        (click)="openRecipe(recipe)"
-                        class="group h-full w-full text-left flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
-                      >
-                        <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
-                          @if (recipe.imageUrl) {
-                            <app-editorial-image
-                              [src]="recipe.imageUrl"
-                              [alt]="recipe.imageAlt"
-                              imgClass="group-hover:scale-105 transition-transform duration-300 ease-out"
-                            />
-                          }
-                        </div>
-
-                        <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1 w-full">
-                          <div class="flex flex-col gap-gutter-xs">
-                            <div class="flex items-center justify-between gap-gutter-sm">
-                              <span
-                                class="font-label text-label-sm uppercase"
-                                [class]="accentClass[recipe.accentTone]"
-                              >
-                                {{ recipe.categoryLabel }}
-                              </span>
-                              <span class="font-label text-label-sm font-semibold text-on-surface-variant tabular-nums">
-                                {{ recipe.code }}
-                              </span>
-                            </div>
-
-                            <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors">
-                              {{ recipe.name }}
-                            </h3>
-
-                            <p class="font-body text-body-sm text-on-surface-variant text-pretty line-clamp-2">
-                              {{ recipe.inspiration }}
-                            </p>
-                          </div>
-
-                          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
-                            <span class="font-label text-label-sm text-on-surface-variant truncate">
-                              {{ recipe.yield }}
-                            </span>
-                            <span class="font-label text-label-sm text-primary tabular-nums shrink-0">
-                              {{ recipe.nutrition.calories }} kcal
-                              @if (recipe.nutrition.caffeine) {
-                                · {{ recipe.nutrition.caffeine }}
-                              }
-                            </span>
-                          </div>
-                        </div>
-                      </button>
-                    }
-                  </div>
-                }
-
-                <!-- Bespoke Botanical Specimen Formula Plates (Unique Illustration Per Recipe) -->
-                @if (plateRecipes.length > 0) {
-                  <div class="flex flex-col gap-gutter-md">
-                    @if (photoRecipes.length > 0) {
-                      <div class="flex items-center gap-gutter-sm pt-2">
-                        <span class="font-label text-label-sm uppercase text-on-surface-variant tracking-wider">
-                          House Formula Specimen Plates · {{ plateRecipes.length }}
-                          {{ plateRecipes.length === 1 ? 'Additional Recipe' : 'Additional Recipes' }}
-                        </span>
-                        <div class="h-px flex-1 bg-outline-variant/60"></div>
+                <!-- Studio Photography Builds (100% Unique Photos — Zero Drawings, Zero Reuse) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+                  @for (recipe of group.recipes; track recipe.id) {
+                    <button
+                      type="button"
+                      (click)="openRecipe(recipe)"
+                      class="group h-full w-full text-left flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+                    >
+                      <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                        <app-editorial-image
+                          [src]="recipe.imageUrl"
+                          [alt]="recipe.imageAlt"
+                          imgClass="group-hover:scale-105 transition-transform duration-300 ease-out"
+                        />
                       </div>
-                    }
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                      @for (recipe of plateRecipes; track recipe.id) {
-                        <button
-                          type="button"
-                          (click)="openRecipe(recipe)"
-                          class="group h-full w-full text-left flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
-                        >
-                          <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
-                            <app-recipe-specimen-art [recipe]="recipe" />
+                      <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1 w-full">
+                        <div class="flex flex-col gap-gutter-xs">
+                          <div class="flex items-center justify-between gap-gutter-sm">
+                            <span
+                              class="font-label text-label-sm uppercase"
+                              [class]="accentClass[recipe.accentTone]"
+                            >
+                              {{ recipe.categoryLabel }}
+                            </span>
+                            <span class="font-label text-label-sm font-semibold text-on-surface-variant tabular-nums">
+                              {{ recipe.code }}
+                            </span>
                           </div>
 
-                          <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg flex-1 w-full">
-                            <div class="flex flex-col gap-gutter-xs">
-                              <div class="flex items-center justify-between gap-gutter-sm">
-                                <span
-                                  class="font-label text-label-sm uppercase"
-                                  [class]="accentClass[recipe.accentTone]"
-                                >
-                                  {{ recipe.categoryLabel }}
-                                </span>
-                                <span class="font-label text-label-sm font-semibold text-on-surface-variant tabular-nums">
-                                  {{ recipe.code }}
-                                </span>
-                              </div>
+                          <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors">
+                            {{ recipe.name }}
+                          </h3>
 
-                              <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors">
-                                {{ recipe.name }}
-                              </h3>
+                          <p class="font-body text-body-sm text-on-surface-variant text-pretty line-clamp-2">
+                            {{ recipe.inspiration }}
+                          </p>
+                        </div>
 
-                              <p class="font-body text-body-sm text-on-surface-variant text-pretty line-clamp-2">
-                                {{ recipe.inspiration }}
-                              </p>
-                            </div>
-
-                            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
-                              <span class="font-label text-label-sm text-on-surface-variant truncate">
-                                {{ recipe.yield }}
-                              </span>
-                              <span class="font-label text-label-sm text-primary tabular-nums shrink-0">
-                                {{ recipe.nutrition.calories }} kcal
-                                @if (recipe.nutrition.caffeine) {
-                                  · {{ recipe.nutrition.caffeine }}
-                                }
-                              </span>
-                            </div>
-                          </div>
-                        </button>
-                      }
-                    </div>
-                  </div>
-                }
+                        <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                          <span class="font-label text-label-sm text-on-surface-variant truncate">
+                            {{ recipe.yield }}
+                          </span>
+                          <span class="font-label text-label-sm text-primary tabular-nums shrink-0">
+                            {{ recipe.nutrition.calories }} kcal
+                            @if (recipe.nutrition.caffeine) {
+                              · {{ recipe.nutrition.caffeine }}
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  }
+                </div>
               </div>
             }
           </div>
@@ -758,14 +685,6 @@ export class SignatureRecipes {
     if (next) {
       this.activeRecipe.set(next);
     }
-  }
-
-  getPhotoRecipes(recipes: readonly SignatureRecipe[]): SignatureRecipe[] {
-    return recipes.filter((r) => Boolean(r.imageUrl));
-  }
-
-  getPlateRecipes(recipes: readonly SignatureRecipe[]): SignatureRecipe[] {
-    return recipes.filter((r) => !r.imageUrl);
   }
 
   formatStep(index: number): string {

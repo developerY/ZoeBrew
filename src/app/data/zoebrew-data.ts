@@ -150,6 +150,32 @@ export const ZOEBREW_IMAGES = {
   roseLycheeRoyale: '/src/assets/images/menu_rose_lychee_royale_1798153889926.jpg',
   blackberryLavenderSour: '/src/assets/images/menu_blackberry_lavender_sour_1798153890823.jpg',
   velvetEspressoNightcap: '/src/assets/images/menu_velvet_espresso_nightcap_1798153891742.jpg',
+
+  // Bespoke 100 Signature Recipe photography (replacing all botanical specimen drawings)
+  rosePistachioMocha: '/src/assets/images/recipe_rose_pistachio_mocha.jpg',
+  coconutCloudColdBrew: '/src/assets/images/recipe_coconut_cloud_cold_brew.jpg',
+  midnightCinnamonMocha: '/src/assets/images/recipe_midnight_cinnamon_mocha.jpg',
+  peachJasmineKombucha: '/src/assets/images/recipe_peach_jasmine_kombucha.jpg',
+  pineappleTurmericGlow: '/src/assets/images/recipe_pineapple_turmeric_glow.jpg',
+  bloodOrangeRosemarySpark: '/src/assets/images/recipe_blood_orange_rosemary_spark.jpg',
+  blackSesameOatMilkTea: '/src/assets/images/recipe_black_sesame_oat_milk_tea.jpg',
+  yuzuPassionFruitBoba: '/src/assets/images/recipe_yuzu_passion_fruit_boba.jpg',
+  ubeVanillaMilkTea: '/src/assets/images/recipe_ube_vanilla_milk_tea.jpg',
+  mintSenchaCitrusCooler: '/src/assets/images/recipe_mint_sencha_citrus_cooler.jpg',
+  vanillaBeanMatchaFrappe: '/src/assets/images/recipe_vanilla_bean_matcha_frappe.jpg',
+  blueberryKefirLemon: '/src/assets/images/recipe_blueberry_kefir_lemon.jpg',
+  cherryCacaoAlmond: '/src/assets/images/recipe_cherry_cacao_almond.jpg',
+  violetBlueberryLemonade: '/src/assets/images/recipe_violet_blueberry_lemonade.jpg',
+  pineappleSageColadaZero: '/src/assets/images/recipe_pineapple_sage_colada_zero.jpg',
+  summerPeachHibiscusSparkler: '/src/assets/images/recipe_summer_peach_hibiscus_sparkler.jpg',
+  summerMangoChiliBoba: '/src/assets/images/recipe_summer_mango_chili_boba.jpg',
+  summerWatermelonCucumberSpritz: '/src/assets/images/recipe_summer_watermelon_cucumber_spritz.jpg',
+  winterOrangeCloveMocha: '/src/assets/images/recipe_winter_orange_clove_mocha.jpg',
+  winterPomegranateRoseKombucha: '/src/assets/images/recipe_winter_pomegranate_rose_kombucha.jpg',
+  lemonOliveOilLoaf: '/src/assets/images/recipe_lemon_olive_oil_loaf.jpg',
+  blueberryLemonCreamScone: '/src/assets/images/recipe_blueberry_lemon_cream_scone.jpg',
+  almondRaspberryFinancier: '/src/assets/images/recipe_almond_raspberry_financier.jpg',
+  fetaSpinachHandPie: '/src/assets/images/recipe_feta_spinach_hand_pie.jpg',
 } as const;
 
 export const ACCENT_TEXT_CLASS: Record<AccentTone, string> = {

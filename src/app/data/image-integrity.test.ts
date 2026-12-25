@@ -10,7 +10,6 @@ import {
   ZOEBREW_IMAGES,
 } from './zoebrew-data';
 import {RECIPE_CATEGORIES, SIGNATURE_RECIPES} from './signature-recipes-data';
-import {getRecipeSpecimenSpec} from './recipe-artwork-utils';
 import {ACADEMY_IMAGES, CATEGORY_MASTERCLASSES, CRAFT_STUDIO_SPOTLIGHTS} from './academy-data';
 import {KIOSK_IMAGES} from './kiosk-data';
 import {WALKUP_HERO_IMAGE} from './walkup-data';
@@ -96,14 +95,13 @@ test('EVERY page across the entire ZoeBrew site has ZERO reused photographs', ()
     ACADEMY_IMAGES.mocktailCraft,
   ]);
 
-  // 100 Signature Recipes (all 70 featured studio photos are 100% unique across the entire 100-recipe page!)
-  const recipePhotos = SIGNATURE_RECIPES.map((r) => r.imageUrl).filter((u): u is string => u !== null);
-  assert.equal(recipePhotos.length, 70);
+  // 100 Signature Recipes (ALL 100 studio photos are 100% unique across the entire 100-recipe page!)
+  const recipePhotos = SIGNATURE_RECIPES.map((r) => r.imageUrl);
+  assert.equal(recipePhotos.length, 100);
   assertAllUnique('100 Signature Recipes', recipePhotos);
   for (const cat of RECIPE_CATEGORIES) {
     const inCat = SIGNATURE_RECIPES.filter((r) => r.categoryId === cat.id);
-    const catPhotos = inCat.filter((r) => r.imageUrl !== null);
-    assert.ok(catPhotos.length >= 3, `Expected at least 3 unique featured photos in ${cat.title}`);
+    assert.equal(inCat.length, 10, `Expected all 10 unique photos in ${cat.title}`);
   }
 
   // Our Story
@@ -137,22 +135,32 @@ test('EVERY page across the entire ZoeBrew site has ZERO reused photographs', ()
   ]);
 });
 
-test('all 30 remaining botanical specimen recipes generate unique valid plate specs', () => {
-  const plateRecipes = SIGNATURE_RECIPES.filter((r) => r.imageUrl === null);
-  assert.equal(plateRecipes.length, 30);
-
-  const gradientIds = new Set<string>();
-  for (const recipe of plateRecipes) {
-    const spec = getRecipeSpecimenSpec(recipe);
-    assert.equal(spec.code, recipe.code);
-    assert.ok(spec.topColor.startsWith('#'));
-    assert.ok(spec.midColor.startsWith('#'));
-    assert.ok(spec.bottomColor.startsWith('#'));
-    assert.ok(spec.botanicalTag.length > 3);
-    assert.ok(!gradientIds.has(spec.gradientId), `Duplicate SVG gradientId ${spec.gradientId}`);
-    gradientIds.add(spec.gradientId);
-  }
-  assert.equal(gradientIds.size, 30);
+test('all 30 previously drawn recipes now use bespoke drink and pastry photographs', () => {
+  const recipeByCode = new Map(SIGNATURE_RECIPES.map((r) => [r.code, r]));
+  assert.equal(recipeByCode.get('01.04')?.imageUrl, ZOEBREW_IMAGES.rosePistachioMocha);
+  assert.equal(recipeByCode.get('01.06')?.imageUrl, ZOEBREW_IMAGES.coconutCloudColdBrew);
+  assert.equal(recipeByCode.get('01.07')?.imageUrl, ZOEBREW_IMAGES.midnightCinnamonMocha);
+  assert.equal(recipeByCode.get('02.06')?.imageUrl, ZOEBREW_IMAGES.peachJasmineKombucha);
+  assert.equal(recipeByCode.get('02.07')?.imageUrl, ZOEBREW_IMAGES.pineappleTurmericGlow);
+  assert.equal(recipeByCode.get('02.08')?.imageUrl, ZOEBREW_IMAGES.bloodOrangeRosemarySpark);
+  assert.equal(recipeByCode.get('03.07')?.imageUrl, ZOEBREW_IMAGES.blackSesameOatMilkTea);
+  assert.equal(recipeByCode.get('03.09')?.imageUrl, ZOEBREW_IMAGES.yuzuPassionFruitBoba);
+  assert.equal(recipeByCode.get('03.10')?.imageUrl, ZOEBREW_IMAGES.ubeVanillaMilkTea);
+  assert.equal(recipeByCode.get('04.09')?.imageUrl, ZOEBREW_IMAGES.mintSenchaCitrusCooler);
+  assert.equal(recipeByCode.get('04.10')?.imageUrl, ZOEBREW_IMAGES.vanillaBeanMatchaFrappe);
+  assert.equal(recipeByCode.get('05.03')?.imageUrl, ZOEBREW_IMAGES.blueberryKefirLemon);
+  assert.equal(recipeByCode.get('05.10')?.imageUrl, ZOEBREW_IMAGES.cherryCacaoAlmond);
+  assert.equal(recipeByCode.get('06.07')?.imageUrl, ZOEBREW_IMAGES.violetBlueberryLemonade);
+  assert.equal(recipeByCode.get('08.08')?.imageUrl, ZOEBREW_IMAGES.pineappleSageColadaZero);
+  assert.equal(recipeByCode.get('09.03')?.imageUrl, ZOEBREW_IMAGES.summerPeachHibiscusSparkler);
+  assert.equal(recipeByCode.get('09.04')?.imageUrl, ZOEBREW_IMAGES.summerMangoChiliBoba);
+  assert.equal(recipeByCode.get('09.05')?.imageUrl, ZOEBREW_IMAGES.summerWatermelonCucumberSpritz);
+  assert.equal(recipeByCode.get('09.08')?.imageUrl, ZOEBREW_IMAGES.winterOrangeCloveMocha);
+  assert.equal(recipeByCode.get('09.09')?.imageUrl, ZOEBREW_IMAGES.winterPomegranateRoseKombucha);
+  assert.equal(recipeByCode.get('10.03')?.imageUrl, ZOEBREW_IMAGES.lemonOliveOilLoaf);
+  assert.equal(recipeByCode.get('10.04')?.imageUrl, ZOEBREW_IMAGES.blueberryLemonCreamScone);
+  assert.equal(recipeByCode.get('10.07')?.imageUrl, ZOEBREW_IMAGES.almondRaspberryFinancier);
+  assert.equal(recipeByCode.get('10.08')?.imageUrl, ZOEBREW_IMAGES.fetaSpinachHandPie);
 });
 
 test('key menu items and featured recipes match their exact drink photography', () => {
