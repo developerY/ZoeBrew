@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {YoutubeVideoFrame} from '../../shared/youtube-video-frame';
 import {
   ACCENT_TEXT_CLASS,
   BEVERAGE_CATEGORIES,
@@ -14,6 +15,7 @@ import {
   KIOSK_IMAGES,
 } from '../../data/kiosk-data';
 import {ACADEMY_IMAGES, MasterclassId} from '../../data/academy-data';
+import {WALKUP_JOURNEY_STAGES} from '../../data/walkup-data';
 
 interface HomeAcademyCard {
   id: string;
@@ -28,7 +30,7 @@ interface HomeAcademyCard {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, MatIconModule, EditorialImage],
+  imports: [RouterLink, MatIconModule, EditorialImage, YoutubeVideoFrame],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
@@ -269,6 +271,101 @@ interface HomeAcademyCard {
                 </p>
               </a>
             }
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2c. Automated Walk-Up Kiosk Summary + Video -->
+      <section id="walk-up-kiosk" class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Walk-Up Kiosk Summary -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-x-gutter-sm gap-y-1 font-label text-label-md text-secondary">
+                <span>Visit Us</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span>Automated Walk-Up Kiosk System</span>
+              </div>
+
+              <h2 class="font-display text-display-md-mobile md:text-display-lg text-primary text-balance">
+                Walk Up. Order. Watch It Craft.
+              </h2>
+
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                A miniature automated beverage factory wrapped in a warm ZoeBrew café experience.
+                Guests walk up, customize espresso, matcha, boba, smoothies, or zero-proof
+                mocktails, pay seamlessly, and collect everything without a cashier or conventional
+                counter.
+              </p>
+
+              <!-- 3-Column Walk-Up Highlights -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md w-full pt-gutter-xs">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-primary uppercase tracking-wider">
+                    5 Modular Stations
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Espresso, matcha, boba, smoothies &amp; botanicals crafted in parallel.
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-secondary uppercase tracking-wider">
+                    QR Cup Verification
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Every drink tracked and sensor-checked before release.
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-copper uppercase tracking-wider">
+                    Smart Pickup Bay
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Scan app or receipt to collect from climate-controlled lockers.
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+                <a
+                  routerLink="/visit-us/walk-up"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <mat-icon class="text-title-md" aria-hidden="true">touch_app</mat-icon>
+                  <span class="font-label text-label-lg">Explore Walk-Up Kiosk</span>
+                </a>
+
+                <a
+                  routerLink="/contact"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <span class="font-label text-label-lg">Partner With ZoeBrew</span>
+                </a>
+              </div>
+
+              <!-- 6-Stage Walk-Up Journey Strip -->
+              <div class="w-full pt-gutter-md mt-gutter-xs border-t border-outline-variant flex flex-wrap items-center gap-x-2 gap-y-1 font-label text-label-sm text-on-surface">
+                @for (stage of walkupStages; track stage; let last = $last) {
+                  <span>{{ stage }}</span>
+                  @if (!last) {
+                    <span aria-hidden="true" class="text-copper">→</span>
+                  }
+                }
+              </div>
+            </div>
+
+            <!-- Right: Walk-Up Kiosk Interactive Video Frame -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <app-youtube-video-frame
+                videoUrl="https://youtu.be/uCV6XlQ6odM"
+                title="ZoeBrew Automated Walk-Up Kiosk Experience"
+              />
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm text-on-surface-variant px-1">
+                <span>No Cashier · No Conventional Ordering Counter</span>
+                <span class="text-copper">Touchscreen &amp; ZoeBrew Mobile App</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -547,6 +644,7 @@ export class Home {
   readonly kioskImages = KIOSK_IMAGES;
   readonly kioskOptions = HOME_KIOSK_OPTIONS;
   readonly kioskTiers = HOME_KIOSK_TIERS;
+  readonly walkupStages = WALKUP_JOURNEY_STAGES;
   readonly categories = BEVERAGE_CATEGORIES;
   readonly signaturePreview = HOME_SIGNATURE_PREVIEW;
   readonly accentClass = ACCENT_TEXT_CLASS;
