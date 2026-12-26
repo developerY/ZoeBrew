@@ -14,6 +14,7 @@ import {ACADEMY_IMAGES, CATEGORY_MASTERCLASSES, CRAFT_STUDIO_SPOTLIGHTS} from '.
 import {KIOSK_IMAGES} from './kiosk-data';
 import {WALKUP_HERO_IMAGE} from './walkup-data';
 import {AUTONOMOUS_HERO_IMAGE, CAFE_FORMATS} from './autonomous-cafe-data';
+import {BLOG_ARTICLES} from './blog-data';
 
 function resolveAssetOnDisk(urlPath: string): string {
   const cwd = process.cwd();
@@ -59,6 +60,7 @@ test('every referenced image asset across the entire site exists on disk', () =>
       m.heroImageUrl,
       ...m.galleryImages.map((g) => g.url),
     ]),
+    ...BLOG_ARTICLES.map((a) => a.imageUrl),
   ]);
 
   assert.ok(allUrls.size >= 45, `Expected at least 45 unique image assets, got ${allUrls.size}`);
@@ -106,6 +108,9 @@ test('EVERY page across the entire ZoeBrew site has ZERO reused photographs', ()
 
   // Our Story
   assertAllUnique('Our Story', [ZOEBREW_IMAGES.storyCraft, ACADEMY_IMAGES.sensoryFlight]);
+
+  // ZoeBrew Blog (ALL 10 editorial stories use 100% unique studio photographs)
+  assertAllUnique('ZoeBrew Blog', BLOG_ARTICLES.map((a) => a.imageUrl));
 
   // ZoeBrew Academy (ALL 43 slots across Hero, Foundation Tabs, Kiosk Tab, 6 Spotlights & all 10 Masterclasses!)
   assertAllUnique('ZoeBrew Academy', [

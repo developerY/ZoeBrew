@@ -146,7 +146,7 @@ interface NavSubLink {
                     [routerLink]="sub.path"
                     role="menuitem"
                     routerLinkActive="bg-surface-container-low text-primary"
-                    [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
+                    [routerLinkActiveOptions]="{ paths: sub.path === '/our-story' ? 'exact' : 'subset', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
                     (click)="closeAll()"
                     class="group flex items-start gap-gutter-sm p-3 rounded-lg hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
                   >
@@ -337,7 +337,7 @@ interface NavSubLink {
                     <a
                       [routerLink]="sub.path"
                       routerLinkActive="bg-surface-container-lowest border-primary text-primary"
-                      [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
+                      [routerLinkActiveOptions]="{ paths: sub.path === '/our-story' ? 'exact' : 'subset', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }"
                       (click)="closeAll()"
                       class="flex items-start gap-gutter-sm p-3 rounded-lg border border-outline-variant/70 bg-surface-container-lowest/70 hover:bg-surface-container-lowest transition-colors"
                     >
@@ -440,7 +440,10 @@ export class SiteHeader {
   );
 
   readonly isStoryActive = computed(
-    () => this.currentUrl().startsWith('/our-story') || this.currentUrl().startsWith('/academy'),
+    () =>
+      this.currentUrl().startsWith('/our-story') ||
+      this.currentUrl().startsWith('/academy') ||
+      this.currentUrl().startsWith('/blog'),
   );
 
   readonly isVisitActive = computed(() => this.currentUrl().startsWith('/visit-us'));
@@ -477,6 +480,12 @@ export class SiteHeader {
       description: 'Learn the art of beverage craft across 10 masterclasses & live sensory lab',
       path: '/our-story/academy',
       icon: 'school',
+    },
+    {
+      label: 'ZoeBrew Blog',
+      description: 'Craft essays, botanical heritage, fermentation science & pairing guides',
+      path: '/our-story/blog',
+      icon: 'article',
     },
   ];
 

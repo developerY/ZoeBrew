@@ -5,6 +5,7 @@ import {EditorialImage} from '../../shared/editorial-image';
 import {StorySubnav} from '../../shared/story-subnav';
 import {ZOEBREW_IMAGES} from '../../data/zoebrew-data';
 import {ACADEMY_IMAGES} from '../../data/academy-data';
+import {BLOG_ARTICLES} from '../../data/blog-data';
 
 @Component({
   selector: 'app-our-story',
@@ -171,12 +172,78 @@ import {ACADEMY_IMAGES} from '../../data/academy-data';
           </div>
         </div>
       </section>
+
+      <!-- From the ZoeBrew Blog -->
+      <section id="story-blog" class="border-t border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <span class="font-label text-label-md text-secondary uppercase">
+                Part of Our Story · ZoeBrew Blog
+              </span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-primary text-balance">
+                Stories, Science &amp; Botanical Craft.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Read the essays behind our 78°C ceremonial matcha, zero-proof mocktail architecture,
+                Persian rose-cardamom sharbat, and 72-hour pastry pairings.
+              </p>
+            </div>
+            <a
+              routerLink="/our-story/blog"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 whitespace-nowrap w-fit"
+            >
+              <mat-icon class="text-title-md" aria-hidden="true">article</mat-icon>
+              <span class="font-label text-label-lg">Explore All {{ totalBlogStories }} Blog Stories</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            @for (story of featuredBlogStories; track story.slug) {
+              <article class="group p-gutter-lg rounded-2xl bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary/50 transition-colors flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-secondary uppercase">
+                      {{ story.categoryLabel }}
+                    </span>
+                    <span class="font-label text-label-sm text-on-surface-variant">
+                      {{ story.readingTime }}
+                    </span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface leading-snug">
+                    <a
+                      [routerLink]="['/our-story/blog', story.slug]"
+                      class="hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded transition-colors"
+                    >
+                      {{ story.title }}
+                    </a>
+                  </h3>
+                  <p class="font-body text-body-sm text-on-surface-variant line-clamp-3 text-pretty">
+                    {{ story.metaDescription }}
+                  </p>
+                </div>
+                <a
+                  [routerLink]="['/our-story/blog', story.slug]"
+                  class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-primary-container pt-gutter-sm border-t border-outline-variant/60 transition-colors"
+                >
+                  <span>Read Story</span>
+                  <mat-icon class="text-body-md transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">
+                    arrow_forward
+                  </mat-icon>
+                </a>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
     </div>
   `,
 })
 export class OurStory {
   readonly images = ZOEBREW_IMAGES;
   readonly academyImages = ACADEMY_IMAGES;
+  readonly totalBlogStories = BLOG_ARTICLES.length;
+  readonly featuredBlogStories = BLOG_ARTICLES.slice(0, 3);
 
   readonly academyHighlights: readonly {title: string; detail: string}[] = [
     {

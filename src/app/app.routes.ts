@@ -34,8 +34,38 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/academy/academy').then((m) => m.Academy),
   },
   {
+    path: 'our-story/blog',
+    title: 'ZoeBrew Blog — Craft Essays & Botanical Heritage | Brewing Life.',
+    loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
+  },
+  {
+    path: 'our-story/blog/:slug',
+    title: 'ZoeBrew Blog — Our Story | Brewing Life.',
+    loadComponent: () => import('./pages/blog/blog-article').then((m) => m.BlogArticlePage),
+  },
+  {
     path: 'academy',
     redirectTo: 'our-story/academy',
+    pathMatch: 'full',
+  },
+  {
+    path: 'blog',
+    redirectTo: '/our-story/blog',
+    pathMatch: 'full',
+  },
+  {
+    path: 'blog/:slug',
+    redirectTo: ({params}) => `/our-story/blog/${params['slug'] ?? ''}`,
+    pathMatch: 'full',
+  },
+  {
+    path: 'journal',
+    redirectTo: '/our-story/blog',
+    pathMatch: 'full',
+  },
+  {
+    path: 'journal/:slug',
+    redirectTo: ({params}) => `/our-story/blog/${params['slug'] ?? ''}`,
     pathMatch: 'full',
   },
   {

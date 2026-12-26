@@ -38,6 +38,7 @@ import {RouterLink} from '@angular/router';
               <a routerLink="/signature-creations/recipes" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">100 Signature Recipes</a>
               <a routerLink="/our-story" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Our Story</a>
               <a routerLink="/our-story/academy" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ZoeBrew Academy</a>
+              <a routerLink="/our-story/blog" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ZoeBrew Blog</a>
               <a routerLink="/visit-us/cafe" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Visit Café</a>
               <a routerLink="/visit-us/walk-up" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Walk-Up Kiosk</a>
               <a routerLink="/visit-us/kiosk" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">24/7 Drive-Through</a>
