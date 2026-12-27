@@ -4,6 +4,8 @@ import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {VisitSubnav} from '../../shared/visit-subnav';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {KIOSK_IMAGES} from '../../data/kiosk-data';
 import {
   ArchitectureTabId,
@@ -40,12 +42,15 @@ import {
 
 @Component({
   selector: 'app-walk-up',
-  imports: [RouterLink, CurrencyPipe, MatIconModule, EditorialImage, VisitSubnav],
+  imports: [RouterLink, CurrencyPipe, MatIconModule, EditorialImage, VisitSubnav, Breadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- 1. Hero & Overview -->
-      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-sm">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-section-sm">
+        <div class="mb-gutter-md">
+          <app-breadcrumbs [items]="breadcrumbs" />
+        </div>
         <div class="mb-gutter-lg">
           <app-visit-subnav />
         </div>
@@ -1120,6 +1125,11 @@ import {
   `,
 })
 export class WalkUp {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    {label: 'Home', path: '/'},
+    {label: 'Visit Us', path: '/visit-us'},
+    {label: 'Walk-Up Kiosk'},
+  ];
   readonly heroImage = WALKUP_HERO_IMAGE;
   readonly kioskImages = KIOSK_IMAGES;
   readonly capabilities = WALKUP_CAPABILITIES;

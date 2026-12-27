@@ -2,6 +2,8 @@ import {ChangeDetectionStrategy, Component, inject, signal} from '@angular/core'
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
+import {BreadcrumbItem} from '../../data/navigation-data';
 
 interface ContactResponse {
   ok: boolean;
@@ -12,11 +14,14 @@ interface ContactResponse {
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, MatIconModule],
+  imports: [ReactiveFormsModule, MatIconModule, Breadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
-      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-lg">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-section-lg">
+        <div class="mb-gutter-lg">
+          <app-breadcrumbs [items]="breadcrumbs" />
+        </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <!-- Left Column: Inquiry Context & Social Links -->
           <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
@@ -182,6 +187,10 @@ interface ContactResponse {
   `,
 })
 export class Contact {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    {label: 'Home', path: '/'},
+    {label: 'Contact'},
+  ];
   private readonly fb = inject(FormBuilder);
   private readonly http = inject(HttpClient);
 

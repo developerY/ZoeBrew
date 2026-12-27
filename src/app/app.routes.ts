@@ -6,11 +6,23 @@ export const routes: Routes = [
     title: 'ZoeBrew — Brewing Life. | The Modern Beverage House',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
+  // Menu: Overview, Dedicated Beverage Dossier, and Dedicated Category Pages
   {
     path: 'menu',
     title: 'Our Menu — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/menu/menu').then((m) => m.Menu),
   },
+  {
+    path: 'menu/item/:id',
+    title: 'Beverage Dossier — ZoeBrew Menu | Brewing Life.',
+    loadComponent: () => import('./pages/menu/menu-item-detail').then((m) => m.MenuItemDetail),
+  },
+  {
+    path: 'menu/:category',
+    title: 'Menu Category — ZoeBrew | Brewing Life.',
+    loadComponent: () => import('./pages/menu/menu').then((m) => m.Menu),
+  },
+  // Signature Creations & 100 Measured Recipes
   {
     path: 'signature-creations',
     title: 'Signature Creations — ZoeBrew | Brewing Life.',
@@ -24,6 +36,13 @@ export const routes: Routes = [
       import('./pages/signature-creations/recipes').then((m) => m.SignatureRecipes),
   },
   {
+    path: 'signature-creations/recipes/:code',
+    title: 'Signature Recipe — ZoeBrew | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/signature-creations/recipe-detail').then((m) => m.RecipeDetail),
+  },
+  // Our Story, Academy (Overview, Masterclasses, Sensory Lab, Glossary) & Blog
+  {
     path: 'our-story',
     title: 'Our Story — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/our-story/our-story').then((m) => m.OurStory),
@@ -32,6 +51,24 @@ export const routes: Routes = [
     path: 'our-story/academy',
     title: 'ZoeBrew Academy — Learn the Art of Beverage Craft | Brewing Life.',
     loadComponent: () => import('./pages/academy/academy').then((m) => m.Academy),
+  },
+  {
+    path: 'our-story/academy/masterclasses/:id',
+    title: 'Masterclass — ZoeBrew Academy | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/academy/masterclass-detail').then((m) => m.MasterclassDetail),
+  },
+  {
+    path: 'our-story/academy/sensory-lab',
+    title: 'Sensory Lab & Quality Control — ZoeBrew Academy | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/academy/sensory-lab').then((m) => m.AcademySensoryLab),
+  },
+  {
+    path: 'our-story/academy/glossary',
+    title: 'Craft Glossary & Verified Sources — ZoeBrew Academy | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/academy/glossary').then((m) => m.AcademyGlossary),
   },
   {
     path: 'our-story/blog',
@@ -43,9 +80,35 @@ export const routes: Routes = [
     title: 'ZoeBrew Blog — Our Story | Brewing Life.',
     loadComponent: () => import('./pages/blog/blog-article').then((m) => m.BlogArticlePage),
   },
+  // Clean Aliases & Legacy Redirects
   {
     path: 'academy',
-    redirectTo: 'our-story/academy',
+    redirectTo: '/our-story/academy',
+    pathMatch: 'full',
+  },
+  {
+    path: 'academy/masterclasses/:id',
+    redirectTo: ({params}) => `/our-story/academy/masterclasses/${params['id'] ?? ''}`,
+    pathMatch: 'full',
+  },
+  {
+    path: 'academy/sensory-lab',
+    redirectTo: '/our-story/academy/sensory-lab',
+    pathMatch: 'full',
+  },
+  {
+    path: 'academy/glossary',
+    redirectTo: '/our-story/academy/glossary',
+    pathMatch: 'full',
+  },
+  {
+    path: 'recipes',
+    redirectTo: '/signature-creations/recipes',
+    pathMatch: 'full',
+  },
+  {
+    path: 'recipes/:code',
+    redirectTo: ({params}) => `/signature-creations/recipes/${params['code'] ?? ''}`,
     pathMatch: 'full',
   },
   {
@@ -68,14 +131,15 @@ export const routes: Routes = [
     redirectTo: ({params}) => `/our-story/blog/${params['slug'] ?? ''}`,
     pathMatch: 'full',
   },
+  // Visit Us: Four Dedicated Experience Formats
   {
     path: 'visit-us',
-    redirectTo: 'visit-us/cafe',
+    redirectTo: '/visit-us/cafe',
     pathMatch: 'full',
   },
   {
     path: 'visit-us/cafe',
-    title: 'Visit Café — ZoeBrew | Brewing Life.',
+    title: 'Visit Flagship Café — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/visit-us/visit-us').then((m) => m.VisitUs),
   },
   {
@@ -85,7 +149,7 @@ export const routes: Routes = [
   },
   {
     path: 'visit-us/kiosk',
-    title: '24/7 Automated Kiosk — ZoeBrew | Brewing Life.',
+    title: '24/7 Automated Drive-Through — ZoeBrew | Brewing Life.',
     loadComponent: () => import('./pages/visit-us/kiosk').then((m) => m.Kiosk),
   },
   {
@@ -94,6 +158,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/visit-us/autonomous-cafe').then((m) => m.AutonomousCafe),
   },
+  // Contact
   {
     path: 'contact',
     title: 'Contact — ZoeBrew | Brewing Life.',

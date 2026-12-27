@@ -3,6 +3,8 @@ import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {VisitSubnav} from '../../shared/visit-subnav';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {ZOEBREW_IMAGES} from '../../data/zoebrew-data';
 import {
   BUSINESS_ADVANTAGES,
@@ -26,12 +28,15 @@ import {
 
 @Component({
   selector: 'app-kiosk',
-  imports: [RouterLink, MatIconModule, EditorialImage, VisitSubnav],
+  imports: [RouterLink, MatIconModule, EditorialImage, VisitSubnav, Breadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- 1. Hero & Concept Overview -->
-      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-gutter-xl">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl">
+        <div class="mb-gutter-md">
+          <app-breadcrumbs [items]="breadcrumbs" />
+        </div>
         <div class="mb-gutter-lg">
           <app-visit-subnav />
         </div>
@@ -623,6 +628,11 @@ import {
   `,
 })
 export class Kiosk {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    {label: 'Home', path: '/'},
+    {label: 'Visit Us', path: '/visit-us'},
+    {label: '24/7 Drive-Through'},
+  ];
   readonly kioskImages = KIOSK_IMAGES;
   readonly brandImages = ZOEBREW_IMAGES;
 

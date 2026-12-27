@@ -395,8 +395,7 @@ interface HomeAcademyCard {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
           @for (category of categories; track category.id) {
             <a
-              routerLink="/menu"
-              [queryParams]="{ category: category.id }"
+              [routerLink]="['/menu', category.id]"
               class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150 ease-out"
             >
               <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
@@ -448,8 +447,7 @@ interface HomeAcademyCard {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @for (item of signaturePreview; track item.id) {
               <a
-                routerLink="/menu"
-                [queryParams]="{ category: item.linkedCategory }"
+                [routerLink]="item.linkedCategory === 'all' ? ['/menu'] : ['/menu', item.linkedCategory]"
                 class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
               >
                 <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
@@ -557,8 +555,7 @@ interface HomeAcademyCard {
                 </a>
 
                 <a
-                  routerLink="/our-story/academy"
-                  [queryParams]="{ masterclass: 'creative-coffee' }"
+                  routerLink="/our-story/academy/masterclasses/creative-coffee"
                   class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-primary text-primary bg-surface hover:bg-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
                 >
                   <span class="font-label text-label-lg">Start Masterclass 01</span>
@@ -585,8 +582,7 @@ interface HomeAcademyCard {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @for (card of academyHighlights; track card.id) {
               <a
-                routerLink="/our-story/academy"
-                [queryParams]="{ masterclass: card.masterclassId }"
+                [routerLink]="['/our-story/academy/masterclasses', card.masterclassId]"
                 class="group h-full flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150 ease-out"
               >
                 <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">

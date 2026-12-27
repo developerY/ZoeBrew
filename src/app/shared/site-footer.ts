@@ -1,15 +1,19 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterLink} from '@angular/router';
+import {MatIconModule} from '@angular/material/icon';
+import {FOOTER_SITEMAP_COLUMNS} from '../data/navigation-data';
+import {GlobalSearchState} from './global-search-state';
 
 @Component({
   selector: 'app-site-footer',
-  imports: [RouterLink],
+  imports: [RouterLink, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <footer class="bg-surface-container-high border-t border-outline-variant">
+    <footer class="bg-surface-container-high border-t border-outline-variant" data-testid="site-footer-sitemap">
       <div class="max-w-7xl mx-auto px-page-margin py-section-sm">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
-          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+          <!-- Brand Identity & Global Quick Search Column -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
             <a
               routerLink="/"
               aria-label="ZoeBrew — Brewing Life. Home"
@@ -25,42 +29,69 @@ import {RouterLink} from '@angular/router';
               />
             </a>
             <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
-              Brewing Life. A modern, non-alcoholic beverage house uniting beauty, botanicals, and craft.
+              Brewing Life. A modern, 100% non-alcoholic beverage house uniting architectural beauty,
+              steeped botanicals, specialty coffee, ceremonial matcha, and precision craft.
             </p>
+            <button
+              type="button"
+              (click)="openSearch()"
+              class="inline-flex items-center justify-between gap-gutter-md max-w-xs px-gutter-md py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors"
+            >
+              <span class="inline-flex items-center gap-2">
+                <mat-icon class="text-title-sm" aria-hidden="true">search</mat-icon>
+                <span class="font-body text-body-sm">Search the entire site...</span>
+              </span>
+              <kbd class="px-1.5 py-0.5 rounded border border-outline-variant bg-surface font-label text-[11px]">
+                ⌘K
+              </kbd>
+            </button>
           </div>
 
-          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md text-on-surface uppercase">Explore</span>
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <a routerLink="/" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Home</a>
-              <a routerLink="/menu" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Menu</a>
-              <a routerLink="/signature-creations" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Signature Creations</a>
-              <a routerLink="/signature-creations/recipes" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">100 Signature Recipes</a>
-              <a routerLink="/our-story" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Our Story</a>
-              <a routerLink="/our-story/academy" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ZoeBrew Academy</a>
-              <a routerLink="/our-story/blog" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ZoeBrew Blog</a>
-              <a routerLink="/visit-us/cafe" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Visit Café</a>
-              <a routerLink="/visit-us/walk-up" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Walk-Up Kiosk</a>
-              <a routerLink="/visit-us/kiosk" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">24/7 Drive-Through</a>
-              <a routerLink="/visit-us/autonomous-cafe" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Autonomous 24/7 Café</a>
-              <a routerLink="/contact" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Contact</a>
-            </div>
-          </div>
-
-          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md text-on-surface uppercase">Locations &amp; Inquiries</span>
-            <p class="font-body text-body-sm text-on-surface-variant text-pretty">
-              Location details, opening hours, and partnership inquiries coming soon at ZoeBrew.com.
-            </p>
-          </div>
+          <!-- Complete 4-Column Architectural Sitemap -->
+          <nav
+            aria-label="Footer sitemap"
+            class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-gutter-lg"
+          >
+            @for (col of sitemapColumns; track col.heading) {
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm font-semibold text-primary uppercase tracking-wider">
+                  {{ col.heading }}
+                </span>
+                <ul class="flex flex-col gap-2">
+                  @for (link of col.links; track link.label) {
+                    <li>
+                      <a
+                        [routerLink]="link.path"
+                        [queryParams]="link.queryParams ?? null"
+                        class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
+                      >
+                        {{ link.label }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </nav>
         </div>
 
         <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
-          <span class="font-label text-label-sm text-on-surface-variant">ZoeBrew.com · Brewing Life.</span>
-          <span class="font-label text-label-sm text-on-surface-variant">100% Non-Alcoholic Modern Beverage House</span>
+          <span class="font-label text-label-sm text-on-surface-variant">
+            ZoeBrew.com · Brewing Life.
+          </span>
+          <span class="font-label text-label-sm text-on-surface-variant">
+            100% Non-Alcoholic Modern Beverage House · Café · Walk-Up · 24/7 Drive-Through · Autonomous
+          </span>
         </div>
       </div>
     </footer>
   `,
 })
-export class SiteFooter {}
+export class SiteFooter {
+  private readonly searchState = inject(GlobalSearchState);
+  readonly sitemapColumns = FOOTER_SITEMAP_COLUMNS;
+
+  openSearch(): void {
+    this.searchState.open();
+  }
+}

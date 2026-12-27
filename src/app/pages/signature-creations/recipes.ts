@@ -1,12 +1,13 @@
 import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {startWith} from 'rxjs';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
 import {SignatureSubnav} from '../../shared/signature-subnav';
-import {RecipeDetailModal} from '../../shared/recipe-detail-modal';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {ACCENT_TEXT_CLASS} from '../../data/zoebrew-data';
 import {
   COLLECTION_NOTES,
@@ -15,30 +16,25 @@ import {
   RECIPE_CATEGORIES,
   RecipeCategoryId,
   SIGNATURE_RECIPES,
-  SignatureRecipe,
   filterSignatureRecipes,
-  getAdjacentRecipe,
   groupRecipesByCategory,
 } from '../../data/signature-recipes-data';
 import {formatStepNumber} from '../../data/drink-detail-utils';
 
 @Component({
   selector: 'app-signature-recipes',
-  imports: [ReactiveFormsModule, MatIconModule, EditorialImage, SignatureSubnav, RecipeDetailModal],
+  imports: [RouterLink, ReactiveFormsModule, MatIconModule, EditorialImage, Breadcrumbs, SignatureSubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Editorial Hero -->
-      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-lg">
         <div class="flex flex-col gap-gutter-md">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-            <app-signature-subnav />
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">
-              10 Categories · 100 Original Recipes · 100% Non-Alcoholic
-            </span>
-          </div>
+          <app-breadcrumbs [items]="breadcrumbItems()" />
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <app-signature-subnav />
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end pt-gutter-xs">
             <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-secondary uppercase">
                 Brewing Life · Signature Recipe Collection
@@ -328,9 +324,8 @@ import {formatStepNumber} from '../../data/drink-detail-utils';
                 <!-- Studio Photography Builds (100% Unique Photos — Zero Drawings, Zero Reuse) -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
                   @for (recipe of group.recipes; track recipe.id) {
-                    <button
-                      type="button"
-                      (click)="openRecipe(recipe)"
+                    <a
+                      [routerLink]="['/signature-creations/recipes', recipe.code]"
                       class="group h-full w-full text-left flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
                     >
                       <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
@@ -376,7 +371,7 @@ import {formatStepNumber} from '../../data/drink-detail-utils';
                           </span>
                         </div>
                       </div>
-                    </button>
+                    </a>
                   }
                 </div>
               </div>
@@ -501,18 +496,6 @@ import {formatStepNumber} from '../../data/drink-detail-utils';
           </div>
         </div>
       </section>
-
-      <!-- Interactive Recipe Detail Modal -->
-      @if (activeRecipe(); as recipe) {
-        <app-recipe-detail-modal
-          [recipe]="recipe"
-          [hasPrevious]="hasPrevious()"
-          [hasNext]="hasNext()"
-          [positionLabel]="activePositionLabel()"
-          (closed)="closeRecipe()"
-          (navigate)="navigateActiveRecipe($event)"
-        />
-      }
     </div>
   `,
 })
@@ -539,7 +522,24 @@ export class SignatureRecipes {
   readonly referencesOpen = signal(false);
   readonly checklistOpen = signal(false);
   readonly expandedCategoryNotes = signal<Record<string, boolean>>({});
-  readonly activeRecipe = signal<SignatureRecipe | null>(null);
+
+  readonly breadcrumbItems = computed<readonly BreadcrumbItem[]>(() => {
+    const cat = this.selectedCategory();
+    if (cat === 'all') {
+      return [
+        {label: 'Home', path: '/'},
+        {label: 'Signature Creations', path: '/signature-creations'},
+        {label: '100 Signature Recipes'},
+      ];
+    }
+    const catMeta = RECIPE_CATEGORIES.find((c) => c.id === cat);
+    return [
+      {label: 'Home', path: '/'},
+      {label: 'Signature Creations', path: '/signature-creations'},
+      {label: '100 Signature Recipes', path: '/signature-creations/recipes'},
+      {label: catMeta?.title ?? cat},
+    ];
+  });
 
   readonly filteredRecipes = computed(() =>
     filterSignatureRecipes(
@@ -561,59 +561,22 @@ export class SignatureRecipes {
       this.searchQuery().trim().length > 0,
   );
 
-  private readonly activeNavigationList = computed(() => {
-    const active = this.activeRecipe();
-    const filtered = this.filteredRecipes();
-    if (active && filtered.some((r) => r.id === active.id)) {
-      return filtered;
-    }
-    return SIGNATURE_RECIPES;
-  });
-
-  readonly hasPrevious = computed(() => {
-    const active = this.activeRecipe();
-    if (!active) {
-      return false;
-    }
-    return Boolean(getAdjacentRecipe(this.activeNavigationList(), active.id, 'prev'));
-  });
-
-  readonly hasNext = computed(() => {
-    const active = this.activeRecipe();
-    if (!active) {
-      return false;
-    }
-    return Boolean(getAdjacentRecipe(this.activeNavigationList(), active.id, 'next'));
-  });
-
-  readonly activePositionLabel = computed(() => {
-    const active = this.activeRecipe();
-    if (!active) {
-      return '';
-    }
-    const list = this.activeNavigationList();
-    const index = list.findIndex((r) => r.id === active.id);
-    if (index === -1) {
-      return '';
-    }
-    return `Recipe ${index + 1} of ${list.length}`;
-  });
-
   constructor() {
     this.route.queryParamMap.subscribe((params) => {
-      const catParam = params.get('category');
-      const isValidCat = RECIPE_CATEGORIES.some((c) => c.id === catParam);
-      this.selectedCategory.set(isValidCat ? (catParam as RecipeCategoryId) : 'all');
-
       const recipeParam = params.get('recipe');
       if (recipeParam) {
         const matched = SIGNATURE_RECIPES.find(
           (r) => r.id === recipeParam || r.code === recipeParam,
         );
         if (matched) {
-          this.activeRecipe.set(matched);
+          this.router.navigate(['/signature-creations/recipes', matched.code], {replaceUrl: true});
+          return;
         }
       }
+
+      const catParam = params.get('category');
+      const isValidCat = RECIPE_CATEGORIES.some((c) => c.id === catParam);
+      this.selectedCategory.set(isValidCat ? (catParam as RecipeCategoryId) : 'all');
     });
   }
 
@@ -666,25 +629,6 @@ export class SignatureRecipes {
       ...map,
       [categoryId]: !currentlyOpen,
     }));
-  }
-
-  openRecipe(recipe: SignatureRecipe): void {
-    this.activeRecipe.set(recipe);
-  }
-
-  closeRecipe(): void {
-    this.activeRecipe.set(null);
-  }
-
-  navigateActiveRecipe(direction: 'prev' | 'next'): void {
-    const current = this.activeRecipe();
-    if (!current) {
-      return;
-    }
-    const next = getAdjacentRecipe(this.activeNavigationList(), current.id, direction);
-    if (next) {
-      this.activeRecipe.set(next);
-    }
   }
 
   formatStep(index: number): string {

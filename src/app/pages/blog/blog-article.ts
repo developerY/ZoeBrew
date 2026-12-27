@@ -6,7 +6,9 @@ import {toSignal} from '@angular/core/rxjs-interop';
 import {map} from 'rxjs';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
 import {StorySubnav} from '../../shared/story-subnav';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {AccentTone} from '../../data/zoebrew-data';
 import {
   BLOG_ARTICLES,
@@ -18,23 +20,14 @@ import {
 
 @Component({
   selector: 'app-blog-article',
-  imports: [RouterLink, MatIconModule, EditorialImage, StorySubnav],
+  imports: [RouterLink, MatIconModule, EditorialImage, Breadcrumbs, StorySubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Top Context Bar -->
-      <section class="max-w-5xl mx-auto px-page-margin pt-section-sm pb-gutter-lg">
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <app-story-subnav />
-
-          <a
-            routerLink="/our-story/blog"
-            class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded transition-colors"
-          >
-            <mat-icon class="text-body-md" aria-hidden="true">arrow_back</mat-icon>
-            <span>Back to ZoeBrew Blog</span>
-          </a>
-        </div>
+      <section class="max-w-5xl mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-sm">
+        <app-breadcrumbs [items]="breadcrumbItems()" />
+        <app-story-subnav />
       </section>
 
       @if (article(); as post) {
@@ -439,6 +432,23 @@ export class BlogArticlePage {
   );
 
   readonly article = computed<BlogArticle | undefined>(() => getBlogArticleBySlug(this.slug()));
+
+  readonly breadcrumbItems = computed<readonly BreadcrumbItem[]>(() => {
+    const current = this.article();
+    if (!current) {
+      return [
+        {label: 'Home', path: '/'},
+        {label: 'Our Story', path: '/our-story'},
+        {label: 'ZoeBrew Blog', path: '/our-story/blog'},
+      ];
+    }
+    return [
+      {label: 'Home', path: '/'},
+      {label: 'Our Story', path: '/our-story'},
+      {label: 'ZoeBrew Blog', path: '/our-story/blog'},
+      {label: current.title},
+    ];
+  });
 
   readonly tocItems = computed<{id: string; heading: string}[]>(() => {
     const current = this.article();

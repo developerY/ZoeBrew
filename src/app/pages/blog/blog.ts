@@ -4,7 +4,9 @@ import {RouterLink} from '@angular/router';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
 import {StorySubnav} from '../../shared/story-subnav';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {AccentTone} from '../../data/zoebrew-data';
 import {
   BLOG_ARTICLES,
@@ -16,13 +18,14 @@ import {
 
 @Component({
   selector: 'app-blog',
-  imports: [ReactiveFormsModule, RouterLink, MatIconModule, EditorialImage, StorySubnav],
+  imports: [ReactiveFormsModule, RouterLink, MatIconModule, EditorialImage, Breadcrumbs, StorySubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Editorial Journal Hero -->
-      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-gutter-xl">
-        <div class="mb-gutter-lg">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl">
+        <div class="mb-gutter-lg flex flex-col gap-gutter-sm">
+          <app-breadcrumbs [items]="breadcrumbs" />
           <app-story-subnav />
         </div>
 
@@ -282,6 +285,11 @@ import {
   `,
 })
 export class Blog {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    {label: 'Home', path: '/'},
+    {label: 'Our Story', path: '/our-story'},
+    {label: 'ZoeBrew Blog'},
+  ];
   readonly categories = BLOG_CATEGORIES;
   readonly totalCount = BLOG_ARTICLES.length;
 

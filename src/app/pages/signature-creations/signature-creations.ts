@@ -3,6 +3,8 @@ import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {SignatureSubnav} from '../../shared/signature-subnav';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {
   ACCENT_TEXT_CLASS,
   SEASONAL_COLLECTIONS,
@@ -29,12 +31,15 @@ interface SignatureAcademyPillar {
 
 @Component({
   selector: 'app-signature-creations',
-  imports: [RouterLink, MatIconModule, EditorialImage, SignatureSubnav],
+  imports: [RouterLink, MatIconModule, EditorialImage, SignatureSubnav, Breadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Discovery Hero -->
-      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-sm">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-section-sm">
+        <div class="mb-gutter-md">
+          <app-breadcrumbs [items]="breadcrumbs" />
+        </div>
         <div class="mb-gutter-lg">
           <app-signature-subnav />
         </div>
@@ -77,8 +82,7 @@ interface SignatureAcademyPillar {
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
             @for (creation of creations; track creation.id) {
               <a
-                routerLink="/menu"
-                [queryParams]="{ category: creation.linkedCategory }"
+                [routerLink]="['/menu', creation.linkedCategory]"
                 class="group h-full flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
               >
                 <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
@@ -161,8 +165,7 @@ interface SignatureAcademyPillar {
             <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
               @for (item of academySpotlights; track item.id) {
                 <a
-                  routerLink="/our-story/academy"
-                  [queryParams]="{ masterclass: item.masterclassId }"
+                  [routerLink]="['/our-story/academy/masterclasses', item.masterclassId]"
                   class="group h-full flex flex-col overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
                 >
                   <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
@@ -220,8 +223,7 @@ interface SignatureAcademyPillar {
 
               <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                 <a
-                  routerLink="/our-story/academy"
-                  fragment="mastery"
+                  routerLink="/our-story/academy/sensory-lab"
                   class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-secondary transition-colors whitespace-nowrap"
                 >
                   <span>Open Live Sensory Scorecard</span>
@@ -236,6 +238,10 @@ interface SignatureAcademyPillar {
   `,
 })
 export class SignatureCreations {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    {label: 'Home', path: '/'},
+    {label: 'Signature Creations'},
+  ];
   readonly images = ZOEBREW_IMAGES;
   readonly creations = SIGNATURE_CREATIONS;
   readonly seasons = SEASONAL_COLLECTIONS;

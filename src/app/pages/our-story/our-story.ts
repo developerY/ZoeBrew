@@ -2,20 +2,23 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
+import {Breadcrumbs} from '../../shared/breadcrumbs';
 import {StorySubnav} from '../../shared/story-subnav';
+import {BreadcrumbItem} from '../../data/navigation-data';
 import {ZOEBREW_IMAGES} from '../../data/zoebrew-data';
 import {ACADEMY_IMAGES} from '../../data/academy-data';
 import {BLOG_ARTICLES} from '../../data/blog-data';
 
 @Component({
   selector: 'app-our-story',
-  imports: [RouterLink, MatIconModule, EditorialImage, StorySubnav],
+  imports: [RouterLink, MatIconModule, EditorialImage, Breadcrumbs, StorySubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Story Hero -->
-      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm pb-section-sm md:pb-section-lg">
-        <div class="mb-gutter-lg">
+      <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-section-sm md:pb-section-lg">
+        <div class="mb-gutter-lg flex flex-col gap-gutter-sm">
+          <app-breadcrumbs [items]="breadcrumbs" />
           <app-story-subnav />
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -240,6 +243,10 @@ import {BLOG_ARTICLES} from '../../data/blog-data';
   `,
 })
 export class OurStory {
+  readonly breadcrumbs: readonly BreadcrumbItem[] = [
+    {label: 'Home', path: '/'},
+    {label: 'Our Story'},
+  ];
   readonly images = ZOEBREW_IMAGES;
   readonly academyImages = ACADEMY_IMAGES;
   readonly totalBlogStories = BLOG_ARTICLES.length;
