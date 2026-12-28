@@ -72,6 +72,21 @@ import {MatIconModule} from '@angular/material/icon';
           <mat-icon class="text-body-md" aria-hidden="true">smart_toy</mat-icon>
           <span>Autonomous 24/7 Café</span>
         </a>
+        <a
+          routerLink="/contact"
+          routerLinkActive
+          #rlaContact="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="inline-flex items-center gap-1.5 py-3 border-b-2 font-label text-label-md whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+          [class]="
+            rlaContact.isActive
+              ? 'border-primary text-primary font-semibold'
+              : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline'
+          "
+        >
+          <mat-icon class="text-body-md" aria-hidden="true">mail</mat-icon>
+          <span>Contact</span>
+        </a>
       </div>
     </nav>
   `,

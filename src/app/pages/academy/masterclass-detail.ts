@@ -417,13 +417,13 @@ export class MasterclassDetail {
     if (!mc) {
       return [
         {label: 'Home', path: '/'},
-        {label: 'Our Story', path: '/our-story'},
+        {label: 'Mixology', path: '/our-story/academy'},
         {label: 'ZoeBrew Academy', path: '/our-story/academy'},
       ];
     }
     return [
       {label: 'Home', path: '/'},
-      {label: 'Our Story', path: '/our-story'},
+      {label: 'Mixology', path: '/our-story/academy'},
       {label: 'ZoeBrew Academy', path: '/our-story/academy'},
       {label: `Masterclass ${mc.numberLabel} · ${mc.shortTitle}`},
     ];

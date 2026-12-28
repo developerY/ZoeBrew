@@ -15,6 +15,7 @@ import {KIOSK_IMAGES} from './kiosk-data';
 import {WALKUP_HERO_IMAGE} from './walkup-data';
 import {AUTONOMOUS_HERO_IMAGE, CAFE_FORMATS} from './autonomous-cafe-data';
 import {BLOG_ARTICLES} from './blog-data';
+import {TECHNOLOGY_IMAGES} from './technology-data';
 
 function resolveAssetOnDisk(urlPath: string): string {
   const cwd = process.cwd();
@@ -61,6 +62,7 @@ test('every referenced image asset across the entire site exists on disk', () =>
       ...m.galleryImages.map((g) => g.url),
     ]),
     ...BLOG_ARTICLES.map((a) => a.imageUrl),
+    ...Object.values(TECHNOLOGY_IMAGES),
   ]);
 
   assert.ok(allUrls.size >= 45, `Expected at least 45 unique image assets, got ${allUrls.size}`);
@@ -138,6 +140,9 @@ test('EVERY page across the entire ZoeBrew site has ZERO reused photographs', ()
     AUTONOMOUS_HERO_IMAGE,
     ...CAFE_FORMATS.map((f) => f.image),
   ]);
+
+  // Technology section (all 4 bespoke engineering visuals are 100% unique)
+  assertAllUnique('Technology Blueprint Section', Object.values(TECHNOLOGY_IMAGES));
 });
 
 test('all 30 previously drawn recipes now use bespoke drink and pastry photographs', () => {

@@ -5,7 +5,7 @@ import {toSignal} from '@angular/core/rxjs-interop';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {Breadcrumbs} from '../../shared/breadcrumbs';
-import {StorySubnav} from '../../shared/story-subnav';
+import {AcademySubnav} from '../../shared/academy-subnav';
 import {BreadcrumbItem} from '../../data/navigation-data';
 import {AccentTone} from '../../data/zoebrew-data';
 import {
@@ -18,7 +18,7 @@ import {
 
 @Component({
   selector: 'app-blog',
-  imports: [ReactiveFormsModule, RouterLink, MatIconModule, EditorialImage, Breadcrumbs, StorySubnav],
+  imports: [ReactiveFormsModule, RouterLink, MatIconModule, EditorialImage, Breadcrumbs, AcademySubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
@@ -26,13 +26,13 @@ import {
       <section class="max-w-7xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl">
         <div class="mb-gutter-lg flex flex-col gap-gutter-sm">
           <app-breadcrumbs [items]="breadcrumbs" />
-          <app-story-subnav />
+          <app-academy-subnav />
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end pb-gutter-xl border-b border-outline-variant">
           <div class="lg:col-span-8 flex flex-col gap-gutter-md">
             <span class="font-label text-label-md text-secondary uppercase">
-              Brewing Life · Our Story Journal
+              Brewing Life · Mixology Journal
             </span>
             <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
               The ZoeBrew Blog.
@@ -287,7 +287,7 @@ import {
 export class Blog {
   readonly breadcrumbs: readonly BreadcrumbItem[] = [
     {label: 'Home', path: '/'},
-    {label: 'Our Story', path: '/our-story'},
+    {label: 'Mixology', path: '/our-story/academy'},
     {label: 'ZoeBrew Blog'},
   ];
   readonly categories = BLOG_CATEGORIES;

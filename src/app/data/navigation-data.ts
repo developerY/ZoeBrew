@@ -3,8 +3,9 @@ import {BLOG_ARTICLES} from './blog-data';
 import {MENU_FILTERS, MENU_ITEMS, MenuCategoryId, ZOEBREW_IMAGES} from './zoebrew-data';
 import {RECIPE_CATEGORIES, SIGNATURE_RECIPES} from './signature-recipes-data';
 import {AUTONOMOUS_HERO_IMAGE} from './autonomous-cafe-data';
+import {TECHNOLOGY_IMAGES} from './technology-data';
 
-export type MegaMenuId = 'menu' | 'creations' | 'story' | 'visit';
+export type MegaMenuId = 'menu' | 'creations' | 'mixology' | 'story' | 'visit';
 
 export interface BreadcrumbItem {
   readonly label: string;
@@ -150,14 +151,7 @@ export const CREATIONS_COLLECTION_LINKS: readonly NavItemLink[] = RECIPE_CATEGOR
   }),
 );
 
-export const STORY_PRIMARY_LINKS: readonly NavItemLink[] = [
-  {
-    label: 'Our Story',
-    description: 'The ZOE + BREW philosophy, founding mission, and beverage house vision',
-    path: '/our-story',
-    icon: 'auto_stories',
-    meta: 'Heritage',
-  },
+export const MIXOLOGY_PRIMARY_LINKS: readonly NavItemLink[] = [
   {
     label: 'ZoeBrew Academy',
     description: '10 category masterclasses, craft foundations & visual technique atlas',
@@ -186,6 +180,62 @@ export const STORY_PRIMARY_LINKS: readonly NavItemLink[] = [
     icon: 'article',
     meta: `${BLOG_ARTICLES.length} stories`,
   },
+];
+
+export const TECHNOLOGY_PRIMARY_LINKS: readonly NavItemLink[] = [
+  {
+    label: 'Pavilion Blueprint',
+    description: 'Executive systems architecture, 4 structural realities & 13-platform benchmark',
+    path: '/technology',
+    icon: 'architecture',
+    meta: 'Technology',
+  },
+  {
+    label: '5-Station Hardware',
+    description: 'Linear magnetic puck spine, dual-milk espresso, matcha, boba, smoothies & 580 lb ice core',
+    path: '/technology/architecture',
+    icon: 'precision_manufacturing',
+    meta: 'Food Engineering',
+  },
+  {
+    label: 'Platform & Fleet IoT',
+    description: '5-drink thermal synchronization, Jetson Orin NX Vision QA, thermal lockers & Greengrass v2',
+    path: '/technology/platform',
+    icon: 'hub',
+    meta: 'Edge AI & IoT',
+  },
+  {
+    label: 'Safety, Hygiene & MEP',
+    description: '2:00 AM automated CIP/SIP, 2027 UL/NSF/FDA compliance, 4-zone design & 400-cup cold chain',
+    path: '/technology/safety-mep',
+    icon: 'verified_user',
+    meta: 'Compliance',
+  },
+  {
+    label: 'Economics & Rollout',
+    description: 'Interactive route-density EBITDA simulator, 13-subsystem BOM, 5 venue P&Ls & Core-3 rollout',
+    path: '/technology/economics',
+    icon: 'query_stats',
+    meta: 'CapEx & ROI',
+  },
+  {
+    label: 'Interactive Infographic',
+    description: 'Visual pavilion canvas with walk-up parallel simulator, 9 live charts & 3D WebGL EBITDA surface',
+    path: '/technology/infographic',
+    icon: 'insights',
+    meta: 'Charts & 3D',
+  },
+];
+
+export const STORY_PRIMARY_LINKS: readonly NavItemLink[] = [
+  {
+    label: 'Our Story',
+    description: 'The ZOE + BREW philosophy, founding mission, and beverage house vision',
+    path: '/our-story',
+    icon: 'auto_stories',
+    meta: 'Heritage',
+  },
+  ...TECHNOLOGY_PRIMARY_LINKS,
 ];
 
 export const VISIT_PRIMARY_LINKS: readonly NavItemLink[] = [
@@ -217,9 +267,14 @@ export const VISIT_PRIMARY_LINKS: readonly NavItemLink[] = [
     icon: 'smart_toy',
     meta: 'Future Formats',
   },
+  {
+    label: 'Contact Us',
+    description: 'Guest questions, flagship updates, press & automated pavilion partnerships',
+    path: '/contact',
+    icon: 'mail',
+    meta: 'Connect',
+  },
 ];
-
-const FEATURED_BLOG = BLOG_ARTICLES[0];
 
 export const MEGA_MENU_SPOTLIGHTS: Readonly<Record<MegaMenuId, MegaMenuSpotlight>> = {
   menu: {
@@ -242,14 +297,25 @@ export const MEGA_MENU_SPOTLIGHTS: Readonly<Record<MegaMenuId, MegaMenuSpotlight
     imageUrl: ZOEBREW_IMAGES.artisanLatteMocha,
     imageAlt: 'Signature artisanal mocha with microfoam tulip art',
   },
-  story: {
-    eyebrow: `ZoeBrew Blog · ${FEATURED_BLOG.categoryLabel}`,
-    title: FEATURED_BLOG.title,
-    description: FEATURED_BLOG.metaDescription,
-    ctaLabel: 'Read Story',
-    path: `/our-story/blog/${FEATURED_BLOG.slug}`,
+  mixology: {
+    eyebrow: 'ZoeBrew Academy · 10 Masterclasses',
+    title: 'Master the Craft Behind Every Cup',
+    description:
+      'Open-book beverage curriculum covering espresso extraction, ceremonial matcha, sensory calibration, and zero-proof mixology.',
+    ctaLabel: 'Enter ZoeBrew Academy',
+    path: '/our-story/academy',
     imageUrl: ACADEMY_IMAGES.heroBaristaCraft,
     imageAlt: 'ZoeBrew craftsperson preparing botanical beverages at the sunlit tasting bar',
+  },
+  story: {
+    eyebrow: 'Technology · Systems Blueprint',
+    title: 'ZoeBrew Automated Café Pavilion',
+    description:
+      '5.61 m² washdown 5-station pavilion delivering 120–150 mixed drinks/hr with 18.0-month scale payback.',
+    ctaLabel: 'Open Pavilion Blueprint',
+    path: '/technology',
+    imageUrl: TECHNOLOGY_IMAGES.pavilionHero,
+    imageAlt: 'ZoeBrew Automated Café Pavilion with fluted oak slats, forest green brass canopy, and 12 thermal pickup cubbies',
   },
   visit: {
     eyebrow: 'Next-Generation Hospitality',
@@ -292,9 +358,8 @@ export const FOOTER_SITEMAP_COLUMNS: readonly FooterSitemapColumn[] = [
     ],
   },
   {
-    heading: 'Our Story & Academy',
+    heading: 'Mixology',
     links: [
-      {label: 'Our Story', path: '/our-story'},
       {label: 'ZoeBrew Academy', path: '/our-story/academy'},
       {label: 'Masterclass 01 · Coffee', path: '/our-story/academy/masterclasses/creative-coffee'},
       {label: 'Masterclass 04 · Matcha', path: '/our-story/academy/masterclasses/matcha-green-tea'},
@@ -302,6 +367,18 @@ export const FOOTER_SITEMAP_COLUMNS: readonly FooterSitemapColumn[] = [
       {label: 'Sensory Lab & QC', path: '/our-story/academy/sensory-lab'},
       {label: 'Glossary & Sources', path: '/our-story/academy/glossary'},
       {label: 'ZoeBrew Blog (20 Stories)', path: '/our-story/blog'},
+    ],
+  },
+  {
+    heading: 'Our Story & Tech',
+    links: [
+      {label: 'Our Story', path: '/our-story'},
+      {label: 'Pavilion Blueprint', path: '/technology'},
+      {label: '5-Station Hardware', path: '/technology/architecture'},
+      {label: 'Platform & Fleet IoT', path: '/technology/platform'},
+      {label: 'Safety, Hygiene & MEP', path: '/technology/safety-mep'},
+      {label: 'Economics & Rollout', path: '/technology/economics'},
+      {label: 'Interactive Infographic', path: '/technology/infographic'},
     ],
   },
   {

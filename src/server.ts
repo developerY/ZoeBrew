@@ -10,6 +10,10 @@ import {
   ValidatedContactSubmission,
   validateContactPayload,
 } from './contact-email';
+import {
+  ValidatedNewsletterSubscription,
+  validateNewsletterPayload,
+} from './newsletter';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -19,6 +23,7 @@ const angularApp = new AngularNodeAppEngine();
 app.use(express.json({limit: '100kb'}));
 
 const recentSubmissions: ValidatedContactSubmission[] = [];
+const previewNewsletterSubscribers = new Map<string, ValidatedNewsletterSubscription>();
 
 app.post('/api/contact', (req, res) => {
   const validation = validateContactPayload(req.body);
@@ -49,6 +54,59 @@ app.post('/api/contact', (req, res) => {
     id: submission.id,
     receivedAt: submission.receivedAt,
     message: `Thank you, ${submission.name}. Your ${submission.subjectLabel.toLowerCase()} has been received in preview mode (live email delivery runs via Cloudflare Email Service when deployed).`,
+  });
+});
+
+app.post('/api/newsletter', (req, res) => {
+  const validation = validateNewsletterPayload(req.body);
+  if (!validation.ok) {
+    res.status(validation.status).json({ok: false, error: validation.error});
+    return;
+  }
+
+  const {subscription} = validation;
+
+  if (subscription.isHoneypot) {
+    res.status(201).json({
+      ok: true,
+      id: subscription.id,
+      alreadySubscribed: false,
+      sourcePath: subscription.sourcePath,
+      subscribedAt: subscription.subscribedAt,
+      message: 'Welcome to The Brew! You are on the list for seasonal releases and house updates.',
+    });
+    return;
+  }
+
+  const existing = previewNewsletterSubscribers.get(subscription.email);
+  if (existing) {
+    res.status(200).json({
+      ok: true,
+      id: existing.id,
+      alreadySubscribed: true,
+      sourcePath: existing.sourcePath,
+      subscribedAt: existing.subscribedAt,
+      message: "You're already part of The Brew! We'll keep you posted on seasonal pours and launches.",
+    });
+    return;
+  }
+
+  previewNewsletterSubscribers.set(subscription.email, subscription);
+  if (previewNewsletterSubscribers.size > 500) {
+    const oldestKey = previewNewsletterSubscribers.keys().next().value;
+    if (oldestKey) {
+      previewNewsletterSubscribers.delete(oldestKey);
+    }
+  }
+
+  res.status(201).json({
+    ok: true,
+    id: subscription.id,
+    alreadySubscribed: false,
+    alertSent: false,
+    sourcePath: subscription.sourcePath,
+    subscribedAt: subscription.subscribedAt,
+    message: 'Welcome to The Brew! Watch your inbox for seasonal releases, house recipes, and café launches.',
   });
 });
 

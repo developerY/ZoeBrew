@@ -172,8 +172,7 @@ import {
 export class AcademyGlossary {
   readonly breadcrumbs: readonly BreadcrumbItem[] = [
     {label: 'Home', path: '/'},
-    {label: 'Our Story', path: '/our-story'},
-    {label: 'ZoeBrew Academy', path: '/our-story/academy'},
+    {label: 'Mixology', path: '/our-story/academy'},
     {label: 'Glossary & Sources'},
   ];
 

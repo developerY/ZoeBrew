@@ -7,7 +7,7 @@ import {map} from 'rxjs';
 import {MatIconModule} from '@angular/material/icon';
 import {EditorialImage} from '../../shared/editorial-image';
 import {Breadcrumbs} from '../../shared/breadcrumbs';
-import {StorySubnav} from '../../shared/story-subnav';
+import {AcademySubnav} from '../../shared/academy-subnav';
 import {BreadcrumbItem} from '../../data/navigation-data';
 import {AccentTone} from '../../data/zoebrew-data';
 import {
@@ -20,14 +20,14 @@ import {
 
 @Component({
   selector: 'app-blog-article',
-  imports: [RouterLink, MatIconModule, EditorialImage, Breadcrumbs, StorySubnav],
+  imports: [RouterLink, MatIconModule, EditorialImage, Breadcrumbs, AcademySubnav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-enter">
       <!-- Top Context Bar -->
       <section class="max-w-5xl mx-auto px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-gutter-sm">
         <app-breadcrumbs [items]="breadcrumbItems()" />
-        <app-story-subnav />
+        <app-academy-subnav />
       </section>
 
       @if (article(); as post) {
@@ -438,13 +438,13 @@ export class BlogArticlePage {
     if (!current) {
       return [
         {label: 'Home', path: '/'},
-        {label: 'Our Story', path: '/our-story'},
+        {label: 'Mixology', path: '/our-story/academy'},
         {label: 'ZoeBrew Blog', path: '/our-story/blog'},
       ];
     }
     return [
       {label: 'Home', path: '/'},
-      {label: 'Our Story', path: '/our-story'},
+      {label: 'Mixology', path: '/our-story/academy'},
       {label: 'ZoeBrew Blog', path: '/our-story/blog'},
       {label: current.title},
     ];

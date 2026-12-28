@@ -3,7 +3,9 @@ import {BLOG_ARTICLES} from './blog-data';
 import {
   CREATIONS_PRIMARY_LINKS,
   MENU_CATEGORY_NAV_ITEMS,
+  MIXOLOGY_PRIMARY_LINKS,
   STORY_PRIMARY_LINKS,
+  TECHNOLOGY_PRIMARY_LINKS,
   VISIT_PRIMARY_LINKS,
 } from './navigation-data';
 import {SIGNATURE_RECIPES} from './signature-recipes-data';
@@ -111,7 +113,24 @@ export function buildSiteSearchIndex(): readonly SearchEntry[] {
     });
   }
 
+  for (const item of MIXOLOGY_PRIMARY_LINKS) {
+    entries.push({
+      id: `page:mixology-${item.path}`,
+      group: 'page',
+      groupLabel: GROUP_LABELS.page,
+      title: item.label,
+      subtitle: item.description,
+      meta: item.meta,
+      path: item.path,
+      icon: item.icon,
+      keywords: `mixology academy blog sensory lab glossary craft ${item.label} ${item.description}`.toLowerCase(),
+    });
+  }
+
   for (const item of STORY_PRIMARY_LINKS) {
+    if (item.path.startsWith('/technology')) {
+      continue;
+    }
     entries.push({
       id: `page:story-${item.path}`,
       group: 'page',
@@ -121,11 +140,14 @@ export function buildSiteSearchIndex(): readonly SearchEntry[] {
       meta: item.meta,
       path: item.path,
       icon: item.icon,
-      keywords: `story academy blog sensory lab glossary ${item.label} ${item.description}`.toLowerCase(),
+      keywords: `our story heritage philosophy mission vision ${item.label} ${item.description}`.toLowerCase(),
     });
   }
 
   for (const item of VISIT_PRIMARY_LINKS) {
+    if (item.path === '/contact') {
+      continue;
+    }
     entries.push({
       id: `page:visit-${item.path}`,
       group: 'page',
@@ -136,6 +158,36 @@ export function buildSiteSearchIndex(): readonly SearchEntry[] {
       path: item.path,
       icon: item.icon,
       keywords: `visit locations cafe kiosk drive through autonomous ${item.label} ${item.description}`.toLowerCase(),
+    });
+  }
+
+  const techKeywordMap: Readonly<Record<string, string>> = {
+    '/technology':
+      'technology pavilion blueprint automated cafe 5.61 m2 120 150 drinks hr 13 platforms competitor benchmark cafe x artly briggo botrista blendid',
+    '/technology/architecture':
+      'hardware 5 stations linear magnetic puck spine 8 movers franke sb1200 eversys cameo enigma matcha vortex boba retrogradation smoothie 64 dba mocktail kombucha 35f follett 580 lb ice cup dropper',
+    '/technology/platform':
+      'platform software orchestration iot thermal synchronization 5 drink scheduler queueing jetson orin nx 16gb 157 tops vision qa 12 cubby smart lockers aws greengrass emqx mqtt dual 5g ups noc pci 7.0 faster act allergen',
+    '/technology/safety-mep':
+      'food safety sanitation cip sip 2am uv-c 275nm ozone compliance ul 751 nsf 25 fda 4-204.111 ca hsc 114145 r-290 asse 1022 nfpa 55 co2 ada mep 208v 50a 11.20 kw 133.7 kwh 20600 btu sca water solids trap 400 cup autonomy fieldops sop',
+    '/technology/economics':
+      'unit economics calculator route density 1:3 1:6 1:9 ebitda payback irr capex bom 13 subsystems 135747 109397 core-3 flagship pilot hospital airport mag acdbe section 179 lease rollout roadmap',
+    '/technology/infographic':
+      'infographic interactive visual canvas charts plotly 3d webgl ebitda landscape surface walk-up parallel simulator gantt acoustic dba ice bottleneck 4-zone elevation roadmap',
+  };
+
+  for (const item of TECHNOLOGY_PRIMARY_LINKS) {
+    entries.push({
+      id: `page:tech-${item.path}`,
+      group: 'page',
+      groupLabel: GROUP_LABELS.page,
+      title: `Technology · ${item.label}`,
+      subtitle: item.description,
+      meta: item.meta,
+      path: item.path,
+      icon: item.icon,
+      keywords:
+        `technology engineering blueprint ${item.label} ${item.description} ${techKeywordMap[item.path] ?? ''}`.toLowerCase(),
     });
   }
 
@@ -260,6 +312,9 @@ const DEFAULT_QUICK_JUMP_PATHS = new Set<string>([
   '/our-story/academy',
   '/our-story/academy/sensory-lab',
   '/our-story/blog',
+  '/technology',
+  '/technology/infographic',
+  '/technology/economics',
   '/visit-us/autonomous-cafe',
 ]);
 

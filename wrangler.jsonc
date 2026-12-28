@@ -8,6 +8,14 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zoebrew-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
   "send_email": [
     {
       "name": "EMAIL",
@@ -16,6 +24,8 @@
   ],
   "vars": {
     "CONTACT_TO_EMAIL": "developer@ylabz.com",
-    "CONTACT_FROM_EMAIL": "contact@zoebrew.com"
+    "CONTACT_FROM_EMAIL": "contact@zoebrew.com",
+    "NEWSLETTER_TO_EMAIL": "developer@ylabz.com",
+    "NEWSLETTER_FROM_EMAIL": "contact@zoebrew.com"
   }
 }

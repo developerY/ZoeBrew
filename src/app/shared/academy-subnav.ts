@@ -5,7 +5,7 @@ import {filter, map, startWith} from 'rxjs';
 import {MatIconModule} from '@angular/material/icon';
 
 interface AcademySubLink {
-  readonly id: 'overview' | 'masterclasses' | 'sensory-lab' | 'glossary';
+  readonly id: 'overview' | 'masterclasses' | 'sensory-lab' | 'glossary' | 'blog';
   readonly label: string;
   readonly path: string;
   readonly icon: string;
@@ -17,7 +17,7 @@ interface AcademySubLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nav
-      aria-label="ZoeBrew Academy sections"
+      aria-label="Mixology sections"
       class="w-full border-b border-outline-variant overflow-x-auto"
     >
       <div class="flex items-center flex-nowrap gap-gutter-lg min-w-max">
@@ -55,6 +55,9 @@ export class AcademySubnav {
 
   readonly activeId = computed<AcademySubLink['id']>(() => {
     const url = this.currentUrl().split('?')[0].split('#')[0];
+    if (url.startsWith('/our-story/blog') || url.startsWith('/blog')) {
+      return 'blog';
+    }
     if (url.startsWith('/our-story/academy/masterclasses')) {
       return 'masterclasses';
     }
@@ -70,7 +73,7 @@ export class AcademySubnav {
   readonly links: readonly AcademySubLink[] = [
     {
       id: 'overview',
-      label: 'Academy Overview',
+      label: 'ZoeBrew Academy',
       path: '/our-story/academy',
       icon: 'school',
     },
@@ -91,6 +94,12 @@ export class AcademySubnav {
       label: 'Glossary & Sources',
       path: '/our-story/academy/glossary',
       icon: 'library_books',
+    },
+    {
+      id: 'blog',
+      label: 'ZoeBrew Blog',
+      path: '/our-story/blog',
+      icon: 'article',
     },
   ];
 }

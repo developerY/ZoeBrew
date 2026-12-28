@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal} from '@angular/core';
-import {NavigationEnd, Router, RouterLink, RouterLinkActive} from '@angular/router';
+import {NavigationEnd, Router, RouterLink} from '@angular/router';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {filter, map, startWith} from 'rxjs';
 import {MatIconModule} from '@angular/material/icon';
@@ -10,6 +10,7 @@ import {
   MEGA_MENU_SPOTLIGHTS,
   MENU_CATEGORY_NAV_ITEMS,
   MENU_ONLY_CATEGORIES,
+  MIXOLOGY_PRIMARY_LINKS,
   MegaMenuId,
   STORY_PRIMARY_LINKS,
   VISIT_PRIMARY_LINKS,
@@ -17,7 +18,7 @@ import {
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive, MatIconModule],
+  imports: [RouterLink, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block sticky top-0 z-40',
@@ -45,7 +46,7 @@ import {
         </a>
 
         <!-- Zone 2: Desktop Architectural Primary Navigation -->
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg xl:gap-gutter-xl h-full">
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg h-full">
           <!-- Menu Mega-Menu Trigger -->
           <button
             type="button"
@@ -85,6 +86,27 @@ import {
             <span>Creations</span>
             <mat-icon class="text-body-md" aria-hidden="true">
               {{ activeMegaMenu() === 'creations' ? 'expand_less' : 'expand_more' }}
+            </mat-icon>
+          </button>
+
+          <!-- Mixology Mega-Menu Trigger -->
+          <button
+            type="button"
+            (click)="toggleMegaMenu('mixology', $event)"
+            (mouseenter)="switchMegaMenuOnHover('mixology')"
+            [attr.aria-expanded]="activeMegaMenu() === 'mixology'"
+            aria-controls="mega-menu-panel"
+            data-testid="nav-trigger-mixology"
+            class="inline-flex items-center gap-1 h-full border-b-2 font-label text-label-lg whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
+            [class]="
+              activeMegaMenu() === 'mixology' || isMixologyActive()
+                ? 'border-primary text-primary'
+                : 'border-transparent text-on-surface-variant hover:text-primary'
+            "
+          >
+            <span>Mixology</span>
+            <mat-icon class="text-body-md" aria-hidden="true">
+              {{ activeMegaMenu() === 'mixology' ? 'expand_less' : 'expand_more' }}
             </mat-icon>
           </button>
 
@@ -129,16 +151,6 @@ import {
               {{ activeMegaMenu() === 'visit' ? 'expand_less' : 'expand_more' }}
             </mat-icon>
           </button>
-
-          <!-- Direct Contact Link -->
-          <a
-            routerLink="/contact"
-            routerLinkActive="border-primary text-primary"
-            (click)="closeAll()"
-            class="inline-flex items-center h-full border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150"
-          >
-            Contact
-          </a>
         </nav>
 
         <!-- Zone 3: Global Search Trigger, Primary CTA & Mobile Drawer Button -->
@@ -372,13 +384,13 @@ import {
                 </div>
               }
 
-              <!-- OUR STORY & ACADEMY MEGA-MENU -->
-              @case ('story') {
+              <!-- MIXOLOGY MEGA-MENU (Academy, Sensory Lab, Glossary & Blog) -->
+              @case ('mixology') {
                 <div class="grid grid-cols-12 gap-gutter-xl items-start">
                   <div class="col-span-8 flex flex-col gap-gutter-md">
                     <div class="pb-gutter-sm border-b border-outline-variant flex items-baseline justify-between">
                       <span class="font-label text-label-sm text-secondary uppercase">
-                        Brand Heritage, Beverage Craft Academy &amp; Editorial Journal
+                        ZoeBrew Mixology · Academy, Sensory Lab, Glossary &amp; Blog
                       </span>
                       <a
                         routerLink="/our-story/academy/masterclasses/creative-coffee"
@@ -386,6 +398,85 @@ import {
                         class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline underline-offset-4"
                       >
                         <span>Start Masterclass 01</span>
+                        <mat-icon class="text-body-sm" aria-hidden="true">arrow_forward</mat-icon>
+                      </a>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-gutter-sm">
+                      @for (item of mixologyPrimary; track item.path) {
+                        <a
+                          [routerLink]="item.path"
+                          (click)="closeAll()"
+                          class="group flex items-start gap-gutter-sm p-3.5 rounded-xl border border-transparent hover:border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors"
+                        >
+                          <span class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0 mt-0.5">
+                            <mat-icon class="text-title-md" aria-hidden="true">{{ item.icon }}</mat-icon>
+                          </span>
+                          <span class="flex flex-col gap-0.5 min-w-0">
+                            <span class="flex items-baseline justify-between gap-2">
+                              <span class="font-headline text-title-sm text-on-surface group-hover:text-primary transition-colors">
+                                {{ item.label }}
+                              </span>
+                              @if (item.meta) {
+                                <span class="font-label text-label-sm text-on-surface-variant shrink-0">
+                                  {{ item.meta }}
+                                </span>
+                              }
+                            </span>
+                            <span class="font-body text-label-sm text-on-surface-variant leading-snug">
+                              {{ item.description }}
+                            </span>
+                          </span>
+                        </a>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="col-span-4 pl-gutter-lg border-l border-outline-variant">
+                    @let spot = spotlights.mixology;
+                    <a
+                      [routerLink]="spot.path"
+                      (click)="closeAll()"
+                      class="group flex flex-col gap-gutter-sm rounded-xl p-gutter-sm -m-gutter-sm hover:bg-surface-container-low/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors"
+                    >
+                      <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-surface-container">
+                        <img
+                          [src]="spot.imageUrl"
+                          [alt]="spot.imageAlt"
+                          referrerpolicy="no-referrer"
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <span class="font-label text-label-sm text-copper uppercase">{{ spot.eyebrow }}</span>
+                      <span class="font-headline text-title-md text-on-surface group-hover:text-primary transition-colors">
+                        {{ spot.title }}
+                      </span>
+                      <p class="font-body text-body-sm text-on-surface-variant leading-snug">
+                        {{ spot.description }}
+                      </p>
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-primary font-semibold pt-1">
+                        <span>{{ spot.ctaLabel }}</span>
+                        <mat-icon class="text-body-sm" aria-hidden="true">arrow_forward</mat-icon>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              }
+
+              <!-- OUR STORY & TECHNOLOGY MEGA-MENU -->
+              @case ('story') {
+                <div class="grid grid-cols-12 gap-gutter-xl items-start">
+                  <div class="col-span-8 flex flex-col gap-gutter-md">
+                    <div class="pb-gutter-sm border-b border-outline-variant flex items-baseline justify-between">
+                      <span class="font-label text-label-sm text-secondary uppercase">
+                        Brand Heritage &amp; Automated Café Pavilion Technology
+                      </span>
+                      <a
+                        routerLink="/technology/economics"
+                        (click)="closeAll()"
+                        class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline underline-offset-4"
+                      >
+                        <span>Open Unit Economics Model</span>
                         <mat-icon class="text-body-sm" aria-hidden="true">arrow_forward</mat-icon>
                       </a>
                     </div>
@@ -439,7 +530,7 @@ import {
                       <span class="font-headline text-title-md text-on-surface group-hover:text-primary transition-colors">
                         {{ spot.title }}
                       </span>
-                      <p class="font-body text-body-sm text-on-surface-variant leading-snug line-clamp-2">
+                      <p class="font-body text-body-sm text-on-surface-variant leading-snug">
                         {{ spot.description }}
                       </p>
                       <span class="inline-flex items-center gap-1 font-label text-label-sm text-primary font-semibold pt-1">
@@ -457,7 +548,7 @@ import {
                   <div class="col-span-8 flex flex-col gap-gutter-md">
                     <div class="pb-gutter-sm border-b border-outline-variant flex items-baseline justify-between">
                       <span class="font-label text-label-sm text-secondary uppercase">
-                        Four Ways to Experience ZoeBrew
+                        Visit &amp; Connect With ZoeBrew
                       </span>
                       <a
                         routerLink="/contact"
@@ -677,15 +768,49 @@ import {
               }
             </div>
 
-            <!-- Accordion: Our Story & Academy -->
+            <!-- Accordion: Mixology -->
+            <div class="py-1">
+              <button
+                type="button"
+                (click)="toggleMobileSection('mixology')"
+                [attr.aria-expanded]="mobileSectionOpen() === 'mixology'"
+                data-testid="mobile-accordion-mixology"
+                class="w-full py-2.5 flex items-center justify-between font-headline text-title-md text-on-surface hover:text-primary"
+              >
+                <span>Mixology</span>
+                <mat-icon class="text-title-md text-on-surface-variant" aria-hidden="true">
+                  {{ mobileSectionOpen() === 'mixology' ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </button>
+              @if (mobileSectionOpen() === 'mixology') {
+                <div class="pb-3 pl-2 flex flex-col gap-1">
+                  @for (item of mixologyPrimary; track item.path) {
+                    <a
+                      [routerLink]="item.path"
+                      (click)="closeAll()"
+                      class="flex items-start gap-2.5 px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors"
+                    >
+                      <mat-icon class="text-body-md text-primary shrink-0 mt-0.5" aria-hidden="true">{{ item.icon }}</mat-icon>
+                      <span class="flex flex-col">
+                        <span class="font-body text-body-sm font-medium text-on-surface">{{ item.label }}</span>
+                        <span class="font-body text-label-sm text-on-surface-variant">{{ item.description }}</span>
+                      </span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Accordion: Our Story & Technology -->
             <div class="py-1">
               <button
                 type="button"
                 (click)="toggleMobileSection('story')"
                 [attr.aria-expanded]="mobileSectionOpen() === 'story'"
+                data-testid="mobile-accordion-story"
                 class="w-full py-2.5 flex items-center justify-between font-headline text-title-md text-on-surface hover:text-primary"
               >
-                <span>Our Story &amp; Academy</span>
+                <span>Our Story &amp; Technology</span>
                 <mat-icon class="text-title-md text-on-surface-variant" aria-hidden="true">
                   {{ mobileSectionOpen() === 'story' ? 'expand_less' : 'expand_more' }}
                 </mat-icon>
@@ -740,15 +865,6 @@ import {
                 </div>
               }
             </div>
-
-            <a
-              routerLink="/contact"
-              (click)="closeAll()"
-              class="py-3 font-headline text-title-md text-on-surface hover:text-primary flex items-center justify-between"
-            >
-              <span>Contact</span>
-              <mat-icon class="text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</mat-icon>
-            </a>
           </nav>
 
           <!-- Drawer Sticky Footer CTA -->
@@ -781,6 +897,7 @@ export class SiteHeader {
   readonly allMenuCount = MENU_CATEGORY_NAV_ITEMS[0]?.count ?? 0;
   readonly creationsPrimary = CREATIONS_PRIMARY_LINKS;
   readonly creationsCollections = CREATIONS_COLLECTION_LINKS;
+  readonly mixologyPrimary = MIXOLOGY_PRIMARY_LINKS;
   readonly storyPrimary = STORY_PRIMARY_LINKS;
   readonly visitPrimary = VISIT_PRIMARY_LINKS;
   readonly spotlights = MEGA_MENU_SPOTLIGHTS;
@@ -796,13 +913,23 @@ export class SiteHeader {
 
   readonly isMenuActive = computed(() => this.currentUrl().startsWith('/menu'));
   readonly isCreationsActive = computed(() => this.currentUrl().startsWith('/signature-creations'));
-  readonly isStoryActive = computed(
-    () =>
-      this.currentUrl().startsWith('/our-story') ||
-      this.currentUrl().startsWith('/academy') ||
-      this.currentUrl().startsWith('/blog'),
+  readonly isMixologyActive = computed(() => {
+    const path = this.currentUrl().split('?')[0].split('#')[0];
+    return (
+      path.startsWith('/our-story/academy') ||
+      path.startsWith('/our-story/blog') ||
+      path.startsWith('/mixology') ||
+      path.startsWith('/academy') ||
+      path.startsWith('/blog')
+    );
+  });
+  readonly isStoryActive = computed(() => {
+    const path = this.currentUrl().split('?')[0].split('#')[0];
+    return path === '/our-story' || path.startsWith('/technology');
+  });
+  readonly isVisitActive = computed(
+    () => this.currentUrl().startsWith('/visit-us') || this.currentUrl().startsWith('/contact'),
   );
-  readonly isVisitActive = computed(() => this.currentUrl().startsWith('/visit-us'));
 
   megaMenuAriaLabel(menu: MegaMenuId): string {
     switch (menu) {
@@ -810,8 +937,10 @@ export class SiteHeader {
         return 'Menu categories mega-menu';
       case 'creations':
         return 'Signature Creations mega-menu';
+      case 'mixology':
+        return 'Mixology, Academy, Sensory Lab, Glossary and Blog mega-menu';
       case 'story':
-        return 'Our Story and Academy mega-menu';
+        return 'Our Story and Pavilion Technology mega-menu';
       case 'visit':
         return 'Visit Us experiences mega-menu';
     }

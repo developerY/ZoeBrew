@@ -710,7 +710,7 @@ export class Academy {
 
   readonly breadcrumbs: readonly BreadcrumbItem[] = [
     {label: 'Home', path: '/'},
-    {label: 'Our Story', path: '/our-story'},
+    {label: 'Mixology', path: '/our-story/academy'},
     {label: 'ZoeBrew Academy'},
   ];
 

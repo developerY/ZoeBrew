@@ -129,7 +129,7 @@ import {BLOG_ARTICLES} from '../../data/blog-data';
 
             <div class="lg:col-span-6 flex flex-col justify-center items-start gap-gutter-md">
               <span class="font-label text-label-md text-copper uppercase">
-                Part of Our Story · ZoeBrew Academy
+                ZoeBrew Mixology · ZoeBrew Academy
               </span>
 
               <h2 class="font-headline text-display-md-mobile md:text-display-md text-on-surface text-balance">
@@ -182,7 +182,7 @@ import {BLOG_ARTICLES} from '../../data/blog-data';
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs max-w-2xl">
               <span class="font-label text-label-md text-secondary uppercase">
-                Part of Our Story · ZoeBrew Blog
+                ZoeBrew Mixology · ZoeBrew Blog
               </span>
               <h2 class="font-display text-display-md-mobile md:text-display-md text-primary text-balance">
                 Stories, Science &amp; Botanical Craft.

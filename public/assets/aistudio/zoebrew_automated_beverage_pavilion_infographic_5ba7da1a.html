@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZoeBrew — Walk Up. Order. Watch It Craft. | Systems & Commercial Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#062E22',
+              mid: '#0D4A38',
+              soft: '#14624B',
+              tint: '#E7F1EC'
+            },
+            cream: {
+              DEFAULT: '#FBF7F0',
+              warm: '#F4EDE1',
+              deep: '#E8DEC9'
+            },
+            copper: {
+              DEFAULT: '#C97A2B',
+              dark: '#9E5B17',
+              bright: '#E59F44',
+              tint: '#FBF0E1'
+            },
+            matcha: {
+              DEFAULT: '#1B9A5E',
+              bright: '#2AC27A',
+              tint: '#E5F6ED'
+            },
+            hibiscus: {
+              DEFAULT: '#DF4F63',
+              tint: '#FDECEF'
+            },
+            cyanops: {
+              DEFAULT: '#0C7D87',
+              bright: '#16A3AF',
+              tint: '#E5F4F5'
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          boxShadow: {
+            card: '0 4px 20px -4px rgba(6, 46, 34, 0.08), 0 1px 3px rgba(6, 46, 34, 0.04)',
+            elevated: '0 14px 36px -10px rgba(6, 46, 34, 0.16), 0 4px 10px -2px rgba(6, 46, 34, 0.06)',
+            pavilion: '0 26px 60px -15px rgba(6, 46, 34, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      background-color: #FBF7F0;
+      color: #162620;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .fluted-wood {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #9B6432 0px,
+        #C78846 4px,
+        #844E22 7px,
+        #B57638 10px
+      );
+    }
+    .fluted-wood-subtle {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(201, 122, 43, 0.06) 0px,
+        rgba(201, 122, 43, 0.06) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    .chart-container-tall {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      height: 360px;
+      max-height: 440px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+      .chart-container-tall {
+        height: 390px;
+      }
+    }
+    .plotly-container {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      height: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (min-width: 768px) {
+      .plotly-container {
+        height: 470px;
+      }
+    }
+    .glass-nav {
+      background: rgba(251, 247, 240, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .progress-bar-track {
+      height: 3px;
+      background: rgba(6, 46, 34, 0.08);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #C97A2B 0%, #1B9A5E 50%, #0C7D87 100%);
+      transition: width 0.1s linear;
+    }
+    .nav-link.active {
+      color: #062E22;
+      background-color: #E7F1EC;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background-color: #062E22;
+      color: #FBF7F0;
+      border-color: #062E22;
+    }
+    .zone-box {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .zone-box:hover {
+      transform: translateY(-2px);
+    }
+    .zone-box.active {
+      border-color: #E59F44;
+      box-shadow: 0 0 0 3px rgba(229, 159, 68, 0.32);
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .led-pulse {
+      animation: pulseDot 2.1s infinite ease-in-out;
+    }
+    @keyframes shimmerCup {
+      0% { left: 4%; }
+      50% { left: 78%; }
+      100% { left: 4%; }
+    }
+    .shuttle-puck-anim {
+      animation: shimmerCup 7.5s infinite cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    input[type="range"].zb-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E8DEC9;
+      outline: none;
+    }
+    input[type="range"].zb-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #062E22;
+      border: 3px solid #E59F44;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(6, 46, 34, 0.28);
+    }
+    input[type="range"].zb-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #062E22;
+      border: 3px solid #E59F44;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(6, 46, 34, 0.28);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px -10px rgba(6, 46, 34, 0.14);
+    }
+    .botanical-accent {
+      background: radial-gradient(circle at 80% 20%, rgba(229, 159, 68, 0.18), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(27, 154, 94, 0.18), transparent 45%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-cream">
+
+  <header class="sticky top-0 z-50 glass-nav border-b border-cream-deep/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-full bg-forest flex items-center justify-center border-2 border-copper-bright shadow-sm">
+            <span class="text-copper-bright text-lg leading-none" aria-hidden="true">&#10047;</span>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-xl font-bold tracking-tight text-forest block">ZoeBrew</span>
+            <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-copper-dark block">Brewing Life</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-forest/75">
+          <a href="#simulator" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">Walk-Up Flow</a>
+          <a href="#landscape" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">Architecture</a>
+          <a href="#queueing" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">Orchestration</a>
+          <a href="#safety" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">Safety &amp; 2027</a>
+          <a href="#pavilion" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">MEP &amp; Supply</a>
+          <a href="#economics" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">Economics</a>
+          <a href="#roadmap" class="nav-link px-3 py-1.5 rounded-full hover:bg-forest-tint/70 transition">Roadmap</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-matcha bg-matcha-tint px-2.5 py-1 rounded-full border border-matcha/20">
+            <span class="w-2 h-2 rounded-full bg-matcha led-pulse"></span>
+            5.61 m&sup2; &middot; 98% Uptime
+          </span>
+          <a href="#simulator" class="inline-flex items-center gap-1.5 bg-forest hover:bg-forest-mid text-cream text-xs font-semibold px-4 py-2 rounded-full shadow-sm transition">
+            <span aria-hidden="true">&#9654;</span> Try Walk-Up
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="progress-bar-track">
+      <div id="scrollProgress" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="relative overflow-hidden border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-18">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-cyanops bg-cyanops-tint/80 border border-cyanops/20 px-3.5 py-1.5 rounded-full">
+              <span aria-hidden="true">&#9670;</span>
+              <span>Automated Walk-Up Kiosk System &middot; 2027 Engineering Blueprint</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl xl:text-[66px] font-semibold leading-[1.03] tracking-tight text-forest">
+              Walk Up. Order.<br>
+              <span class="text-forest-mid">Watch It Craft.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#45564E] leading-relaxed max-w-xl">
+              A miniature automated beverage factory wrapped in a warm ZoeBrew caf&eacute; experience. Guests walk up, customize espresso, matcha, boba, smoothies, or zero-proof mocktails, pay seamlessly, and collect everything without a cashier or conventional counter.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#simulator" class="inline-flex items-center gap-2 bg-forest hover:bg-forest-mid text-cream font-semibold text-sm px-6 py-3.5 rounded-full shadow-elevated transition">
+                <span aria-hidden="true">&#9758;</span> Try Interactive Walk-Up Flow
+              </a>
+              <a href="#economics" class="inline-flex items-center gap-2 bg-white hover:bg-cream-warm text-forest font-semibold text-sm px-6 py-3.5 rounded-full border border-cream-deep shadow-sm transition">
+                Explore Unit Economics
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-cream-deep">
+              <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 text-xs sm:text-[13px] font-medium text-forest/80">
+                <span class="px-2.5 py-1 rounded-md bg-white border border-cream-deep">Order</span>
+                <span class="text-copper font-bold">&rarr;</span>
+                <span class="px-2.5 py-1 rounded-md bg-white border border-cream-deep">Customize</span>
+                <span class="text-copper font-bold">&rarr;</span>
+                <span class="px-2.5 py-1 rounded-md bg-white border border-cream-deep">Pay</span>
+                <span class="text-copper font-bold">&rarr;</span>
+                <span class="px-2.5 py-1 rounded-md bg-forest-tint border border-matcha/30 text-forest font-semibold">Prepare</span>
+                <span class="text-copper font-bold">&rarr;</span>
+                <span class="px-2.5 py-1 rounded-md bg-cyanops-tint border border-cyanops/30 text-cyanops font-semibold">Verify</span>
+                <span class="text-copper font-bold">&rarr;</span>
+                <span class="px-2.5 py-1 rounded-md bg-copper-tint border border-copper/30 text-copper-dark font-semibold">Pick Up</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-forest shadow-pavilion border-2 border-copper/60 overflow-hidden botanical-accent">
+              <div class="px-5 pt-4 pb-3 border-b border-copper/40 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#042118] via-[#073628] to-[#042118]">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-copper/20 border border-copper-bright flex items-center justify-center">
+                    <span class="text-copper-bright text-xl leading-none" aria-hidden="true">&#10047;</span>
+                  </div>
+                  <div>
+                    <div class="font-serif text-2xl sm:text-3xl font-bold text-cream tracking-tight leading-none">ZoeBrew</div>
+                    <div class="font-mono text-[9px] tracking-[0.26em] text-copper-bright uppercase mt-0.5">Brewing Life &middot; Pavilion Mk.I</div>
+                  </div>
+                </div>
+                <div class="text-right font-mono text-[10px] text-cream/80">
+                  <div class="flex items-center gap-1.5 justify-end text-matcha-bright">
+                    <span class="w-2 h-2 rounded-full bg-matcha-bright led-pulse"></span>
+                    LIVE TELEMETRY SPEC
+                  </div>
+                  <div class="text-cream/60">3.40 m &times; 1.65 m &times; 2.35 m</div>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 grid grid-cols-12 gap-3 bg-[#09291E]">
+                <div class="col-span-3 rounded-xl bg-[#041A13] border border-copper/40 p-2.5 flex flex-col justify-between">
+                  <div class="text-center font-serif text-xs text-copper-bright font-semibold pb-1.5 border-b border-copper/25">Order Here</div>
+                  <div class="my-2.5 rounded-lg bg-cream p-2 text-center shadow-inner">
+                    <div class="font-serif text-[11px] font-bold text-forest leading-tight">2&times; 22&quot;</div>
+                    <div class="font-mono text-[8px] text-copper-dark mt-0.5">ADA HMI + QR</div>
+                    <div class="mt-2 h-1.5 rounded-full bg-hibiscus/80 mx-auto w-10"></div>
+                    <div class="mt-1 h-1 rounded-full bg-forest/20 mx-auto w-12"></div>
+                  </div>
+                  <div class="rounded bg-white/10 border border-white/15 py-1 px-1.5 text-center font-mono text-[8px] text-cream/85">PCI PTS v7.0</div>
+                </div>
+
+                <div class="col-span-6 rounded-xl bg-gradient-to-b from-[#133D2E] to-[#062017] border border-cyanops-bright/40 p-2.5 flex flex-col justify-between">
+                  <div class="grid grid-cols-5 gap-1.5 mb-2">
+                    <div class="rounded-lg bg-copper/25 border border-copper-bright/40 p-1 text-center">
+                      <div class="text-xs leading-none">&#9749;</div>
+                      <div class="font-mono text-[7px] text-cream mt-1">Esp.</div>
+                    </div>
+                    <div class="rounded-lg bg-matcha/25 border border-matcha-bright/40 p-1 text-center">
+                      <div class="text-xs leading-none">&#127861;</div>
+                      <div class="font-mono text-[7px] text-cream mt-1">Mtc.</div>
+                    </div>
+                    <div class="rounded-lg bg-hibiscus/25 border border-hibiscus/50 p-1 text-center">
+                      <div class="text-xs leading-none">&#129483;</div>
+                      <div class="font-mono text-[7px] text-cream mt-1">Boba</div>
+                    </div>
+                    <div class="rounded-lg bg-amber-400/20 border border-amber-300/40 p-1 text-center">
+                      <div class="text-xs leading-none">&#129380;</div>
+                      <div class="font-mono text-[7px] text-cream mt-1">Smt.</div>
+                    </div>
+                    <div class="rounded-lg bg-cyanops/30 border border-cyanops-bright/50 p-1 text-center">
+                      <div class="text-xs leading-none">&#127865;</div>
+                      <div class="font-mono text-[7px] text-cream mt-1">Mock.</div>
+                    </div>
+                  </div>
+                  <div class="text-center font-mono text-[8px] text-cyanops-bright uppercase tracking-wider mb-1">
+                    STC 41&ndash;48 Anti-Fog Heated VIG Showcase
+                  </div>
+                  <div class="relative h-10 rounded-lg bg-[#041811] border border-white/15 overflow-hidden flex items-center px-2">
+                    <div class="w-full h-1.5 rounded-full bg-gradient-to-r from-cyanops/60 via-matcha/60 to-copper/60"></div>
+                    <div class="shuttle-puck-anim absolute top-1.5 w-7 h-7 rounded-full bg-copper-bright border-2 border-cream shadow-md flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-forest">&#9679;</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between font-mono text-[8px] text-cream/70 mt-1.5">
+                    <span>IP65/69K Linear Spine</span>
+                    <span class="text-copper-bright">1.5 m/s &middot; 8 Movers</span>
+                  </div>
+                </div>
+
+                <div class="col-span-3 rounded-xl bg-[#041A13] border border-copper/40 p-2.5 flex flex-col justify-between">
+                  <div class="text-center font-serif text-[11px] text-copper-bright font-semibold pb-1.5 border-b border-copper/25">Pick Up</div>
+                  <div class="grid grid-cols-3 gap-1 my-2">
+                    <div class="h-4 rounded bg-hibiscus/80" title="Heated 145F"></div>
+                    <div class="h-4 rounded bg-hibiscus/80" title="Heated 145F"></div>
+                    <div class="h-4 rounded bg-hibiscus/80" title="Heated 145F"></div>
+                    <div class="h-4 rounded bg-hibiscus/80" title="Heated 145F"></div>
+                    <div class="h-4 rounded bg-cyanops-bright/85" title="Chilled 38-40F"></div>
+                    <div class="h-4 rounded bg-cyanops-bright/85" title="Chilled 38-40F"></div>
+                    <div class="h-4 rounded bg-cyanops-bright/85" title="Chilled 38-40F"></div>
+                    <div class="h-4 rounded bg-cyanops-bright/85" title="Chilled 38-40F"></div>
+                    <div class="h-4 rounded bg-copper-bright/70" title="Ambient"></div>
+                    <div class="h-4 rounded bg-copper-bright/70" title="Ambient"></div>
+                    <div class="h-4 rounded bg-copper-bright/70" title="Ambient"></div>
+                    <div class="h-4 rounded bg-copper-bright/70" title="Ambient"></div>
+                  </div>
+                  <div class="text-center font-mono text-[8px] text-cream/80 leading-tight">
+                    12 Thermal Cubbies<br>
+                    <span class="text-copper-bright">145&deg;F &middot; 38&deg;F &middot; Amb</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="h-12 fluted-wood border-t-2 border-copper-bright/80 flex items-center justify-between px-5">
+                <span class="bg-forest/90 text-copper-bright font-mono text-[10px] px-2.5 py-1 rounded-full border border-copper-bright/40">
+                  ASTM E84 Class A Wood-Grain Aluminum
+                </span>
+                <span class="bg-forest/90 text-cream font-mono text-[10px] px-2.5 py-1 rounded-full border border-white/20">
+                  &le;65 dBA @ 1 m
+                </span>
+              </div>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-[11px] font-medium px-1">
+              <span class="text-forest/70">No Cashier &middot; No Conventional Ordering Counter</span>
+              <span class="text-copper-dark font-semibold">Touchscreen &amp; ZoeBrew Mobile App</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-5 gap-3.5 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border-t-4 border-forest card-lift">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-forest/60">Peak Throughput</div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">120&ndash;150<span class="text-base font-sans font-medium text-forest/60">/hr</span></div>
+            <div class="text-[11px] text-[#526058] mt-1">5 parallel stations &middot; 15 s group sync</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border-t-4 border-cyanops card-lift">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-cyanops">Daily Autonomy</div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">350&ndash;400<span class="text-base font-sans font-medium text-forest/60"> cups</span></div>
+            <div class="text-[11px] text-[#526058] mt-1">Single 35&ndash;40 min daily refill visit</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border-t-4 border-matcha card-lift">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-matcha">Net Gross Margin</div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">75.9<span class="text-xl font-sans font-semibold text-matcha">%</span></div>
+            <div class="text-[11px] text-[#526058] mt-1">$6.54 net ASP &middot; $1.58 blended COGS</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border-t-4 border-copper card-lift">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-copper-dark">Scale EBITDA</div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">$119.6K<span class="text-sm font-sans font-medium text-forest/60">/yr</span></div>
+            <div class="text-[11px] text-[#526058] mt-1">38.9% margin @ 140 cups/day</div>
+          </div>
+          <div class="col-span-2 md:col-span-1 bg-white rounded-2xl p-4 sm:p-5 shadow-card border-t-4 border-hibiscus card-lift">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-hibiscus">Payback &amp; IRR</div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-forest mt-1">18.0<span class="text-base font-sans font-medium text-forest/60"> mo</span></div>
+            <div class="text-[11px] text-[#526058] mt-1">68.6% 5-yr IRR ($135,747 CapEx)</div>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-cream-deep grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div>
+            <div class="font-serif text-sm font-bold text-copper">01.</div>
+            <h3 class="font-serif text-base font-bold text-forest mt-1">Intelligent Digital Ordering</h3>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">Dual 22&quot; ADA touchscreens &amp; mobile QR App Clip unify ordering with FASTER Act allergen lockouts and PCI PTS v7.0.</p>
+          </div>
+          <div>
+            <div class="font-serif text-sm font-bold text-copper">02.</div>
+            <h3 class="font-serif text-base font-bold text-forest mt-1">Automated Beverage Prep</h3>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">Five dedicated stations craft espresso, matcha, boba, smoothies, and mocktails in parallel along an IP65/69K linear spine.</p>
+          </div>
+          <div>
+            <div class="font-serif text-sm font-bold text-copper">03.</div>
+            <h3 class="font-serif text-base font-bold text-forest mt-1">Real-Time Orchestration</h3>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">Backward-scheduled software brain splits receipts into synchronized tickets arriving within a 15-second median window.</p>
+          </div>
+          <div>
+            <div class="font-serif text-sm font-bold text-copper">04.</div>
+            <h3 class="font-serif text-base font-bold text-forest mt-1">Secure Thermal Pickup</h3>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">Jetson Orin NX 4-camera CV QA verifies every cup before loading 12 heated, chilled, or ambient smart locker cubbies.</p>
+          </div>
+          <div>
+            <div class="font-serif text-sm font-bold text-copper">05.</div>
+            <h3 class="font-serif text-base font-bold text-forest mt-1">Centralized Fleet NOC</h3>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">AWS IoT Greengrass v2 &amp; dual-5G telemetry monitor temperatures, gravimetric inventory, automated CIP, and health alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="py-16 lg:py-20 bg-white border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-copper font-semibold">Interactive Walk-Up Experience</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Simulate Parallel Order Orchestration</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            When a group orders disparate drinks together, naive FIFO prep ruins quality&mdash;a 22-second sparkling mocktail loses carbonation waiting for a 68-second smoothie. Build a multi-drink order below to see how ZoeBrew&rsquo;s central brain <strong>backward-schedules each station</strong>, enforces allergen hardware isolation, selects the correct closure lane, and routes finished cups to thermally zoned locker cubbies.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <div class="lg:col-span-5 bg-cream rounded-2xl border border-cream-deep p-5 shadow-card space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-lg font-bold text-forest">Build Group Order (Up to 5)</h3>
+              <span id="simOrderCount" class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-forest text-cream">3 / 5 drinks</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5" id="simDrinkButtons">
+              <button type="button" data-drink="espresso" class="sim-add-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-cream-deep hover:border-copper transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-copper-tint text-lg flex items-center justify-center">&#9749;</span>
+                  <div>
+                    <div class="text-sm font-bold text-forest">Oat / Dairy Specialty Latte</div>
+                    <div class="font-mono text-[10px] text-[#526058]">S1 &middot; 32 s &middot; Snap Lid &middot; 145&deg;F Heated Cubby</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-semibold bg-forest-tint text-forest px-2 py-1 rounded-md">+ Add</span>
+              </button>
+
+              <button type="button" data-drink="matcha" class="sim-add-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-cream-deep hover:border-matcha transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-matcha-tint text-lg flex items-center justify-center">&#127861;</span>
+                  <div>
+                    <div class="text-sm font-bold text-forest">Fresh-Milled Matcha Latte</div>
+                    <div class="font-mono text-[10px] text-[#526058]">S2 &middot; 30 s &middot; 80&deg;C PID &middot; 78.2% Net Margin</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-semibold bg-forest-tint text-forest px-2 py-1 rounded-md">+ Add</span>
+              </button>
+
+              <button type="button" data-drink="boba" class="sim-add-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-cream-deep hover:border-hibiscus transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-hibiscus-tint text-lg flex items-center justify-center">&#129483;</span>
+                  <div>
+                    <div class="text-sm font-bold text-forest">Brown-Sugar Boba Milk Tea</div>
+                    <div class="font-mono text-[10px] text-[#526058]">S3 &middot; 36 s &middot; 180&deg;C Film Seal &middot; 38&deg;F Chilled</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-semibold bg-forest-tint text-forest px-2 py-1 rounded-md">+ Add</span>
+              </button>
+
+              <button type="button" data-drink="smoothie" class="sim-add-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-cream-deep hover:border-amber-500 transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-amber-50 text-lg flex items-center justify-center">&#129380;</span>
+                  <div>
+                    <div class="text-sm font-bold text-forest">IQF Berry-Mango Smoothie</div>
+                    <div class="font-mono text-[10px] text-[#526058]">S4 &middot; 68 s &middot; 64 dBA Shroud &middot; $5.51 Profit</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-semibold bg-forest-tint text-forest px-2 py-1 rounded-md">+ Add</span>
+              </button>
+
+              <button type="button" data-drink="mocktail" class="sim-add-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-cream-deep hover:border-cyanops transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-lg bg-cyanops-tint text-lg flex items-center justify-center">&#127865;</span>
+                  <div>
+                    <div class="text-sm font-bold text-forest">Zero-Proof Botanical Spritz</div>
+                    <div class="font-mono text-[10px] text-[#526058]">S5 &middot; 22 s &middot; Vented Snap Lid &middot; 35&deg;F CO&#8322;</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-semibold bg-forest-tint text-forest px-2 py-1 rounded-md">+ Add</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-cream-deep">
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-cream-deep cursor-pointer text-xs font-medium text-forest">
+                <span>Dairy-Free Routing</span>
+                <input id="simDairyFree" type="checkbox" class="w-4 h-4 accent-matcha">
+              </label>
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-cream-deep cursor-pointer text-xs font-medium text-forest">
+                <span>Mobile QR Pre-Order</span>
+                <input id="simMobileQR" type="checkbox" checked class="w-4 h-4 accent-cyanops">
+              </label>
+            </div>
+
+            <div class="flex gap-2.5">
+              <button id="simRunBtn" type="button" class="flex-1 bg-forest hover:bg-forest-mid text-cream font-semibold text-sm py-3 rounded-xl shadow-sm transition">
+                &#9654; Run Backward-Scheduled Craft
+              </button>
+              <button id="simClearBtn" type="button" class="px-4 py-3 rounded-xl bg-white border border-cream-deep text-xs font-semibold text-[#526058] hover:text-forest transition">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#062E22] text-cream rounded-2xl p-5 sm:p-6 shadow-elevated border border-copper/40 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-copper-bright">Orchestration Engine &middot; Live Gantt Schedule</div>
+                <div id="simStatusTitle" class="font-serif text-xl font-bold text-cream mt-0.5">Synchronized Parallel Queue Ready</div>
+              </div>
+              <div class="flex items-center gap-4 text-right font-mono">
+                <div>
+                  <div class="text-[9px] text-cream/60 uppercase">Total Wait</div>
+                  <div id="simTotalTime" class="text-lg font-bold text-matcha-bright">76 s</div>
+                </div>
+                <div>
+                  <div class="text-[9px] text-cream/60 uppercase">Order Value</div>
+                  <div id="simTotalPrice" class="text-lg font-bold text-copper-bright">$20.63</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="simAllergenBanner" class="hidden rounded-xl bg-matcha/20 border border-matcha-bright/50 px-3.5 py-2 text-xs text-matcha-bright font-medium">
+              &#10003; FASTER Act Dairy-Free Lock Active: Routing exclusively through hardware-isolated vegan lines (Franke IndividualMilk&trade;) + 12 s high-pressure spindle rinse on shared smoothie bays.
+            </div>
+
+            <div id="simTimelineArea" class="space-y-3 min-h-[210px]"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-white/15">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono text-[9px] text-cream/60 uppercase">Finish Window</div>
+                <div id="simSyncWindow" class="font-mono text-sm font-bold text-cream mt-0.5">&le; 15 s spread</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono text-[9px] text-cream/60 uppercase">Ordering Overhead</div>
+                <div id="simLatencyNote" class="font-mono text-sm font-bold text-cyanops-bright mt-0.5">0 s (QR Pre-Order)</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono text-[9px] text-cream/60 uppercase">QA Inspection</div>
+                <div class="font-mono text-sm font-bold text-matcha-bright mt-0.5">4-Cam &lt;100 ms</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="font-mono text-[9px] text-cream/60 uppercase">Locker Routing</div>
+                <div id="simLockerSummary" class="font-mono text-sm font-bold text-copper-bright mt-0.5">1 Hot &middot; 2 Cold</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-cream/65 leading-relaxed">
+              Every puck embeds an RFID tag bound to the receipt UUID. Finishing splits across an <strong>automatic 180&deg;C heat-film sealer</strong> (boba &amp; shaken iced teas, 6.5 s) and a <strong>servo snap-lidder</strong> (hot drinks, smoothies, and carbonated mocktails, 8.0 s) so CO&#8322; never ruptures a sealed membrane.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="landscape" class="py-16 lg:py-20 bg-cream border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-cyanops font-semibold">Global Benchmark &amp; Mechanical Topology</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Why Parallel Fluid Engineering Beats Exposed 6-Axis Arms</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            Benchmarking thirteen commercial automated beverage platforms across specialty coffee, boba, smoothies, and mixology exposes a stark divide: single-arm cobots create a serial speed ceiling and demand high CapEx per cup, whereas parallel fluid manifolds in captive 24/7 corridors dominate uptime and economics.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-forest">Throughput vs. Estimated Unit CapEx ($K)</h3>
+                <p class="text-xs text-[#526058] mt-0.5">Published / comparable-class platforms with numeric throughput &amp; pricing. Bubble size reflects relative throughput efficiency.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-[10px] font-mono">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-forest"></span>ZoeBrew</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-matcha"></span>Active/Comparable</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-copper"></span>Event/Niche</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-hibiscus"></span>Pivoted/Legacy</span>
+              </div>
+            </div>
+            <div class="chart-container-tall flex-1">
+              <canvas id="landscapeChart"></canvas>
+            </div>
+            <p class="text-[11px] text-[#526058] mt-3 pt-2.5 border-t border-cream-deep/80">
+              <strong>Key Takeaway:</strong> ZoeBrew&rsquo;s scale Flagship ($135.7K, 120&ndash;150 drinks/hr) and Core-3 ($109.4K) occupy the high-throughput, mid-CapEx quadrant&mdash;more than <strong>2&times; faster</strong> than dual-arm Richtech ADAM (60/hr at $180K) and <strong>3&times; faster</strong> than legacy single-arm Blendid (45 blends/hr).
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+            <h3 class="font-serif text-lg font-bold text-forest">Breaking the Hidden Ice Bottleneck</h3>
+            <p class="text-xs text-[#526058] mt-0.5 mb-3">2-hour afternoon iced-rush ceiling (68% iced/blended mix, ~0.35 lb ice/drink). A standard 425 lb/d unit stalls before reaching kiosk peak.</p>
+            <div class="chart-container flex-1">
+              <canvas id="iceBottleneckChart"></canvas>
+            </div>
+            <div class="mt-3 p-3.5 rounded-xl bg-cyanops-tint/70 border border-cyanops/20 text-xs text-forest leading-relaxed">
+              <strong>Critical Upgrade:</strong> Moving from a 425 lb/day maker (25 lb bin &rarr; <strong>102 drinks/hr sustained</strong>) to a <strong>Follett Horizon Elite 580 lb/day + ID50X 50 lb metered bin</strong> doubles the 2-hour rush ceiling to <strong>206 drinks/hr</strong>&mdash;safely clearing ZoeBrew&rsquo;s 150/hr peak.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-forest">The Five Parallel Beverage Stations</h3>
+              <p class="text-xs text-[#526058] mt-0.5">Mounted along a narrow 350 mm IP65/69K stainless linear magnetic puck spine (0.01&ndash;0.075 mm repeatability; asynchronous overtaking).</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="stationTabs">
+              <button type="button" data-station="s1" class="tab-btn active text-xs font-medium px-3 py-1.5 rounded-full border border-cream-deep transition">S1 Espresso</button>
+              <button type="button" data-station="s2" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-full border border-cream-deep text-forest hover:bg-cream transition">S2 Matcha</button>
+              <button type="button" data-station="s3" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-full border border-cream-deep text-forest hover:bg-cream transition">S3 Boba &amp; Seal</button>
+              <button type="button" data-station="s4" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-full border border-cream-deep text-forest hover:bg-cream transition">S4 Smoothie</button>
+              <button type="button" data-station="s5" class="tab-btn text-xs font-medium px-3 py-1.5 rounded-full border border-cream-deep text-forest hover:bg-cream transition">S5 Mocktail</button>
+            </div>
+          </div>
+          <div id="stationDetailPanel" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-forest">13-Platform Competitive Benchmark Matrix</h3>
+              <p class="text-xs text-[#526058] mt-0.5">Empirical performance, CapEx, and strategic lessons spanning coffee, tea/boba, smoothie, and mixology fleets.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="compFilterBtns">
+              <button type="button" data-filter="all" class="tab-btn active text-[11px] font-medium px-3 py-1 rounded-full border border-cream-deep transition">All (13)</button>
+              <button type="button" data-filter="coffee" class="tab-btn text-[11px] font-medium px-3 py-1 rounded-full border border-cream-deep text-forest transition">Coffee &amp; Matcha</button>
+              <button type="button" data-filter="cold" class="tab-btn text-[11px] font-medium px-3 py-1 rounded-full border border-cream-deep text-forest transition">Tea, Boba &amp; Cold</button>
+              <button type="button" data-filter="smoothie" class="tab-btn text-[11px] font-medium px-3 py-1 rounded-full border border-cream-deep text-forest transition">Smoothies</button>
+              <button type="button" data-filter="mixology" class="tab-btn text-[11px] font-medium px-3 py-1 rounded-full border border-cream-deep text-forest transition">Mixology</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-forest/15 text-[10px] font-mono uppercase tracking-wider text-forest/70">
+                  <th class="py-2.5 pr-3">Platform</th>
+                  <th class="py-2.5 pr-3">Topology</th>
+                  <th class="py-2.5 pr-3">Throughput / Autonomy</th>
+                  <th class="py-2.5 pr-3">Published / Est. CapEx</th>
+                  <th class="py-2.5">Status &amp; Key Lesson</th>
+                </tr>
+              </thead>
+              <tbody id="compTableBody" class="divide-y divide-cream-deep/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-cream-deep shadow-card">
+            <div class="font-mono text-[10px] uppercase text-hibiscus font-semibold">Rejected &middot; Serial Arm</div>
+            <h4 class="font-serif text-base font-bold text-forest mt-1">6-Axis Articulated Cobot</h4>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">1 cup at a time on curved 8&ndash;15 s paths; 0.05&ndash;0.1 mm repeatability; deep guarded envelope; $37.2K+ bare cobot (UR5e). Reserve only for latte-art theater.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-cream-deep shadow-card">
+            <div class="font-mono text-[10px] uppercase text-copper-dark font-semibold">Rejected &middot; Lock-Step</div>
+            <h4 class="font-serif text-base font-bold text-forest mt-1">Rotary Index Carousel</h4>
+            <p class="text-xs text-[#526058] mt-1.5 leading-relaxed">Synchronous bottleneck: a 68 s smoothie blocks every 22 s mocktail behind it. Circular geometry wastes shallow pavilion corners; exposed central bearing.</p>
+          </div>
+          <div class="bg-forest text-cream rounded-2xl p-5 border border-copper/50 shadow-elevated">
+            <div class="font-mono text-[10px] uppercase text-matcha-bright font-semibold">Selected &middot; Asynchronous Spine</div>
+            <h4 class="font-serif text-base font-bold text-cream mt-1">Hygienic Linear Magnetic Puck Spine</h4>
+            <p class="text-xs text-cream/80 mt-1.5 leading-relaxed">6&ndash;8 RFID movers @ 1.5 m/s overtake slow bays independently. IP65/69K washdown, 0.01&ndash;0.075 mm repeatability, ~40% smaller footprint, $12,580 scale BOM.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="queueing" class="py-16 lg:py-20 bg-white border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-matcha font-semibold">Digital Platform &amp; Edge AI</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Queueing Dynamics, Computer-Vision QA &amp; Smart Lockers</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            Discrete-event Poisson simulation (1.30 drinks/order average) pinpoints ZoeBrew&rsquo;s exact operating envelope before saturation strikes. Paired with edge vision inspection on NVIDIA Jetson Orin NX and offline-resilient AWS IoT Greengrass v2 telemetry, the pavilion protects beverage quality even if cellular links drop mid-rush.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-7 bg-cream rounded-2xl p-5 sm:p-6 border border-cream-deep shadow-card flex flex-col">
+            <h3 class="font-serif text-lg font-bold text-forest">Peak Queueing Latency: Finding the Saturation Knee</h3>
+            <p class="text-xs text-[#526058] mt-0.5 mb-3">Wait time (seconds) across Poisson arrival bands (75% single, 20% 2-drink, 5% 3-drink orders). Above 150 drinks/hr, utilization exceeds 70%.</p>
+            <div class="chart-container flex-1">
+              <canvas id="queueChart"></canvas>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-2.5 text-center font-mono text-[11px]">
+              <div class="bg-white rounded-xl p-2.5 border border-cream-deep">
+                <div class="text-matcha font-bold">120 /hr</div>
+                <div class="text-[#526058] text-[10px]">88.6 s med &middot; Optimal</div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-copper/40">
+                <div class="text-copper-dark font-bold">150 /hr</div>
+                <div class="text-[#526058] text-[10px]">58.0% Esp / 58.1% Fin</div>
+              </div>
+              <div class="bg-hibiscus-tint rounded-xl p-2.5 border border-hibiscus/30">
+                <div class="text-hibiscus font-bold">180 /hr</div>
+                <div class="text-hibiscus/80 text-[10px]">&gt;70% Util &middot; Add Head</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-forest text-cream rounded-2xl p-5 shadow-elevated border border-copper/40 flex-1">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-copper-bright">Edge Vision Archway &middot; 157 TOPS</div>
+              <h3 class="font-serif text-lg font-bold mt-1">NVIDIA Jetson Orin NX 16 GB</h3>
+              <p class="text-xs text-cream/80 mt-1.5 leading-relaxed">4 enclosed GigE/USB3 industrial cameras inspect every cup in &lt;100 ms before locker transfer. Defective drinks divert automatically to a reject chute and trigger a silent remake ticket.</p>
+              <div class="grid grid-cols-2 gap-2 mt-4 text-[11px]">
+                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                  <div class="font-mono text-copper-bright font-semibold">01. Meniscus</div>
+                  <div class="text-cream/75 text-[10px] mt-0.5">Fill height &amp; microfoam depth</div>
+                </div>
+                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                  <div class="font-mono text-matcha-bright font-semibold">02. 360&deg; Closure</div>
+                  <div class="text-cream/75 text-[10px] mt-0.5">Film-seal flatness / snap-lid seat</div>
+                </div>
+                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                  <div class="font-mono text-cyanops-bright font-semibold">03. Spill Check</div>
+                  <div class="text-cream/75 text-[10px] mt-0.5">Exterior drip &amp; rim cleanliness</div>
+                </div>
+                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                  <div class="font-mono text-hibiscus font-semibold">04. Identity</div>
+                  <div class="text-cream/75 text-[10px] mt-0.5">Optical QR &harr; puck RFID match</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-cream rounded-2xl p-5 border border-cream-deep shadow-card">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cyanops font-semibold">Dual-Layer Edge Stack</span>
+                <span class="font-mono text-[10px] text-matcha bg-matcha-tint px-2 py-0.5 rounded-full">Offline Autonomous</span>
+              </div>
+              <div class="space-y-2 mt-3 text-xs">
+                <div class="p-2.5 rounded-xl bg-white border border-cream-deep flex items-center justify-between">
+                  <span class="font-semibold text-forest">Cloud NOC &amp; Fleet CMMS</span>
+                  <span class="font-mono text-[10px] text-[#526058]">48&ndash;72 hr predictive alerts</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-cyanops-tint/70 border border-cyanops/25 flex items-center justify-between">
+                  <span class="font-semibold text-forest">Layer 2: Greengrass v2 + EMQX</span>
+                  <span class="font-mono text-[10px] text-cyanops">Dual-SIM 5G &middot; Cached MQTT</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-forest-tint border border-forest/20 flex items-center justify-between">
+                  <span class="font-semibold text-forest">Layer 1: DIN-Rail Safety PLC</span>
+                  <span class="font-mono text-[10px] text-forest">FDA lock relays &middot; 1,500 VA UPS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-2xl p-5 sm:p-6 border border-cream-deep">
+          <h3 class="font-serif text-lg font-bold text-forest mb-4">Thermally Zoned Smart Locker Wall (Little&rsquo;s Law Surge Sizing)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-white rounded-xl p-4 border-l-4 border-hibiscus shadow-sm">
+              <div class="font-mono text-[10px] uppercase text-hibiscus font-semibold">4 Heated Cubbies</div>
+              <div class="font-serif text-2xl font-bold text-forest mt-1">145&deg;F <span class="text-xs font-mono font-normal text-[#526058]">/ 63&deg;C</span></div>
+              <p class="text-[11px] text-[#526058] mt-1">Safely above 135&deg;F FDA hot-holding floor for espresso &amp; hot matcha.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-l-4 border-cyanops shadow-sm">
+              <div class="font-mono text-[10px] uppercase text-cyanops font-semibold">4 Chilled Cubbies</div>
+              <div class="font-serif text-2xl font-bold text-forest mt-1">38&ndash;40&deg;F <span class="text-xs font-mono font-normal text-[#526058]">/ 3.3&ndash;4.4&deg;C</span></div>
+              <p class="text-[11px] text-[#526058] mt-1">Below 41&deg;F TCS ceiling; auto-lockout after 20 min smoothie / 45 min dairy dwell.</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-l-4 border-copper shadow-sm">
+              <div class="font-mono text-[10px] uppercase text-copper-dark font-semibold">4 Ambient / Dual</div>
+              <div class="font-serif text-2xl font-bold text-forest mt-1">&lt;10 s <span class="text-xs font-mono font-normal text-[#526058]">pickup</span></div>
+              <p class="text-[11px] text-[#526058] mt-1">QR / 4-digit PIN solenoid access, reed sensors, item-presence cams, 5000K LEDs.</p>
+            </div>
+            <div class="bg-forest text-cream rounded-xl p-4 shadow-sm">
+              <div class="font-mono text-[10px] uppercase text-copper-bright font-semibold">Airport Surge Expand</div>
+              <div class="font-serif text-2xl font-bold text-cream mt-1">12 &rarr; 16 <span class="text-xs font-mono font-normal text-cream/65">cubbies</span></div>
+              <p class="text-[11px] text-cream/75 mt-1">12 covers 99th-pct up to 150/hr @ 2.5 min dwell; +4 satellite bay handles 4.0 min dwell.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" class="py-16 lg:py-20 bg-cream border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-hibiscus font-semibold">Food Safety, Sanitation &amp; 2027 Compliance</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Zero-Disassembly Hygiene &amp; Day-One Regulatory Lock</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            Dispensing fresh dairy, fruit purees, hydrated boba, and live kombucha unattended triggers strict health-code scrutiny. ZoeBrew engineers closed-loop aseptic sanitation, prohibits free gaseous ozone (0.1 ppm OSHA PEL) in favor of <strong>275 nm solid-state UV-C LED</strong>, and designs directly for 2027 UL 751 Ed. 9, PCI DSS v4.0.1, and California HSC &sect; 114145(c) compliance.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-forest">Automated Overnight 5-Stage CIP &amp; Thermal SIP (2:00&ndash;3:00 AM)</h3>
+              <p class="text-xs text-[#526058]">Plus 4&ndash;12 s per-drink 80&ndash;85&deg;C inter-cycle rinses. Zero dead legs; logged automatically for 30-day health audits.</p>
+            </div>
+            <span class="font-mono text-[10px] font-semibold text-cyanops bg-cyanops-tint px-3 py-1 rounded-full">275 nm UV-C LED &middot; &gt;30 mJ/cm&sup2; &middot; 4&ndash;5 Log Kill</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+            <div class="relative rounded-xl bg-cream p-4 border border-cream-deep">
+              <div class="font-mono text-[10px] text-cyanops font-bold">STAGE 01</div>
+              <div class="font-serif text-sm font-bold text-forest mt-1">Warm Pre-Rinse</div>
+              <div class="font-mono text-[10px] text-[#526058] mt-1">40&ndash;50&deg;C &middot; 5&ndash;10 min</div>
+              <p class="text-[11px] text-[#526058] mt-1.5">&ge;1.5 m/s turbulent flow (Re &gt; 4,000) flushes loose sugars &amp; milk residue.</p>
+            </div>
+            <div class="relative rounded-xl bg-cream p-4 border border-cream-deep">
+              <div class="font-mono text-[10px] text-copper-dark font-bold">STAGE 02</div>
+              <div class="font-serif text-sm font-bold text-forest mt-1">Alkaline Wash</div>
+              <div class="font-mono text-[10px] text-[#526058] mt-1">Conductivity Verified</div>
+              <p class="text-[11px] text-[#526058] mt-1.5">Saponifies dairy fats &amp; breaks down oat/milk proteins across circuits.</p>
+            </div>
+            <div class="relative rounded-xl bg-cream p-4 border border-cream-deep">
+              <div class="font-mono text-[10px] text-matcha font-bold">STAGE 03</div>
+              <div class="font-serif text-sm font-bold text-forest mt-1">Neutral Rinse</div>
+              <div class="font-mono text-[10px] text-[#526058] mt-1">pH 7.0&ndash;8.0 Gate</div>
+              <p class="text-[11px] text-[#526058] mt-1.5">Prevents alkali weakening NaOCl &amp; separates acid from chlorine.</p>
+            </div>
+            <div class="relative rounded-xl bg-cream p-4 border border-cream-deep">
+              <div class="font-mono text-[10px] text-hibiscus font-bold">STAGE 04</div>
+              <div class="font-serif text-sm font-bold text-forest mt-1">Acid Descale</div>
+              <div class="font-mono text-[10px] text-[#526058] mt-1">Scheduled Interval</div>
+              <p class="text-[11px] text-[#526058] mt-1.5">Strips milkstone &amp; calcium carbonate scale from nozzles and boilers.</p>
+            </div>
+            <div class="relative rounded-xl bg-forest text-cream p-4 border border-copper/50">
+              <div class="font-mono text-[10px] text-copper-bright font-bold">STAGE 05</div>
+              <div class="font-serif text-sm font-bold text-cream mt-1">Sanitize &amp; SIP</div>
+              <div class="font-mono text-[10px] text-matcha-bright mt-1">85&ndash;121&deg;C + Air Dry</div>
+              <p class="text-[11px] text-cream/80 mt-1.5">50&ndash;200 ppm NaOCl (ORP 650&ndash;700 mV) + thermal SIP &amp; filtered-air dry.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+            <h3 class="font-serif text-lg font-bold text-forest">Acoustic Engineering Profile (dBA)</h3>
+            <p class="text-xs text-[#526058] mt-0.5 mb-3">Double-walled shrouds &amp; STC 41&ndash;48 glass keep ZoeBrew conversation-quiet inside hospital &amp; office lobbies.</p>
+            <div class="chart-container flex-1">
+              <canvas id="acousticChart"></canvas>
+            </div>
+            <p class="text-[11px] text-[#526058] mt-3 pt-2.5 border-t border-cream-deep/80">
+              <strong>Key Takeaway:</strong> At ~64 dBA (Vitamix Quiet One class), the shrouded smoothie bay sounds roughly <strong>4&times; quieter</strong> to human ears than a typical 90 dBA unshrouded commercial blender.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="font-serif text-lg font-bold text-forest">2027 Certification &amp; Code Matrix</h3>
+              <div class="flex flex-wrap gap-1.5" id="regFilterBtns">
+                <button type="button" data-reg="all" class="tab-btn active text-[10px] font-medium px-2.5 py-1 rounded-full border border-cream-deep transition">All (9)</button>
+                <button type="button" data-reg="food" class="tab-btn text-[10px] font-medium px-2.5 py-1 rounded-full border border-cream-deep text-forest transition">Food &amp; Plumbing</button>
+                <button type="button" data-reg="elec" class="tab-btn text-[10px] font-medium px-2.5 py-1 rounded-full border border-cream-deep text-forest transition">Electrical &amp; Gas</button>
+                <button type="button" data-reg="pay" class="tab-btn text-[10px] font-medium px-2.5 py-1 rounded-full border border-cream-deep text-forest transition">PCI &amp; ADA</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="sticky top-0 bg-white">
+                  <tr class="border-b-2 border-forest/15 text-[10px] font-mono uppercase tracking-wider text-forest/70">
+                    <th class="py-2 pr-3">Standard</th>
+                    <th class="py-2 pr-3">2027 Status / Limit</th>
+                    <th class="py-2">ZoeBrew Design Implementation</th>
+                  </tr>
+                </thead>
+                <tbody id="regTableBody" class="divide-y divide-cream-deep/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pavilion" class="py-16 lg:py-20 bg-white border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-copper font-semibold">Industrial Design, MEP &amp; Cold-Chain</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Four-Zone Pavilion Anatomy &amp; Daily Autonomy</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            Warm fluted aluminum slats (ASTM E84 Class A non-combustible), dew-point-modulated heated VIG glass (71%&ndash;84% lower heat transfer), and strict thermal bulkheads pack 140&deg;C boilers, -18&deg;C freezers, 35&deg;F kegs, and compute safely inside <strong>60 sq ft</strong>. Click any zone below to inspect its internal systems.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 bg-cream rounded-2xl p-5 sm:p-6 border border-cream-deep shadow-card space-y-3">
+            <div class="flex items-center justify-between text-[11px] font-mono text-forest/70 mb-1">
+              <span>INTERACTIVE ELEVATION BLUEPRINT (3.40 m W &times; 2.35 m H)</span>
+              <span>Click zone to inspect</span>
+            </div>
+
+            <div data-zone="zoneA" class="zone-box active rounded-xl bg-forest text-cream p-4 border-2 border-copper/40">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] text-copper-bright uppercase font-semibold">Zone A &middot; Overhead Acoustic Exhaust Plenum</span>
+                <span class="font-mono text-[10px] bg-white/10 px-2 py-0.5 rounded">954&ndash;1,272 CFM</span>
+              </div>
+              <p class="text-xs text-cream/80 mt-1">Variable-speed EC fans pull boiler &amp; condenser heat through acoustic labyrinth baffles above digital menu boards.</p>
+            </div>
+
+            <div data-zone="zoneB" class="zone-box rounded-xl bg-cyanops-tint p-4 border-2 border-cyanops/40">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] text-cyanops uppercase font-semibold">Zone B &middot; Sterile Mid-Level Craft Bay</span>
+                <span class="font-mono text-[10px] bg-white px-2 py-0.5 rounded text-forest">STC 41&ndash;48 Heated VIG</span>
+              </div>
+              <p class="text-xs text-[#31453D] mt-1">5 parallel stations, 64 dBA dual smoothie shrouds, IP65/69K linear puck spine &amp; sloped 304 stainless drain pan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div data-zone="zoneC" class="zone-box rounded-xl bg-matcha-tint p-4 border-2 border-matcha/40">
+                <div class="font-mono text-[10px] text-matcha uppercase font-semibold">Zone C &middot; Cold-Chain &amp; Gas</div>
+                <div class="font-serif text-sm font-bold text-forest mt-1">Thermal Bulkhead Isolated</div>
+                <p class="text-[11px] text-[#31453D] mt-1">&le;150 g R-290 circuits, 35&deg;F kegs, -18&deg;C IQF/boba, 12&Prime; NDIR CO&#8322; sensor.</p>
+              </div>
+              <div data-zone="zoneD" class="zone-box rounded-xl bg-copper-tint p-4 border-2 border-copper/40">
+                <div class="font-mono text-[10px] text-copper-dark uppercase font-semibold">Zone D &middot; Dry Compute &amp; Wet MEP</div>
+                <div class="font-serif text-sm font-bold text-forest mt-1">Split IP-Sealed Utility Bay</div>
+                <p class="text-[11px] text-[#31453D] mt-1">Upper: PLC/Jetson/5G/UPS. Lower: ASSE 1022, RO, UV-C LED, CIP, 180&deg;F lift pump.</p>
+              </div>
+            </div>
+
+            <div id="zoneDetailCard" class="mt-2 rounded-xl bg-white p-4 border border-cream-deep shadow-sm text-xs leading-relaxed text-[#31453D]"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-cream rounded-2xl p-5 sm:p-6 border border-cream-deep shadow-card flex flex-col">
+            <h3 class="font-serif text-lg font-bold text-forest">Daily Autonomy per Replenishment Visit</h3>
+            <p class="text-xs text-[#526058] mt-0.5 mb-3">Total mixed drinks supported per loaded ingredient/packaging bank. Cups establish the 380&ndash;400 drink binding daily limit.</p>
+            <div class="chart-container flex-1">
+              <canvas id="autonomyChart"></canvas>
+            </div>
+            <p class="text-[11px] text-[#526058] mt-3 pt-2.5 border-t border-cream-deep/80">
+              <strong>Standardized Packaging:</strong> Barcode-scanned 10 L milk BiBs (&gt;99% evacuation), frozen sous-vide E1422/E1442 boba (<strong>1,080-day</strong> shelf life), and N&#8322;-flushed matcha pouches enable <strong>35&ndash;40 minute</strong> daily replenishment visits.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div class="bg-cream rounded-xl p-4 border border-cream-deep">
+            <div class="font-mono text-[10px] text-copper-dark uppercase">Electrical Feed</div>
+            <div class="font-serif text-xl font-bold text-forest mt-1">50 A &middot; 208 V</div>
+            <div class="text-[11px] text-[#526058] mt-1">3-Ph (80 A 1-Ph fallback); PLC caps 11.20 kW peak vs 18.5 kW nameplate</div>
+          </div>
+          <div class="bg-cream rounded-xl p-4 border border-cream-deep">
+            <div class="font-mono text-[10px] text-copper-dark uppercase">Daily Energy</div>
+            <div class="font-serif text-xl font-bold text-forest mt-1">133.7 kWh</div>
+            <div class="text-[11px] text-[#526058] mt-1">$24.07/day ($722/mo) @ $0.18/kWh; 6 h overnight sleep @ 1.35 kW</div>
+          </div>
+          <div class="bg-cream rounded-xl p-4 border border-cream-deep">
+            <div class="font-mono text-[10px] text-hibiscus uppercase">Heat Rejection</div>
+            <div class="font-serif text-xl font-bold text-forest mt-1">20,600 BTU/h</div>
+            <div class="text-[11px] text-[#526058] mt-1">1.72 tons peak (1.06 avg); Q = 1.08 &times; CFM &times; &Delta;T overhead exhaust</div>
+          </div>
+          <div class="bg-cream rounded-xl p-4 border border-cream-deep">
+            <div class="font-mono text-[10px] text-cyanops uppercase">Water &amp; SCA Spec</div>
+            <div class="font-serif text-xl font-bold text-forest mt-1">36.8&ndash;65 gal/d</div>
+            <div class="text-[11px] text-[#526058] mt-1">150 mg/L TDS, 68 mg/L hardness, pH 7.0 + 275 nm UV-C LED</div>
+          </div>
+          <div class="col-span-2 lg:col-span-1 bg-cream rounded-xl p-4 border border-cream-deep">
+            <div class="font-mono text-[10px] text-matcha uppercase">Operating Weight</div>
+            <div class="font-serif text-xl font-bold text-forest mt-1">~1,350 kg</div>
+            <div class="text-[11px] text-[#526058] mt-1">~49 lb/sq ft wet load; fits standard 100 psf commercial slabs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="economics" class="py-16 lg:py-20 bg-cream border-b border-cream-deep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-matcha font-semibold">Investment &amp; Unit Economics</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Hardware BOM, Route Density &amp; Fully-Loaded P&amp;L</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            Grounded in 2027 U.S. commodity and component costs, ZoeBrew models 98% uptime, 5% promo drag, 2% remakes, 15% venue rev-share, burdened W-2 field technicians, 6% spare parts reserve, $450/mo central NOC, and a 75% Year-1 demand ramp. Toggle configurations and daily volume below to stress-test cash flow live.
+          </p>
+        </div>
+
+        <div class="bg-forest text-cream rounded-3xl p-5 sm:p-7 shadow-pavilion border border-copper/40 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+            <div class="lg:col-span-4 space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-copper-bright">Configuration</div>
+              <div class="flex flex-wrap gap-1.5" id="econConfigBtns">
+                <button type="button" data-cfg="scale5" class="econ-cfg active bg-copper-bright text-forest font-bold text-xs px-3 py-2 rounded-xl transition">Flagship Scale</button>
+                <button type="button" data-cfg="core3" class="econ-cfg bg-white/10 hover:bg-white/20 text-cream font-medium text-xs px-3 py-2 rounded-xl transition">Core-3 Scale</button>
+                <button type="button" data-cfg="pilot5" class="econ-cfg bg-white/10 hover:bg-white/20 text-cream font-medium text-xs px-3 py-2 rounded-xl transition">Flagship Pilot</button>
+              </div>
+            </div>
+            <div class="lg:col-span-4 space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-copper-bright">Metro Route Density (Tech : Kiosk)</div>
+              <div class="flex flex-wrap gap-1.5" id="econRouteBtns">
+                <button type="button" data-route="3" class="econ-route bg-white/10 hover:bg-white/20 text-cream font-medium text-xs px-3 py-2 rounded-xl transition">1 : 3 Sparse</button>
+                <button type="button" data-route="6" class="econ-route active bg-matcha-bright text-forest font-bold text-xs px-3 py-2 rounded-xl transition">1 : 6 Target</button>
+                <button type="button" data-route="9" class="econ-route bg-white/10 hover:bg-white/20 text-cream font-medium text-xs px-3 py-2 rounded-xl transition">1 : 9 Dense</button>
+              </div>
+            </div>
+            <div class="lg:col-span-4 space-y-2">
+              <div class="flex justify-between items-center font-mono text-[10px] uppercase tracking-widest">
+                <span class="text-copper-bright">Daily Volume</span>
+                <span id="econCupsReadout" class="text-cream font-bold text-sm">140 cups / day</span>
+              </div>
+              <input id="econCupsSlider" type="range" min="40" max="220" step="2" value="140" class="zb-range">
+              <div class="flex justify-between font-mono text-[9px] text-cream/55">
+                <span>40 /d</span><span>Break-even ~44</span><span>140 Base</span><span>220 Airport</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-white/15">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <div class="font-mono text-[9px] text-cream/60 uppercase">Deployed CapEx</div>
+              <div id="kpiCapex" class="font-serif text-xl font-bold text-cream mt-1">$135,747</div>
+              <div id="kpiBomSub" class="font-mono text-[9px] text-cream/55 mt-0.5">HW: $122,247</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <div class="font-mono text-[9px] text-cream/60 uppercase">Annual Net Rev</div>
+              <div id="kpiRev" class="font-serif text-xl font-bold text-cream mt-1">$307,770</div>
+              <div id="kpiAspSub" class="font-mono text-[9px] text-cream/55 mt-0.5">ASP $6.54 &middot; 350 d</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <div class="font-mono text-[9px] text-cream/60 uppercase">Annual EBITDA</div>
+              <div id="kpiEbitda" class="font-serif text-xl font-bold text-matcha-bright mt-1">$119,569</div>
+              <div id="kpiMarginSub" class="font-mono text-[9px] text-matcha-bright/80 mt-0.5">38.9% margin</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <div class="font-mono text-[9px] text-cream/60 uppercase">Break-Even</div>
+              <div id="kpiBreakeven" class="font-serif text-xl font-bold text-copper-bright mt-1">43.7 /d</div>
+              <div id="kpiOpsSub" class="font-mono text-[9px] text-cream/55 mt-0.5">Field: $25,754/yr</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <div class="font-mono text-[9px] text-cream/60 uppercase">Payback (75% Yr1)</div>
+              <div id="kpiPayback" class="font-serif text-xl font-bold text-cyanops-bright mt-1">18.0 mo</div>
+              <div id="kpiIrrSub" class="font-mono text-[9px] text-cream/55 mt-0.5">5-Yr IRR: 68.6%</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <div class="font-mono text-[9px] text-cream/60 uppercase">60-Mo Lease FCF</div>
+              <div id="kpiLeaseFcf" class="font-serif text-xl font-bold text-matcha-bright mt-1">+$6,979/mo</div>
+              <div id="kpiLeaseSub" class="font-mono text-[9px] text-cream/55 mt-0.5">Pmt $2,985 @ 11.5%</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-cream/70 pt-1">
+            <span>IRS Section 179 (21% Fed Corp. Rate Est.): <strong id="kpiSec179" class="text-copper-bright">$25,672 tax shield</strong> (advisor confirmation required)</span>
+            <span class="text-hibiscus/90">&#9888; Cautionary Note: Blendid FY25 SEC filing &mdash; $467K rev vs $2.61M op. loss (exited equity-heavy RaaS)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+            <h3 class="font-serif text-lg font-bold text-forest">Itemized Factory Hardware BOM (13 Subsystems)</h3>
+            <p class="text-xs text-[#526058] mt-0.5 mb-3">Pilot (1&ndash;5 units: $171,000) vs. Scale (50+ units: $122,247, <strong>&minus;28.5%</strong>) vs. Modular Core-3 ($98,897). Excludes site prep (+$10.5K&ndash;$13.5K).</p>
+            <div class="chart-container-tall flex-1">
+              <canvas id="bomChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+              <h3 class="font-serif text-lg font-bold text-forest">Modeled Menu Mix &amp; Net Margins</h3>
+              <p class="text-xs text-[#526058] mt-0.5 mb-3">Multi-daypart diversification avoids single-category morning or winter idle ceilings.</p>
+              <div class="chart-container max-w-sm mx-auto" style="height: 230px;">
+                <canvas id="mixDonutChart"></canvas>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center mt-3 font-mono text-[10px]">
+                <div class="p-2 rounded-lg bg-matcha-tint text-matcha"><strong>78.2%</strong><br>Matcha</div>
+                <div class="p-2 rounded-lg bg-cyanops-tint text-cyanops"><strong>77.4%</strong><br>Mocktail</div>
+                <div class="p-2 rounded-lg bg-cream text-forest"><strong>$5.51/cup</strong><br>Smoothie GP</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-cream-deep flex flex-col">
+              <h3 class="font-serif text-base font-bold text-forest">Route Density Impact @ 140 Cups/Day</h3>
+              <div class="chart-container" style="height: 170px;">
+                <canvas id="routeChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+            <h3 class="font-serif text-lg font-bold text-forest">Venue Archetype Comparison (Flagship Scale)</h3>
+            <p class="text-xs text-[#526058] mt-0.5 mb-3">Annual fully-loaded EBITDA ($K) and 5-year IRR (%) incorporating venue rev-share/MAG, airside buildout premiums, and operating calendar days.</p>
+            <div class="chart-container-tall flex-1">
+              <canvas id="venueChart"></canvas>
+            </div>
+            <p class="text-[11px] text-[#526058] mt-3 pt-2.5 border-t border-cream-deep/80">
+              <strong>Best Risk-Adjusted Launch Venue:</strong> <strong>24/7 Major Hospitals</strong> (365 days, 12% rev-share, 14.1 mo payback, 95.1% IRR) avoid airport MAG ratchets and airside badging delays while maintaining round-the-clock demand.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-cream-deep flex flex-col">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-forest">3D WebGL EBITDA Landscape</h3>
+                <p class="text-xs text-[#526058] mt-0.5">Drag to orbit: Daily Cups (40&ndash;220) &times; Route Density (1:3&ndash;1:9) &rarr; Steady-State EBITDA ($K).</p>
+              </div>
+              <div class="flex gap-1">
+                <button type="button" data-cam="iso" class="cam-btn text-[10px] font-mono px-2 py-1 rounded bg-forest text-cream">Iso</button>
+                <button type="button" data-cam="top" class="cam-btn text-[10px] font-mono px-2 py-1 rounded bg-cream text-forest border border-cream-deep">Top</button>
+                <button type="button" data-cam="side" class="cam-btn text-[10px] font-mono px-2 py-1 rounded bg-cream text-forest border border-cream-deep">Side</button>
+              </div>
+            </div>
+            <div id="ebitdaSurface3D" class="plotly-container flex-1"></div>
+            <div class="mt-2 pt-2.5 border-t border-cream-deep/80 flex items-center gap-3">
+              <span class="font-mono text-[10px] text-[#526058] shrink-0">&minus;$10K</span>
+              <div class="flex-1 h-2.5 rounded-full" style="background: linear-gradient(90deg, #DF4F63 0%, #E59F44 35%, #1B9A5E 70%, #062E22 100%);"></div>
+              <span class="font-mono text-[10px] text-forest font-bold shrink-0">+$225K EBITDA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-copper font-semibold">Disciplined Execution Plan</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">30-Month Phased Deployment Roadmap</h2>
+          <p class="text-sm sm:text-base text-[#4B5D55] mt-3 leading-relaxed">
+            Launching all five beverage stations on Unit #1 concentrates mechanical and permitting risk inside frozen tapioca steam-regeneration and dual smoothie chambers. ZoeBrew builds <strong>one common modular chassis</strong> from day one, proves metro route density with Core-3, and bolts on the remaining two stations at scale.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="relative rounded-2xl bg-cream p-6 border-t-4 border-cyanops shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-bold text-cyanops">PHASE 0</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyanops-tint text-cyanops text-[10px]">Months 1&ndash;6</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest mt-3">Certification Lock &amp; 1,000-Hr Bench QA</h3>
+              <ul class="mt-3 space-y-2 text-xs text-[#45564E]">
+                <li>&bull; Freeze CAD to <strong>UL 751 Ed. 9</strong> (eff. June 2027) &amp; <strong>NSF/ANSI 25-2023</strong></li>
+                <li>&bull; Lock independent <strong>&le;150 g R-290</strong> refrigerant circuits</li>
+                <li>&bull; Certify <strong>PCI PTS v7.0 / DSS v4.0.1</strong> P2PE payment stack</li>
+                <li>&bull; 48-hr thermal/CIP burn-in &amp; multi-thousand cup-drop cycles</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cream-deep font-mono text-[10px] text-cyanops font-semibold">
+              GATE: Accredited Lab Listing Before Field Units
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl bg-cream p-6 border-t-4 border-matcha shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-bold text-matcha">PHASE 1</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-matcha-tint text-matcha text-[10px]">Months 7&ndash;15</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-forest mt-3">Modular Core-3 Metro Cluster (6&ndash;8 Units)</h3>
+              <ul class="mt-3 space-y-2 text-xs text-[#45564E]">
+                <li>&bull; Espresso + Matcha + Mocktails/Kombucha/Crystal Boba</li>
+                <li>&bull; Tight <strong>20-min drive radius</strong> from 1 licensed commissary (1:6 ratio)</li>
+                <li>&bull; Launch in <strong>24/7 hospitals</strong>, transit hubs &amp; corporate campuses</li>
+                <li>&bull; Scale CapEx <strong>$109,397</strong> &middot; <strong>41.9/d</strong> break-even &middot; <strong>$92.5K/yr</strong> EBITDA</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-cream-deep font-mono text-[10px] text-matcha font-semibold">
+              GATE: &ge;98.5% Verified Field Uptime
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl bg-forest text-cream p-6 border-t-4 border-copper-bright shadow-elevated flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="font-bold text-copper-bright">PHASE 2</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-copper/25 text-copper-bright text-[10px]">Months 16&ndash;30</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cream mt-3">Flagship 5-Station &amp; Airside Scale (25&ndash;100+)</h3>
+              <ul class="mt-3 space-y-2 text-xs text-cream/85">
+                <li>&bull; Bolt Dual Quiet Smoothie &amp; Frozen Boba + Film Sealer modules</li>
+                <li>&bull; Tier-1 airside airport concourses via <strong>ACDBE JVs</strong> (49 CFR Part 23)</li>
+                <li>&bull; Capital-light mix: O&amp;O hubs + leased direct sales + SaaS/BiB</li>
+                <li>&bull; Airport upside: <strong>$264K EBITDA</strong>, <strong>9.7 mo payback</strong>, <strong>144% IRR</strong></li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/15 font-mono text-[10px] text-copper-bright font-semibold">
+              TARGET: Repeatable Hospitality Infrastructure
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-copper-tint/60 border border-copper/30 p-5 sm:p-6">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-copper-dark font-bold">Airport &amp; Enterprise Contracting Guardrails</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-3 text-xs text-[#3D4E46]">
+            <div>
+              <strong class="text-forest block mb-0.5">1. MAG Ratchet Defense</strong>
+              Negotiate percentage-only pilot rent or first-year MAG floors with terminal-remodel abatement so traffic dips cannot push rent &gt;23%.
+            </div>
+            <div>
+              <strong class="text-forest block mb-0.5">2. Street-Pricing Caps</strong>
+              Model terminal pricing carefully against airport mark-up limits to safeguard the 75.9% net gross margin floor.
+            </div>
+            <div>
+              <strong class="text-forest block mb-0.5">3. ACDBE Partnerships</strong>
+              Form joint ventures early with certified ACDBE operators under 49 CFR Part 23 prior to RFP bidding cycles.
+            </div>
+            <div>
+              <strong class="text-forest block mb-0.5">4. Airside Security Access</strong>
+              Factor badging lead times and escorted route-driver schedules into 35&ndash;40 min daily commissary replenishment SLAs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-forest text-cream border-t-4 border-copper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-copper/20 border-2 border-copper-bright flex items-center justify-center">
+          <span class="text-copper-bright text-xl leading-none" aria-hidden="true">&#10047;</span>
+        </div>
+        <div>
+          <div class="font-serif text-xl font-bold tracking-tight">ZoeBrew Automated Caf&eacute; Pavilion</div>
+          <div class="text-xs text-cream/70 mt-0.5">Walk Up. Order. Watch It Craft. &middot; Blueprint derived from 2027 U.S. component &amp; commodity research</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[10px] font-mono">
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Palette: Botanical Espresso &amp; Brass</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Renderer: Canvas + WebGL (Chart.js / Plotly)</span>
+        <span class="px-2.5 py-1 rounded-full bg-matcha/25 border border-matcha-bright/40 text-matcha-bright">Zero SVG &middot; Zero Mermaid</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PALETTE = {
+        forest: '#062E22',
+        forestMid: '#0D4A38',
+        matcha: '#1B9A5E',
+        matchaBright: '#2AC27A',
+        copper: '#C97A2B',
+        copperBright: '#E59F44',
+        hibiscus: '#DF4F63',
+        cyanops: '#0C7D87',
+        cyanopsBright: '#16A3AF',
+        cream: '#FBF7F0',
+        creamDeep: '#E8DEC9',
+        muted: '#526058'
+      };
+
+      function wrapLabel(label, maxLen) {
+        if (typeof label !== 'string' || label.length <= (maxLen || 16)) {
+          return label;
+        }
+        const limit = maxLen || 16;
+        const words = label.split(' ');
+        const lines = [];
+        let current = '';
+        for (let i = 0; i < words.length; i++) {
+          const word = words[i];
+          if ((current + (current ? ' ' : '') + word).length > limit && current.length > 0) {
+            lines.push(current);
+            current = word;
+          } else {
+            current = current ? current + ' ' + word : word;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      const requiredTitleCallback = function (tooltipItems) {
+        const item = tooltipItems[0];
+        let label = item.chart.data.labels[item.dataIndex];
+        if (Array.isArray(label)) {
+          return label.join(' ');
+        } else {
+          return label;
+        }
+      };
+
+      Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+      Chart.defaults.color = '#3D4E46';
+
+      const progressBar = document.getElementById('scrollProgress');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + '%';
+        let activeIdx = -1;
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= 160) activeIdx = i;
+        }
+        navLinks.forEach((l, i) => l.classList.toggle('active', i === activeIdx));
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      const DRINK_CATALOG = {
+        espresso: {
+          name: 'Specialty Latte',
+          station: 'S1 Espresso (Franke SB1200)',
+          duration: 32,
+          closure: 'Snap Lid (8 s)',
+          zone: 'Heated 145\u00b0F',
+          zoneType: 'hot',
+          price: 6.35,
+          color: '#C97A2B',
+          dairyTag: 'Isolated IndividualMilk\u2122 line'
+        },
+        matcha: {
+          name: 'Fresh-Milled Matcha',
+          station: 'S2 Matcha (80\u00b0C PID)',
+          duration: 30,
+          closure: 'Snap / Film Lane',
+          zone: 'Heated 145\u00b0F',
+          zoneType: 'hot',
+          price: 6.50,
+          color: '#1B9A5E',
+          dairyTag: 'Dedicated vegan oat line'
+        },
+        boba: {
+          name: 'Brown-Sugar Boba Tea',
+          station: 'S3 Boba (E1422 Regen)',
+          duration: 36,
+          closure: '180\u00b0C Film Seal (6.5 s)',
+          zone: 'Chilled 38\u00b0F',
+          zoneType: 'cold',
+          price: 6.58,
+          color: '#DF4F63',
+          dairyTag: 'Isolated plant milk BiB'
+        },
+        smoothie: {
+          name: 'IQF Berry-Mango Smoothie',
+          station: 'S4 Smoothie (64 dBA)',
+          duration: 68,
+          closure: 'Snap Lid (8 s)',
+          zone: 'Chilled 38\u00b0F',
+          zoneType: 'cold',
+          price: 7.55,
+          color: '#E59F44',
+          dairyTag: '12 s high-pressure rinse'
+        },
+        mocktail: {
+          name: 'Zero-Proof Botanical Spritz',
+          station: 'S5 Mocktail (35\u00b0F CO\u2082)',
+          duration: 22,
+          closure: 'Vented Snap Lid',
+          zone: 'Chilled 38\u00b0F',
+          zoneType: 'cold',
+          price: 7.20,
+          color: '#0C7D87',
+          dairyTag: 'Zero dairy path'
+        }
+      };
+
+      let simQueue = ['smoothie', 'espresso', 'mocktail'];
+      let simTimer = null;
+
+      function renderSimulator(animate) {
+        const dairyFree = document.getElementById('simDairyFree').checked;
+        const mobileQR = document.getElementById('simMobileQR').checked;
+        const orderCount = document.getElementById('simOrderCount');
+        const banner = document.getElementById('simAllergenBanner');
+        const area = document.getElementById('simTimelineArea');
+
+        orderCount.textContent = simQueue.length + ' / 5 drinks';
+        banner.classList.toggle('hidden', !dairyFree);
+
+        const maxDur = simQueue.length ? Math.max.apply(null, simQueue.map(k => DRINK_CATALOG[k].duration)) : 0;
+        const finishTime = maxDur + 8;
+        const kioskLatency = mobileQR ? 0 : 25;
+        const totalWait = finishTime + kioskLatency;
+        const priceSum = simQueue.reduce((acc, k) => acc + DRINK_CATALOG[k].price, 0);
+
+        let hotCount = 0;
+        let coldCount = 0;
+        simQueue.forEach(k => {
+          if (DRINK_CATALOG[k].zoneType === 'hot') hotCount++;
+          else coldCount++;
+        });
+
+        document.getElementById('simTotalTime').textContent = simQueue.length ? totalWait + ' s' : '0 s';
+        document.getElementById('simTotalPrice').textContent = '$' + priceSum.toFixed(2);
+        document.getElementById('simLatencyNote').textContent = mobileQR ? '0 s (QR Pre-Order)' : '+25 s (Touchscreen)';
+        document.getElementById('simLockerSummary').textContent = hotCount + ' Hot \u00b7 ' + coldCount + ' Cold';
+        document.getElementById('simSyncWindow').textContent = simQueue.length > 1 ? '\u2264 15 s spread' : 'Single ticket';
+
+        area.innerHTML = '';
+        if (!simQueue.length) {
+          area.innerHTML = '<div class="rounded-xl border border-dashed border-white/25 p-8 text-center text-xs text-cream/60">Select 1 to 5 drinks on the left to simulate ZoeBrew\u2019s backward-scheduled thermal synchronization.</div>';
+          return;
+        }
+
+        const totalScale = Math.max(finishTime, 30);
+        simQueue.forEach((key, idx) => {
+          const d = DRINK_CATALOG[key];
+          const delay = maxDur - d.duration;
+          const startPct = (delay / totalScale) * 100;
+          const widthPct = (d.duration / totalScale) * 100;
+          const finishPct = (8 / totalScale) * 100;
+          const row = document.createElement('div');
+          row.className = 'rounded-xl bg-white/5 border border-white/10 p-3 space-y-1.5';
+          const tagExtra = dairyFree ? ' \u00b7 ' + d.dairyTag : '';
+          row.innerHTML =
+            '<div class="flex items-center justify-between gap-2 text-xs">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-cream/85">T' + (idx + 1) + '</span>' +
+                '<span class="font-semibold text-cream">' + d.name + '</span>' +
+                '<span class="hidden sm:inline font-mono text-[10px] text-cream/60">' + d.closure + tagExtra + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 font-mono text-[10px] shrink-0">' +
+                '<span class="text-cream/65">+' + delay + 's offset</span>' +
+                '<span class="text-copper-bright">' + d.zone + '</span>' +
+                '<button type="button" data-rm="' + idx + '" class="text-hibiscus hover:text-white ml-1" title="Remove">\u2715</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="relative h-5 rounded-full bg-black/35 overflow-hidden">' +
+              '<div class="sim-bar absolute top-0.5 bottom-0.5 rounded-full flex items-center px-2 font-mono text-[9px] font-bold text-white whitespace-nowrap overflow-hidden" style="left:' + startPct.toFixed(1) + '%; width:' + (animate ? '0%' : widthPct.toFixed(1) + '%') + '; background:' + d.color + '; transition: width ' + (d.duration * 28) + 'ms linear;">' + d.duration + 's prep</div>' +
+              '<div class="sim-fin absolute top-0.5 bottom-0.5 rounded-full bg-matcha-bright/90" style="left:' + (startPct + widthPct).toFixed(1) + '%; width:' + (animate ? '0%' : finishPct.toFixed(1) + '%') + '; transition: width 400ms linear ' + (d.duration * 28) + 'ms;" title="Seal/Lid + CV QA"></div>' +
+            '</div>';
+          area.appendChild(row);
+        });
+
+        area.querySelectorAll('[data-rm]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(this.getAttribute('data-rm'), 10);
+            simQueue.splice(idx, 1);
+            renderSimulator(false);
+          });
+        });
+
+        if (animate) {
+          document.getElementById('simStatusTitle').textContent = 'Crafting in Parallel\u2026 CV Archway Armed';
+          if (simTimer) clearTimeout(simTimer);
+          requestAnimationFrame(function () {
+            const bars = area.querySelectorAll('.sim-bar');
+            const fins = area.querySelectorAll('.sim-fin');
+            simQueue.forEach((key, idx) => {
+              const d = DRINK_CATALOG[key];
+              const wPct = (d.duration / totalScale) * 100;
+              const fPct = (8 / totalScale) * 100;
+              bars[idx].style.width = wPct.toFixed(1) + '%';
+              fins[idx].style.width = fPct.toFixed(1) + '%';
+            });
+          });
+          simTimer = setTimeout(function () {
+            document.getElementById('simStatusTitle').textContent = 'All ' + simQueue.length + ' Drinks Verified & Ready in Lockers!';
+          }, 2100);
+        } else {
+          document.getElementById('simStatusTitle').textContent = 'Synchronized Parallel Queue Ready';
+        }
+      }
+
+      document.querySelectorAll('.sim-add-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          if (simQueue.length >= 5) return;
+          simQueue.push(this.getAttribute('data-drink'));
+          renderSimulator(false);
+        });
+      });
+      document.getElementById('simDairyFree').addEventListener('change', () => renderSimulator(false));
+      document.getElementById('simMobileQR').addEventListener('change', () => renderSimulator(false));
+      document.getElementById('simRunBtn').addEventListener('click', () => renderSimulator(true));
+      document.getElementById('simClearBtn').addEventListener('click', function () {
+        simQueue = ['smoothie', 'espresso', 'mocktail'];
+        renderSimulator(false);
+      });
+      renderSimulator(false);
+
+      const landscapePoints = [
+        { name: 'ZoeBrew Flagship (Scale)', x: 135.7, y: 135, r: 19, color: PALETTE.forest },
+        { name: 'ZoeBrew Core-3 (Scale)', x: 109.4, y: 135, r: 16, color: PALETTE.cyanops },
+        { name: 'ZoeBrew Flagship (Pilot)', x: 184.5, y: 135, r: 15, color: PALETTE.forestMid },
+        { name: 'Cecilia.ai (AI Bartender)', x: 52.5, y: 120, r: 12, color: PALETTE.copper },
+        { name: 'COFE+ Comparable Class', x: 34.5, y: 72, r: 11, color: PALETTE.matcha },
+        { name: 'Artly Barista Bot', x: 78, y: 55, r: 11, color: PALETTE.matcha },
+        { name: 'Richtech ADAM (Dual Arm)', x: 180, y: 60, r: 12, color: PALETTE.copper },
+        { name: 'Blendid Legacy 8x8', x: 112.5, y: 45, r: 11, color: PALETTE.hibiscus },
+        { name: 'Bobacino Robotic Boba', x: 50, y: 30, r: 10, color: PALETTE.hibiscus }
+      ];
+
+      new Chart(document.getElementById('landscapeChart'), {
+        type: 'bubble',
+        data: {
+          labels: landscapePoints.map(p => wrapLabel(p.name, 16)),
+          datasets: [{
+            label: 'Commercial Platforms',
+            data: landscapePoints.map(p => ({ x: p.x, y: p.y, r: p.r })),
+            backgroundColor: landscapePoints.map(p => p.color + 'CC'),
+            borderColor: landscapePoints.map(p => p.color),
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              title: { display: true, text: 'Est. Deployed Unit CapEx ($ Thousands USD)', font: { weight: 'bold', size: 11 } },
+              min: 15,
+              max: 215,
+              grid: { color: '#EFE8DB' }
+            },
+            y: {
+              title: { display: true, text: 'Reported / Modeled Throughput (Drinks / Hr)', font: { weight: 'bold', size: 11 } },
+              min: 10,
+              max: 165,
+              grid: { color: '#EFE8DB' }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: requiredTitleCallback,
+                label: function (ctx) {
+                  const pt = ctx.raw;
+                  return 'CapEx: $' + pt.x + 'K  |  Throughput: ~' + pt.y + ' drinks/hr';
+                }
+              }
+            }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('iceBottleneckChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Standard 425 lb/d (80% Sustained)', 16),
+            wrapLabel('Standard 425 lb/d (Theoretical)', 16),
+            wrapLabel('ZoeBrew Target Peak Rush', 16),
+            wrapLabel('Upgraded 580 lb/d + 50 lb Bin', 16)
+          ],
+          datasets: [{
+            label: '2-Hour Iced Rush Ceiling (Drinks / Hr)',
+            data: [102, 127, 150, 206],
+            backgroundColor: [PALETTE.hibiscus, PALETTE.copper, PALETTE.forest, PALETTE.cyanops],
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { title: requiredTitleCallback } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 240, title: { display: true, text: 'Drinks / Hour', font: { size: 11, weight: 'bold' } }, grid: { color: '#EFE8DB' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      const STATION_DATA = {
+        s1: {
+          badge: 'Station 1 \u00b7 32% Menu Mix',
+          title: 'Super-Automatic Espresso & Allergen-Isolated Dual Milk',
+          color: 'copper',
+          bom: '$25,500 Pilot / $19,125 Scale',
+          body: 'Specifies Franke SB1200 IndividualMilk\u2122 (or dual-line Eversys Cameo C2m) guaranteeing 100% separate dairy and plant-milk paths from chilled 10 L BiB bags (40 L total = ~235 milk drinks) to separate spouts. iQFlow\u2122 / e\u2019Levelling auto-calibrates grind without human dialing, paired with fully automated CleanMaster\u2122 CIP.',
+          specs: ['2\u00d7 Mahlk\u00f6nig / 64 mm burrs', 'Up to 175\u2013250 cups class', 'Hot & cold vegan microfoam', 'e\u2019Connect REST / MQTT API']
+        },
+        s2: {
+          badge: 'Station 2 \u00b7 16% Menu Mix \u00b7 78.2% Margin',
+          title: 'Hybrid Fresh-Milled Matcha & High-Shear Emulsification',
+          color: 'matcha',
+          bom: '$6,500 Pilot / $4,550 Scale',
+          body: 'Combines nitrogen-flushed opaque canisters (2\u00d7 500 g matcha & hojicha), piezo-agitated micro-sifter (\u00b10.1 g gravimetric dose protecting margin from 2027 +11\u201322% Kyoto price hikes), 80\u00b0C PID boiler, and 12,000 RPM vortex whisk with 8 s hot-water rinse. Optional ceramic leaf mill adds visible craft theater.',
+          specs: ['~95 drinks/hr theoretical', 'N\u2082-guarded 14-day hopper', 'Zero-clump 80\u00b0C extraction', 'Cuzen Pro / LouJi-class']
+        },
+        s3: {
+          badge: 'Station 3 \u00b7 Hybrid Closure Lane',
+          title: 'Anti-Retrogradation Boba & Dual Film/Snap Finishing',
+          color: 'hibiscus',
+          bom: '$11,500 Pilot / $8,050 Scale',
+          body: 'Solves cassava-starch retrogradation (which hardens cooked pearls in 4\u20136 hrs) by dropping frozen -18\u00b0C portion-packed E1422/E1442 sous-vide pearls (up to 1,080-day shelf life) into a steam/induction regen chamber glazed in brown-sugar syrup. Pairs with crystal/popping boba and split 180\u00b0C film-sealer (38%) vs snap-lidder (62%).',
+          specs: ['36 s regen cycle', '1,080-day frozen shelf life', '500/hr auto film sealer', 'Zero starch waste at close']
+        },
+        s4: {
+          badge: 'Station 4 \u00b7 $5.51 Gross Profit / Cup',
+          title: 'Acoustic-Isolated Dual Blend-in-Cup Smoothies',
+          color: 'copper',
+          bom: '$19,500 Pilot / $14,040 Scale',
+          body: 'Synthesizes Alberts One (-18\u00b0C IQF whole fruit, zero spoilage), Multiplex FreshBlender Plus (magnetic blend-in-cup eliminates pitcher waste), and Vitamix Quiet One (~64 dBA double-walled shrouds vs 89\u201399 dBA open blenders). Two staggered 2.2 kW chambers deliver ~100 smoothies/hr inside the 11.2 kW cap.',
+          specs: ['4\u00d7 3 kg IQF + 4\u00d7 2-gal BiB', '70\u201372 s dual staggered cycle', '12 s 85\u00b0C shaft washdown', '~64 dBA shrouded acoustics']
+        },
+        s5: {
+          badge: 'Station 5 \u00b7 16% Menu Mix \u00b7 77.4% Margin',
+          title: 'Zero-Proof Mocktails, Draft Kombucha & Nugget Ice Core',
+          color: 'cyanops',
+          bom: '$9,200 Pilot / $6,624 Scale',
+          body: '14 stepper-driven peristaltic pumps isolate botanicals, citrus, and viscous purees (zero check valves to clog). Two 5-gal kombucha kegs held at 35\u00b0F prevent fermentation past 0.5% ABV (TTB law), pushed by 70/30 CO\u2082/N\u2082 blend through 100% 304/316 SS flow-control faucets. Powered by 100 GPH ASSE 1022 carbonator.',
+          specs: ['<0.5% ABV continuous 35\u00b0F', '70% CO\u2082 / 30% N\u2082 blend', '100% 304/316 SS wetted', '580 lb/d Follett Chewblet\u00ae']
+        }
+      };
+
+      function renderStation(id) {
+        const s = STATION_DATA[id];
+        const panel = document.getElementById('stationDetailPanel');
+        const chipList = s.specs.map(sp =>
+          '<div class="rounded-xl bg-cream p-3 border border-cream-deep font-mono text-[11px] font-medium text-forest">' + sp + '</div>'
+        ).join('');
+        panel.innerHTML =
+          '<div class="md:col-span-7 space-y-2.5">' +
+            '<div class="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-copper-dark bg-copper-tint px-2.5 py-1 rounded-full">' + s.badge + '</div>' +
+            '<h4 class="font-serif text-xl sm:text-2xl font-bold text-forest">' + s.title + '</h4>' +
+            '<p class="text-xs sm:text-sm text-[#45564E] leading-relaxed">' + s.body + '</p>' +
+            '<div class="font-mono text-xs text-forest pt-1">Modeled Subsystem BOM: <strong class="text-matcha">' + s.bom + '</strong></div>' +
+          '</div>' +
+          '<div class="md:col-span-5 grid grid-cols-2 gap-2.5">' + chipList + '</div>';
+      }
+      document.querySelectorAll('#stationTabs button').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#stationTabs button').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          renderStation(this.getAttribute('data-station'));
+        });
+      });
+      renderStation('s1');
+
+      const COMP_ROWS = [
+        { name: 'Briggo / Costa BaristaBot', cat: 'coffee', topo: 'Concealed multi-axis, wood-clad ID', tput: '100/hr; 16-cup carousel', capex: 'Undisclosed (Coca-Cola acq.)', status: 'Scaled (SFO, Austin airports) \u2014 24/7 captive warmth wins' },
+        { name: 'Cafe X', cat: 'coffee', topo: 'Exposed 6-axis + 2\u00d7 WMF 5000S+', tput: '300\u2013400/day (est.)', capex: '~$230K + $1K/mo (est.)', status: 'Pivoted to airports; closed sit-down street caf\u00e9s' },
+        { name: 'COFE+ (Hi-Dolphin)', cat: 'coffee', topo: 'Enclosed 6-axis (2.35 m\u00b2, IP54)', tput: '~50 s/drink; 300/refill', capex: '$27K\u2013$42K comparable', status: 'Broad Asia/intl fleet; 1 tech : 5\u201310 units' },
+        { name: 'Artly Barista Bot', cat: 'coffee', topo: 'Open-bar 6-axis cobot theater', tput: '40\u201370/hr (~70% sustained)', capex: '$68K\u2013$88K + $500/mo SW', status: 'Active in malls/lobbies; often paired w/ attendant' },
+        { name: 'Richtech Robotics ADAM', cat: 'cold', topo: 'Dual 6-DOF humanoid arms + AI', tput: 'Up to 60/hr (~200/day)', capex: '$180K base (Inc.) / $15K/d', status: 'Event/casino showcase; ~6 sold at $180K' },
+        { name: 'BotristaPro (DrinkBot)', cat: 'cold', topo: '5 sq ft manifold (14 nozzles, 8 BiBs)', tput: '<12\u201320 s/drink; 99% uptime', capex: 'B2B equipment/data model', status: 'Scaled in QSR/campuses; 12\u201322% check lift cited' },
+        { name: 'CHAGEE / HeyTea Tech', cat: 'cold', topo: 'Factory tea dosing manifolds + ERP', tput: 'As fast as 8 s/cup', capex: 'Proprietary chain rollout', status: 'Scaled globally; proves manifold speed > arms' },
+        { name: 'Blendid (6d bytes inc.)', cat: 'smoothie', topo: '8\u00d78 kiosk \u2192 M2 / Blendid Pro', tput: '45 blends/hr (9 parallel)', capex: '$100K\u2013$125K legacy + ~20%', status: 'FY25 rev $467K, $2.61M loss; exited RaaS late 2024' },
+        { name: 'Alberts One (Circus Grp)', cat: 'smoothie', topo: '1 m\u00b2 (-18\u00b0C IQF + 25K RPM)', tput: '90\u2013120 s; 8 min/d clean', capex: 'Profit-share (20\u201330/d BE)', status: '30+ EU units; IQF cuts waste; 70% remote fix' },
+        { name: 'Multiplex FreshBlender', cat: 'smoothie', topo: '20.26&Prime; blend-in-cup + shuttle', tput: '\u226460 s; 30/hr peak (2 hrs)', capex: 'Dealer QSR ($516 PM kit)', status: 'UL/NSF/CE workhorse; -20% food waste claim' },
+        { name: 'Bobacino (Vebu / Miso)', cat: 'cold', topo: 'Standalone arm robotic boba', tput: '<2 min/drink; 200 cap.', capex: '$50,000 + $500/mo', status: 'EVT-1 piloted 2023; serial arm caps throughput' },
+        { name: 'Vale Matcha Kiosk', cat: 'coffee', topo: 'Concealed-robotics matcha', tput: 'Unpublished', capex: 'Proprietary (Seattle HQ)', status: 'Emerging 2027; hides mechanics for craft feel' },
+        { name: 'Makr Shakr / Cecilia.ai', cat: 'mixology', topo: 'Dual arms vs AI voice bartender', tput: 'Cecilia: up to 120/hr', capex: '$45K\u2013$60K / \u20ac99K\u2013\u20ac160K+', status: 'Cruise ships (9 RCCL) & luxury spectacle events' }
+      ];
+
+      function renderCompTable(filter) {
+        const body = document.getElementById('compTableBody');
+        const list = filter === 'all' ? COMP_ROWS : COMP_ROWS.filter(r => r.cat === filter);
+        body.innerHTML = list.map(r =>
+          '<tr class="hover:bg-cream/60 transition">' +
+            '<td class="py-2.5 pr-3 font-semibold text-forest">' + r.name + '</td>' +
+            '<td class="py-2.5 pr-3 text-[#45564E]">' + r.topo + '</td>' +
+            '<td class="py-2.5 pr-3 font-mono text-[11px] text-cyanops">' + r.tput + '</td>' +
+            '<td class="py-2.5 pr-3 font-mono text-[11px] text-copper-dark">' + r.capex + '</td>' +
+            '<td class="py-2.5 text-[#526058]">' + r.status + '</td>' +
+          '</tr>'
+        ).join('');
+      }
+      document.querySelectorAll('#compFilterBtns button').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#compFilterBtns button').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          renderCompTable(this.getAttribute('data-filter'));
+        });
+      });
+      renderCompTable('all');
+
+      new Chart(document.getElementById('queueChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('120 Drinks / Hr (Optimal Band)', 16),
+            wrapLabel('150 Drinks / Hr (Peak Target)', 16),
+            wrapLabel('180 Drinks / Hr (Saturation Knee)', 16)
+          ],
+          datasets: [
+            {
+              label: 'Median Wait (s)',
+              data: [88.6, 104.5, null],
+              backgroundColor: PALETTE.matcha,
+              borderRadius: 6
+            },
+            {
+              label: 'p90 Wait (s)',
+              data: [158.5, 209.7, 334.9],
+              backgroundColor: PALETTE.copper,
+              borderRadius: 6
+            },
+            {
+              label: 'p95 Tail Wait (s)',
+              data: [null, null, 402.4],
+              backgroundColor: PALETTE.hibiscus,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: { callbacks: { title: requiredTitleCallback } },
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 450, title: { display: true, text: 'Wait Time (Seconds)', font: { size: 11, weight: 'bold' } }, grid: { color: '#EFE8DB' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('acousticChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Blendtec Max (Unshrouded)', 16),
+            wrapLabel('Open Commercial Blender Mid', 16),
+            wrapLabel('Pavilion Target @ 1 Meter', 16),
+            wrapLabel('ZoeBrew Shrouded Smoothie', 16),
+            wrapLabel('Normal Conversation Floor', 16)
+          ],
+          datasets: [{
+            label: 'Sound Level (dBA)',
+            data: [106, 94, 65, 64, 60],
+            backgroundColor: [PALETTE.hibiscus, PALETTE.copper, PALETTE.cyanops, PALETTE.matcha, '#7B8F85'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { title: requiredTitleCallback } }
+          },
+          scales: {
+            x: { min: 40, max: 115, title: { display: true, text: 'Decibels (dBA)', font: { size: 11, weight: 'bold' } }, grid: { color: '#EFE8DB' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      const REG_ROWS = [
+        { std: 'UL 751 Ed. 9', cat: 'elec', status: 'Rev. eff. June 12, 2027', desc: 'Vending electrical/fire/UV safety; Sec. 27.5 hardware interlocks block remote safety overrides.' },
+        { std: 'NSF/ANSI 25-2023', cat: 'food', status: '+ NAMA MEP mandatory', desc: 'Coved corners, CIP challenge testing (Annex N-1), listed NSF 7/12/18/20/51/169 modules.' },
+        { std: 'FDA §§ 4-204.111 / .121 / .123', cat: 'food', status: '41\u00b0F >30m / 135\u00b0F <120m', desc: 'Warmest-zone RTD health-lock requiring on-site reset; overflow shutoff; openings \u22641.5 mm.' },
+        { std: 'CA HSC § 114145(c)', cat: 'food', status: 'Bans bulk TCS vending', desc: 'Permitted as Micro-Food Facility w/ HACCP variance, closed aseptic BiBs & 30-day CIP logs.' },
+        { std: 'UL 60335-2-89 (R-290)', cat: 'elec', status: '\u2264150 g / circuit (2024 codes)', desc: 'Split cooling into independent sealed \u2264150 g A3 propane circuits for 50-state acceptance.' },
+        { std: 'ASSE 1022 / IPC 608.17', cat: 'food', status: '2023e1 backflow rule', desc: 'Dual Anderson Brass vented backflow preventers on espresso/RO and carbonator inlets.' },
+        { std: 'NFPA 55 / IFC § 5307', cat: 'elec', status: '5,000 / 30,000 ppm CO\u2082', desc: 'NDIR sensor 12\u2033 above floor wired to external strobe/horn & auto tank shutoff solenoid.' },
+        { std: 'PCI DSS v4.0.1 & PTS v7.0', cat: 'pay', status: 'Mandatory Mar 31, 2025', desc: 'Universal MFA, script integrity checks (6.4.3/11.6.1), validated P2PE & tokenized readers.' },
+        { std: 'ADA 2010 / A117.1 / CBC 11B', cat: 'pay', status: '15\u2033\u201348\u2033 reach & \u22645 lbf', desc: '30\u2033\u00d748\u2033 floor space, 40\u2033 sightline, tactile keypad, Braille & 3.5 mm TTS parity.' }
+      ];
+
+      function renderRegTable(cat) {
+        const list = cat === 'all' ? REG_ROWS : REG_ROWS.filter(r => r.cat === cat);
+        document.getElementById('regTableBody').innerHTML = list.map(r =>
+          '<tr class="hover:bg-cream/60">' +
+            '<td class="py-2 pr-3 font-mono font-semibold text-forest text-[11px] whitespace-nowrap">' + r.std + '</td>' +
+            '<td class="py-2 pr-3 font-mono text-[10px] text-hibiscus font-semibold">' + r.status + '</td>' +
+            '<td class="py-2 text-[#45564E] text-[11px]">' + r.desc + '</td>' +
+          '</tr>'
+        ).join('');
+      }
+      document.querySelectorAll('#regFilterBtns button').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#regFilterBtns button').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          renderRegTable(this.getAttribute('data-reg'));
+        });
+      });
+      renderRegTable('all');
+
+      const ZONE_TEXT = {
+        zoneA: '<strong>Zone A — Overhead Acoustic Exhaust Plenum:</strong> Isolated above the sealed stainless food ceiling deck behind the menu screens. Variable-speed EC fans reject 12,772 BTU/hr avg (20,600 peak / 1.72 tons) via acoustic labyrinth baffles, pulling Follett\u2019s 5,000 BTU/hr ice condenser heat clear of chilled bays.',
+        zoneB: '<strong>Zone B — Sterile Mid-Level Craft Bay:</strong> Behind dew-point-modulated heated VIG glass (STC 41\u201348). Houses the 5 parallel stations, 64 dBA dual smoothie shrouds, and IP65/69K linear magnetic spine over a continuous sloped 304 stainless gravity-draining drip pan. Door gaskets hold \u22641.5 mm gap.',
+        zoneC: '<strong>Zone C — Sealed Wet Cold-Chain &amp; Gas Bay:</strong> Separated from hot boilers by an insulated steel thermal bulkhead. Contains 2\u20134\u00b0C milk/BiB/botanical chillers, 35\u00b0F kombucha keg bay, -18\u00b0C IQF/boba freezer (\u2264150 g R-290 circuits), warmest-point FDA 4-204.111 lockout RTDs, and floor-level 12\u2033 NDIR CO\u2082 sensor.',
+        zoneD: '<strong>Zone D — Dry Electronics &amp; Wet Plumbing/CIP Bay:</strong> Vertically split. Upper IP-sealed dry cabinet: DIN-rail PLC, Jetson Orin NX 16 GB, dual-SIM 5G router, 1,500 VA LiFePO\u2084 UPS. Lower wet bay: ASSE 1022 preventers, RO+remin, 275 nm UV-C LED, automated CIP pumps, 10\u201315 GPM solids trap &amp; 180\u00b0F lift pump (3/8\u2033 solids).'
+      };
+      const zoneDetailCard = document.getElementById('zoneDetailCard');
+      zoneDetailCard.innerHTML = ZONE_TEXT.zoneA;
+      document.querySelectorAll('.zone-box').forEach(z => {
+        z.addEventListener('click', function () {
+          document.querySelectorAll('.zone-box').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          zoneDetailCard.innerHTML = ZONE_TEXT[this.getAttribute('data-zone')];
+        });
+      });
+
+      new Chart(document.getElementById('autonomyChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Cups Magazine (Binding)', 16),
+            wrapLabel('Espresso Beans (2.4 kg)', 16),
+            wrapLabel('Dairy + Oat BiB (40 L)', 16),
+            wrapLabel('Boba Cartridges + Bins', 16),
+            wrapLabel('Mocktail & Kombucha', 16),
+            wrapLabel('IQF Fruit & Purees', 16),
+            wrapLabel('Matcha N2 Hopper (1 kg)', 16)
+          ],
+          datasets: [{
+            label: 'Total Mixed Drinks / Load',
+            data: [400, 416, 428, 444, 500, 790, 1785],
+            backgroundColor: [PALETTE.hibiscus, PALETTE.copper, PALETTE.cyanops, '#B84B68', PALETTE.forestMid, PALETTE.copperBright, PALETTE.matcha],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { title: requiredTitleCallback } }
+          },
+          scales: {
+            x: { beginAtZero: true, title: { display: true, text: 'Mixed Drinks Autonomy per Visit', font: { size: 11, weight: 'bold' } }, grid: { color: '#EFE8DB' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      const ECON_CFG = {
+        scale5: { name: 'Flagship Scale', hw: 122247, site: 13500, asp: 6.54, cogs: 1.58, days: 350, utilCip: 11400, teleIns: 4440, noc: 5400, defaultCups: 140 },
+        core3: { name: 'Core-3 Scale', hw: 98897, site: 10500, asp: 6.22, cogs: 1.40, days: 350, utilCip: 9999, teleIns: 4440, noc: 5400, defaultCups: 118 },
+        pilot5: { name: 'Flagship Pilot', hw: 171000, site: 13500, asp: 6.54, cogs: 1.58, days: 350, utilCip: 11400, teleIns: 4440, noc: 5400, defaultCups: 140 }
+      };
+      const ROUTE_OPS = { 3: 37242, 6: 25754, 9: 21925 };
+
+      let currentCfg = 'scale5';
+      let currentRoute = 6;
+      let currentCups = 140;
+
+      function calcPMT(principal, annualRate, months) {
+        const r = annualRate / 12;
+        const factor = Math.pow(1 + r, months);
+        return principal * (r * factor) / (factor - 1);
+      }
+
+      function computeIRR(cashFlows) {
+        let rate = 0.25;
+        for (let iter = 0; iter < 50; iter++) {
+          let npv = 0;
+          let dnpv = 0;
+          for (let t = 0; t < cashFlows.length; t++) {
+            const denom = Math.pow(1 + rate, t);
+            npv += cashFlows[t] / denom;
+            if (t > 0) dnpv -= t * cashFlows[t] / (denom * (1 + rate));
+          }
+          if (Math.abs(dnpv) < 1e-6) break;
+          const next = rate - npv / dnpv;
+          if (next <= -0.95) { rate = -0.9; break; }
+          if (Math.abs(next - rate) < 1e-5) { rate = next; break; }
+          rate = next;
+        }
+        return rate * 100;
+      }
+
+      function updateEconDashboard() {
+        const c = ECON_CFG[currentCfg];
+        const deployed = c.hw + c.site;
+        const fieldOps = ROUTE_OPS[currentRoute];
+        const partsReserve = c.hw * 0.06;
+        const fixedTotal = fieldOps + c.utilCip + partsReserve + c.teleIns + c.noc;
+
+        const grossCups = currentCups * c.days * 0.98;
+        const paidCups = grossCups * 0.98;
+        const netRev = paidCups * c.asp;
+        const cogsTotal = grossCups * c.cogs;
+        const revShare = netRev * 0.15;
+        const payFees = netRev * 0.026 + paidCups * 0.08;
+        const ebitda = netRev - cogsTotal - revShare - payFees - fixedTotal;
+        const margin = netRev > 0 ? (ebitda / netRev) * 100 : 0;
+
+        const contribPerCupDay = (c.days * 0.98) * (0.98 * c.asp * (1 - 0.15 - 0.026) - 0.08 * 0.98 - c.cogs);
+        const breakEven = fixedTotal / contribPerCupDay;
+
+        const yr1Ebitda = (grossCups * 0.75 * 0.98 * c.asp) - (grossCups * 0.75 * c.cogs) - (grossCups * 0.75 * 0.98 * c.asp * 0.176) - (grossCups * 0.75 * 0.98 * 0.08) - fixedTotal;
+        let paybackMo = 999;
+        if (yr1Ebitda >= deployed && yr1Ebitda > 0) {
+          paybackMo = (deployed / yr1Ebitda) * 12;
+        } else if (ebitda > 0) {
+          paybackMo = 12 + ((deployed - yr1Ebitda) / ebitda) * 12;
+        }
+        const irr = ebitda > 0 ? computeIRR([-deployed, yr1Ebitda, ebitda, ebitda, ebitda, ebitda]) : 0;
+
+        const leasePmt = calcPMT(deployed, 0.115, 60);
+        const leaseFcf = (ebitda / 12) - leasePmt;
+
+        document.getElementById('econCupsReadout').textContent = currentCups + ' cups / day';
+        document.getElementById('kpiCapex').textContent = '$' + deployed.toLocaleString('en-US');
+        document.getElementById('kpiBomSub').textContent = 'HW: $' + c.hw.toLocaleString('en-US');
+        document.getElementById('kpiRev').textContent = '$' + Math.round(netRev).toLocaleString('en-US');
+        document.getElementById('kpiAspSub').textContent = 'ASP $' + c.asp.toFixed(2) + ' \u00b7 ' + c.days + ' d';
+
+        const ebEl = document.getElementById('kpiEbitda');
+        ebEl.textContent = (ebitda < 0 ? '-' : '') + '$' + Math.abs(Math.round(ebitda)).toLocaleString('en-US');
+        ebEl.className = 'font-serif text-xl font-bold mt-1 ' + (ebitda >= 0 ? 'text-matcha-bright' : 'text-hibiscus');
+        document.getElementById('kpiMarginSub').textContent = margin.toFixed(1) + '% margin';
+
+        document.getElementById('kpiBreakeven').textContent = breakEven.toFixed(1) + ' /d';
+        document.getElementById('kpiOpsSub').textContent = 'Field: $' + fieldOps.toLocaleString('en-US') + '/yr';
+        document.getElementById('kpiPayback').textContent = paybackMo < 120 ? paybackMo.toFixed(1) + ' mo' : '>10 yr';
+        document.getElementById('kpiIrrSub').textContent = ebitda > 0 && irr > -90 ? '5-Yr IRR: ' + irr.toFixed(1) + '%' : '5-Yr IRR: N/A';
+
+        const fcfEl = document.getElementById('kpiLeaseFcf');
+        fcfEl.textContent = (leaseFcf >= 0 ? '+' : '-') + '$' + Math.abs(Math.round(leaseFcf)).toLocaleString('en-US') + '/mo';
+        fcfEl.className = 'font-serif text-xl font-bold mt-1 ' + (leaseFcf >= 0 ? 'text-matcha-bright' : 'text-hibiscus');
+        document.getElementById('kpiLeaseSub').textContent = 'Pmt $' + Math.round(leasePmt).toLocaleString('en-US') + ' @ 11.5%';
+        document.getElementById('kpiSec179').textContent = '$' + Math.round(c.hw * 0.21).toLocaleString('en-US') + ' tax shield';
+      }
+
+      document.querySelectorAll('.econ-cfg').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.econ-cfg').forEach(b => {
+            b.classList.remove('active', 'bg-copper-bright', 'text-forest', 'font-bold');
+            b.classList.add('bg-white/10', 'text-cream', 'font-medium');
+          });
+          this.classList.add('active', 'bg-copper-bright', 'text-forest', 'font-bold');
+          this.classList.remove('bg-white/10', 'text-cream', 'font-medium');
+          currentCfg = this.getAttribute('data-cfg');
+          currentCups = ECON_CFG[currentCfg].defaultCups;
+          document.getElementById('econCupsSlider').value = currentCups;
+          updateEconDashboard();
+        });
+      });
+
+      document.querySelectorAll('.econ-route').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.econ-route').forEach(b => {
+            b.classList.remove('active', 'bg-matcha-bright', 'text-forest', 'font-bold');
+            b.classList.add('bg-white/10', 'text-cream', 'font-medium');
+          });
+          this.classList.add('active', 'bg-matcha-bright', 'text-forest', 'font-bold');
+          this.classList.remove('bg-white/10', 'text-cream', 'font-medium');
+          currentRoute = parseInt(this.getAttribute('data-route'), 10);
+          updateEconDashboard();
+        });
+      });
+
+      document.getElementById('econCupsSlider').addEventListener('input', function () {
+        currentCups = parseInt(this.value, 10);
+        updateEconDashboard();
+      });
+      updateEconDashboard();
+
+      const bomLabels = [
+        '1. Espresso Dual-Milk',
+        '2. Matcha Mill & Whisk',
+        '3. Boba Regen & Sealer',
+        '4. Dual Quiet Smoothie',
+        '5. Mocktail & Carbonator',
+        '6. Shared Ice (580 lb/d)',
+        '7. R-290 Cold-Chain Base',
+        '8. Linear Spine & Lidder',
+        '9. 12 Thermal Lockers',
+        '10. Compute, CV & Pay',
+        '11. Water, CIP & MEP',
+        '12. Warm Cafe Enclosure',
+        '13. Assembly & 48h QA'
+      ].map(l => wrapLabel(l, 18));
+
+      new Chart(document.getElementById('bomChart'), {
+        type: 'bar',
+        data: {
+          labels: bomLabels,
+          datasets: [
+            {
+              label: 'Pilot (1\u20135 Units)',
+              data: [25500, 6500, 11500, 19500, 9200, 12200, 7400, 18500, 13500, 10400, 6800, 19000, 11000],
+              backgroundColor: PALETTE.copper,
+              borderRadius: 4
+            },
+            {
+              label: 'Scale Flagship (50+)',
+              data: [19125, 4550, 8050, 14040, 6624, 9150, 5328, 12580, 9450, 7800, 5100, 13300, 7150],
+              backgroundColor: PALETTE.forest,
+              borderRadius: 4
+            },
+            {
+              label: 'Modular Core-3 (50+)',
+              data: [19125, 4550, 0, 0, 9564, 9150, 5328, 10480, 9450, 7800, 5100, 11200, 7150],
+              backgroundColor: PALETTE.cyanopsBright,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: {
+              callbacks: {
+                title: requiredTitleCallback,
+                label: ctx => ctx.dataset.label + ': $' + ctx.raw.toLocaleString('en-US')
+              }
+            },
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: { beginAtZero: true, title: { display: true, text: 'Subsystem Cost (USD)', font: { size: 11, weight: 'bold' } }, grid: { color: '#EFE8DB' } },
+            y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('mixDonutChart'), {
+        type: 'doughnut',
+        data: {
+          labels: [
+            wrapLabel('Espresso & Coffee (32%)', 16),
+            wrapLabel('Boba & Smoothies (36% comb.)', 16),
+            wrapLabel('Matcha Specialty (16%)', 16),
+            wrapLabel('Mocktails & Kombucha (16%)', 16)
+          ],
+          datasets: [{
+            data: [32, 36, 16, 16],
+            backgroundColor: [PALETTE.copper, PALETTE.hibiscus, PALETTE.matcha, PALETTE.cyanops],
+            borderWidth: 3,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, padding: 8 } },
+            tooltip: { callbacks: { title: requiredTitleCallback } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('routeChart'), {
+        type: 'bar',
+        data: {
+          labels: [wrapLabel('1:3 Sparse ($37.2K ops)', 16), wrapLabel('1:6 Metro ($25.8K ops)', 16), wrapLabel('1:9 Dense ($21.9K ops)', 16)],
+          datasets: [{
+            label: 'Annual EBITDA ($K)',
+            data: [108.1, 119.6, 123.4],
+            backgroundColor: [PALETTE.copper, PALETTE.matcha, PALETTE.forest],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { title: requiredTitleCallback, label: ctx => 'EBITDA: $' + ctx.raw + 'K / yr' } }
+          },
+          scales: {
+            y: { min: 90, max: 132, title: { display: true, text: 'EBITDA ($K)', font: { size: 10 } }, grid: { color: '#EFE8DB' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('venueChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            wrapLabel('Tier-1 Airport Airside (220/d)', 16),
+            wrapLabel('Transit Hub / Mall (175/d)', 16),
+            wrapLabel('24/7 Major Hospital (160/d)', 16),
+            wrapLabel('University Union (185/d, 245d)', 16),
+            wrapLabel('Class-A Office (130/d, 250d)', 16)
+          ],
+          datasets: [
+            {
+              label: 'Annual EBITDA ($K)',
+              data: [264.0, 182.8, 161.2, 102.0, 79.2],
+              backgroundColor: [PALETTE.forest, PALETTE.cyanops, PALETTE.matcha, PALETTE.copper, '#8B9A93'],
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '5-Yr IRR (%)',
+              data: [144.0, 105.4, 95.1, 57.1, 42.3],
+              borderColor: PALETTE.hibiscus,
+              backgroundColor: PALETTE.hibiscus,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              tension: 0.25,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: { callbacks: { title: requiredTitleCallback } },
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 300, title: { display: true, text: 'EBITDA ($K / Yr)', font: { size: 11, weight: 'bold' } }, grid: { color: '#EFE8DB' } },
+            y1: { beginAtZero: true, max: 170, position: 'right', title: { display: true, text: '5-Yr IRR (%)', font: { size: 11, weight: 'bold' } }, grid: { drawOnChartArea: false } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      const cupsGrid = [40, 60, 80, 100, 120, 140, 160, 180, 200, 220];
+      const routesGrid = [3, 4, 5, 6, 7, 8, 9];
+      const zMatrix = routesGrid.map(ratio => {
+        const opsCost = 14266 + 68928 / ratio;
+        const fixed = opsCost + 11400 + 7335 + 4440 + 5400;
+        return cupsGrid.map(cups => {
+          const gross = cups * 350 * 0.98;
+          const paid = gross * 0.98;
+          const rev = paid * 6.54;
+          const ebitda = rev - gross * 1.58 - rev * 0.15 - (rev * 0.026 + paid * 0.08) - fixed;
+          return Math.round(ebitda / 1000 * 10) / 10;
+        });
+      });
+
+      const surfaceDiv = document.getElementById('ebitdaSurface3D');
+      Plotly.newPlot(surfaceDiv, [{
+        type: 'surface',
+        x: cupsGrid,
+        y: routesGrid,
+        z: zMatrix,
+        showscale: false,
+        colorscale: [
+          [0, '#DF4F63'],
+          [0.32, '#E59F44'],
+          [0.68, '#1B9A5E'],
+          [1, '#062E22']
+        ],
+        hovertemplate: 'Cups/Day: %{x}<br>Route 1:%{y}<br>EBITDA: $%{z}K/yr<extra></extra>'
+      }], {
+        margin: { l: 0, r: 0, b: 0, t: 10 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        font: { family: 'Plus Jakarta Sans, sans-serif', size: 11, color: '#062E22' },
+        scene: {
+          xaxis: { title: 'Daily Cups', gridcolor: '#E8DEC9', backgroundcolor: '#FBF7F0', showbackground: true },
+          yaxis: { title: 'Route (1:N)', gridcolor: '#E8DEC9', backgroundcolor: '#F4EDE1', showbackground: true },
+          zaxis: { title: 'EBITDA ($K)', gridcolor: '#E8DEC9', backgroundcolor: '#FFFFFF', showbackground: true },
+          camera: { eye: { x: 1.55, y: -1.55, z: 1.15 } }
+        }
+      }, { responsive: true, displayModeBar: false, showLink: false });
+
+      const CAMS = {
+        iso: { x: 1.55, y: -1.55, z: 1.15 },
+        top: { x: 0.01, y: -0.01, z: 2.35 },
+        side: { x: 0.05, y: -2.2, z: 0.35 }
+      };
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.cam-btn').forEach(b => {
+            b.className = 'cam-btn text-[10px] font-mono px-2 py-1 rounded bg-cream text-forest border border-cream-deep';
+          });
+          this.className = 'cam-btn text-[10px] font-mono px-2 py-1 rounded bg-forest text-cream';
+          Plotly.relayout(surfaceDiv, { 'scene.camera.eye': CAMS[this.getAttribute('data-cam')] });
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        Plotly.Plots.resize(surfaceDiv);
+      });
+    })();
+  </script>
+</body>
+</html>

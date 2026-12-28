@@ -82,6 +82,36 @@ export const routes: Routes = [
   },
   // Clean Aliases & Legacy Redirects
   {
+    path: 'mixology',
+    redirectTo: '/our-story/academy',
+    pathMatch: 'full',
+  },
+  {
+    path: 'mixology/academy',
+    redirectTo: '/our-story/academy',
+    pathMatch: 'full',
+  },
+  {
+    path: 'mixology/sensory-lab',
+    redirectTo: '/our-story/academy/sensory-lab',
+    pathMatch: 'full',
+  },
+  {
+    path: 'mixology/glossary',
+    redirectTo: '/our-story/academy/glossary',
+    pathMatch: 'full',
+  },
+  {
+    path: 'mixology/blog',
+    redirectTo: '/our-story/blog',
+    pathMatch: 'full',
+  },
+  {
+    path: 'our-story/technology',
+    redirectTo: '/technology',
+    pathMatch: 'full',
+  },
+  {
     path: 'academy',
     redirectTo: '/our-story/academy',
     pathMatch: 'full',
@@ -157,6 +187,42 @@ export const routes: Routes = [
     title: 'The Fully Autonomous 24/7 Café — ZoeBrew | Brewing Life.',
     loadComponent: () =>
       import('./pages/visit-us/autonomous-cafe').then((m) => m.AutonomousCafe),
+  },
+  // Technology: Automated Café Pavilion Engineering & Commercial Blueprint
+  {
+    path: 'technology',
+    title: 'Technology Blueprint — ZoeBrew Automated Café Pavilion | Brewing Life.',
+    loadComponent: () => import('./pages/technology/technology').then((m) => m.Technology),
+  },
+  {
+    path: 'technology/architecture',
+    title: '5-Station Hardware & Food Engineering — ZoeBrew Technology | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/technology/technology-architecture').then((m) => m.TechnologyArchitecture),
+  },
+  {
+    path: 'technology/platform',
+    title: 'Digital Platform, Vision QA & Fleet IoT — ZoeBrew Technology | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/technology/technology-platform').then((m) => m.TechnologyPlatform),
+  },
+  {
+    path: 'technology/safety-mep',
+    title: 'Food Safety, Compliance & MEP — ZoeBrew Technology | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/technology/technology-safety-mep').then((m) => m.TechnologySafetyMep),
+  },
+  {
+    path: 'technology/economics',
+    title: 'Unit Economics, BOM & Phased Rollout — ZoeBrew Technology | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/technology/technology-economics').then((m) => m.TechnologyEconomics),
+  },
+  {
+    path: 'technology/infographic',
+    title: 'Interactive Pavilion Infographic — ZoeBrew Technology | Brewing Life.',
+    loadComponent: () =>
+      import('./pages/technology/technology-infographic').then((m) => m.TechnologyInfographic),
   },
   // Contact
   {

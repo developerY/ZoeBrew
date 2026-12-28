@@ -64,3 +64,26 @@ test('empty query returns curated quick jumps and nonsense query returns empty l
   const noMatch = searchSite('zzzznonexistentbeverage999');
   assert.deepEqual(noMatch, []);
 });
+
+test('global search indexes Technology blueprint chapters and engineering terms', () => {
+  const jetsonHits = searchSite('jetson');
+  assert.ok(jetsonHits.some((r) => r.path === '/technology/platform'));
+
+  const econHits = searchSite('unit economics');
+  assert.ok(econHits.some((r) => r.path === '/technology/economics'));
+
+  const cipHits = searchSite('ul 751');
+  assert.ok(cipHits.some((r) => r.path === '/technology/safety-mep'));
+
+  const infographicHits = searchSite('infographic');
+  assert.ok(infographicHits.some((r) => r.path === '/technology/infographic'));
+});
+
+test('global search indexes Mixology hub items (Academy, Sensory Lab, Glossary, Blog)', () => {
+  const mixologyHits = searchSite('mixology', 'page', 20);
+  const paths = new Set(mixologyHits.map((r) => r.path));
+  assert.ok(paths.has('/our-story/academy'));
+  assert.ok(paths.has('/our-story/academy/sensory-lab'));
+  assert.ok(paths.has('/our-story/academy/glossary'));
+  assert.ok(paths.has('/our-story/blog'));
+});
