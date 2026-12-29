@@ -99,11 +99,11 @@ import {TechnologySubnav} from '../../shared/technology-subnav';
           <!-- Same-Origin Embedded HTML Infographic -->
           <iframe
             #infographicFrame
-            src="/assets/aistudio/zoebrew_automated_beverage_pavilion_infographic_5ba7da1a.html"
+            src="/assets/aistudio/zoebrew_automated_cafe_pavilion_spa_6a35d075.html"
             title="ZoeBrew Automated Beverage Pavilion Interactive Infographic"
             data-testid="technology-infographic-iframe"
             loading="eager"
-            class="w-full border-0 bg-[#FAF6EE]"
+            class="w-full border-0 bg-[#FAF7F2]"
             [class]="isFullscreen() ? 'flex-1 min-h-0' : 'h-[82vh] min-h-[760px]'"
           ></iframe>
         </div>
