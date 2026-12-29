@@ -361,3 +361,62 @@ test('POST /api/newsletter absorbs honeypot bots, validates input/methods, and h
   );
   assert.equal(missingDbRes.status, 503);
 });
+
+test('POST /api/newsletter auto-creates newsletter_subscribers table on a fresh D1 database', async () => {
+  let tableCreated = false;
+  const rows = new Map<string, MockSubscriberRow>();
+
+  const freshDb: D1DatabaseBinding = {
+    prepare(query: string): D1PreparedStatement {
+      let boundValues: unknown[] = [];
+      const stmt: D1PreparedStatement = {
+        bind(...values: unknown[]) {
+          boundValues = values;
+          return stmt;
+        },
+        async run() {
+          if (query.includes('CREATE TABLE IF NOT EXISTS newsletter_subscribers')) {
+            tableCreated = true;
+            return {success: true, meta: {changes: 0}};
+          }
+          if (query.includes('CREATE INDEX IF NOT EXISTS')) {
+            return {success: true, meta: {changes: 0}};
+          }
+          if (query.includes('INSERT INTO newsletter_subscribers')) {
+            if (!tableCreated) {
+              throw new Error('D1_ERROR: no such table: newsletter_subscribers');
+            }
+            const [id, email, sourcePath, createdAt, updatedAt] = boundValues as string[];
+            rows.set(email.toLowerCase(), {
+              id,
+              email: email.toLowerCase(),
+              source_path: sourcePath,
+              status: 'subscribed',
+              created_at: createdAt,
+              updated_at: updatedAt,
+            });
+            return {success: true, meta: {changes: 1}};
+          }
+          return {success: true, meta: {changes: 0}};
+        },
+        async first() {
+          return null;
+        },
+      };
+      return stmt;
+    },
+  };
+
+  const res = await worker.fetch(
+    new Request('https://zoebrew.com/api/newsletter', {
+      method: 'POST',
+      body: JSON.stringify({email: 'fresh@zoebrew.com', sourcePath: '/technology'}),
+    }),
+    createMockEnv({DB: freshDb}),
+  );
+
+  assert.equal(res.status, 201);
+  assert.equal(tableCreated, true);
+  assert.equal(rows.size, 1);
+  assert.equal(rows.get('fresh@zoebrew.com')?.source_path, '/technology');
+});

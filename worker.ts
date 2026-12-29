@@ -215,9 +215,8 @@ export async function handleNewsletterRequest(
     );
   }
 
-  let inserted = false;
-  try {
-    const insertResult = await env.DB.prepare(
+  const runInsert = () =>
+    env.DB!.prepare(
       `INSERT INTO newsletter_subscribers (id, email, source_path, status, created_at, updated_at)
        VALUES (?, ?, ?, 'subscribed', ?, ?)
        ON CONFLICT(email) DO NOTHING`,
@@ -230,6 +229,37 @@ export async function handleNewsletterRequest(
         subscription.subscribedAt,
       )
       .run();
+
+  let inserted = false;
+  try {
+    let insertResult: D1RunResult;
+    try {
+      insertResult = await runInsert();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/no such table/i.test(msg)) {
+        throw err;
+      }
+      await env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+          id TEXT PRIMARY KEY NOT NULL,
+          email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+          source_path TEXT NOT NULL DEFAULT '/',
+          status TEXT NOT NULL DEFAULT 'subscribed',
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        )`,
+      ).run();
+      await env.DB.prepare(
+        `CREATE INDEX IF NOT EXISTS idx_newsletter_subscribers_created_at
+         ON newsletter_subscribers (created_at DESC)`,
+      ).run();
+      await env.DB.prepare(
+        `CREATE INDEX IF NOT EXISTS idx_newsletter_subscribers_source_path
+         ON newsletter_subscribers (source_path)`,
+      ).run();
+      insertResult = await runInsert();
+    }
 
     inserted = (insertResult.meta?.changes ?? 0) > 0;
   } catch {
