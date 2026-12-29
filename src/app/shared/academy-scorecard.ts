@@ -50,7 +50,7 @@ import {
 
         <div class="flex flex-col divide-y divide-outline-variant/60">
           @for (dim of dimensions; track dim.id) {
-            @let currentScore = scores()[dim.id] ?? 0;
+            @let currentScore = scores()[dim.id];
             <div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
               <div class="flex flex-col gap-0.5 min-w-0">
                 <div class="flex items-center gap-2">
@@ -73,7 +73,7 @@ import {
                 [attr.aria-label]="'Score ' + dim.label + ' from 1 to 5'"
               >
                 @for (val of scaleValues; track val) {
-                  @let active = (scores()[dim.id] ?? 0) === val;
+                  @let active = scores()[dim.id] === val;
                   <button
                     type="button"
                     (click)="setScore(dim.id, val)"
