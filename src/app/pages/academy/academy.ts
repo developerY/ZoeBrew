@@ -109,6 +109,9 @@ type FoundationTabId = 'quality' | 'precision' | 'toolkit' | 'hospitality';
           class="flex flex-wrap items-center gap-x-gutter-lg gap-y-2 pt-gutter-md border-t border-outline-variant"
         >
           <span class="font-label text-label-sm text-on-surface-variant uppercase">Explore</span>
+          <a routerLink="/our-story/blog/complete-guide-zero-proof-mixology" class="font-label text-label-md text-rose hover:underline underline-offset-4 transition-colors">
+            Start Here: Mixology 101 →
+          </a>
           <a href="#foundations" class="font-label text-label-md text-on-surface hover:text-primary transition-colors">
             I. Foundations
           </a>
@@ -125,6 +128,52 @@ type FoundationTabId = 'quality' | 'precision' | 'toolkit' | 'hospitality';
             IV–V. Glossary &amp; Sources →
           </a>
         </nav>
+      </div>
+    </section>
+
+    <!-- Flagship Beginner's Guide Spotlight -->
+    <section aria-label="Start Here: Complete Guide to Zero-Proof Mixology" class="bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl">
+        <div class="rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <a
+            routerLink="/our-story/blog/complete-guide-zero-proof-mixology"
+            class="lg:col-span-5 block overflow-hidden bg-surface-container aspect-[16/10] lg:aspect-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <app-editorial-image
+              [src]="mixologyGuideImage"
+              alt="Velvety zero-proof botanical sour in a fluted coupe glass beside copper Japanese double jigger and shaking tin"
+              imgClass="transition-transform duration-500 ease-out hover:scale-[1.02]"
+            />
+          </a>
+          <div class="lg:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-gutter-sm font-label text-label-sm uppercase">
+                <span class="text-rose font-semibold">Start Here · Flagship Beginner’s Guide</span>
+                <span class="text-outline-variant" aria-hidden="true">·</span>
+                <span class="text-on-surface-variant">10 Chapters · 18 min read</span>
+              </div>
+              <h2 class="font-display text-headline-md text-primary text-balance">
+                The Complete Guide to Zero-Proof Mixology.
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant leading-relaxed text-pretty">
+                New to beverage craft? Start with our complete beginner’s handbook—covering the 5-part punch blueprint, essential bar tools, ice dilution physics, shaking vs. stirring, velvety aquafaba dry-shaking, house syrups, the Three-Glass Balance Workshop, and three frameworks for inventing original drinks.
+              </p>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant/70 flex flex-wrap items-center justify-between gap-gutter-md">
+              <span class="font-label text-label-sm text-on-surface-variant">
+                Includes 2 Practice Foam Recipes · 8-Syrup Playbook · 3-Glass Palate Drill
+              </span>
+              <a
+                routerLink="/our-story/blog/complete-guide-zero-proof-mixology"
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 whitespace-nowrap"
+              >
+                <mat-icon class="text-body-md" aria-hidden="true">menu_book</mat-icon>
+                <span class="font-label text-label-md">Read the Complete Guide</span>
+                <mat-icon class="text-body-md" aria-hidden="true">arrow_forward</mat-icon>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -717,6 +766,7 @@ export class Academy {
   readonly overview = ACADEMY_OVERVIEW;
   readonly academyImages = ACADEMY_IMAGES;
   readonly zoebrewImages = ZOEBREW_IMAGES;
+  readonly mixologyGuideImage = ZOEBREW_IMAGES.blackberryLavenderSour;
   readonly accentClass = ACCENT_TEXT_CLASS;
 
   readonly howToUseSteps = HOW_TO_USE_STEPS;

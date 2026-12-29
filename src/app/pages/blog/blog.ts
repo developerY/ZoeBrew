@@ -154,7 +154,7 @@ import {
                 <div class="flex flex-col gap-gutter-md">
                   <div class="flex flex-wrap items-center gap-gutter-sm">
                     <span class="font-label text-label-sm uppercase text-secondary">
-                      Featured Story · 01
+                      {{ lead.isFlagshipGuide ? 'Start Here · Flagship Guide' : 'Featured Story · 01' }}
                     </span>
                     <span class="text-outline-variant" aria-hidden="true">·</span>
                     <span class="font-label text-label-sm uppercase" [class]="accentTextClass(lead.accentTone)">
@@ -185,7 +185,7 @@ import {
                     [routerLink]="['/our-story/blog', lead.slug]"
                     class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150"
                   >
-                    <span class="font-label text-label-lg">Read Full Story</span>
+                    <span class="font-label text-label-lg">{{ lead.isFlagshipGuide ? 'Read Flagship Guide' : 'Read Full Story' }}</span>
                     <mat-icon class="text-title-sm" aria-hidden="true">arrow_forward</mat-icon>
                   </a>
                 </div>
@@ -309,13 +309,15 @@ export class Blog {
     if (this.isFiltered()) {
       return null;
     }
-    return this.filteredArticles()[0] ?? null;
+    const matches = this.filteredArticles();
+    return matches.find((a) => a.isFlagshipGuide) ?? matches[0] ?? null;
   });
 
   readonly gridArticles = computed<BlogArticle[]>(() => {
     const matches = this.filteredArticles();
-    if (!this.isFiltered() && matches.length > 0) {
-      return matches.slice(1);
+    const lead = this.featuredArticle();
+    if (!this.isFiltered() && lead) {
+      return matches.filter((a) => a.slug !== lead.slug);
     }
     return matches;
   });

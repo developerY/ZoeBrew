@@ -366,7 +366,7 @@ export const FOOTER_SITEMAP_COLUMNS: readonly FooterSitemapColumn[] = [
       {label: 'Masterclass 08 · Mocktails', path: '/our-story/academy/masterclasses/mocktails'},
       {label: 'Sensory Lab & QC', path: '/our-story/academy/sensory-lab'},
       {label: 'Glossary & Sources', path: '/our-story/academy/glossary'},
-      {label: 'ZoeBrew Blog (20 Stories)', path: '/our-story/blog'},
+      {label: `ZoeBrew Blog (${BLOG_ARTICLES.length} Stories)`, path: '/our-story/blog'},
     ],
   },
   {

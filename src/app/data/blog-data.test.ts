@@ -19,8 +19,8 @@ function resolveAsset(urlPath: string): string {
   return path.join(cwd, urlPath.replace(/^\/+/, ''));
 }
 
-test('BLOG_ARTICLES contains all 20 editorial stories with unique slugs and unique on-disk images', () => {
-  assert.equal(BLOG_ARTICLES.length, 20);
+test('BLOG_ARTICLES contains all 21 editorial stories with unique slugs and unique on-disk images', () => {
+  assert.equal(BLOG_ARTICLES.length, 21);
   assert.equal(BLOG_CATEGORIES.length, 6);
 
   const slugs = new Set<string>();
@@ -42,13 +42,13 @@ test('BLOG_ARTICLES contains all 20 editorial stories with unique slugs and uniq
     assert.ok(fs.existsSync(diskPath), `Missing blog image on disk: ${article.imageUrl}`);
   }
 
-  assert.equal(slugs.size, 20);
-  assert.equal(images.size, 20);
+  assert.equal(slugs.size, 21);
+  assert.equal(images.size, 21);
 });
 
-test('filterBlogArticles filters accurately by category and search query across all 20 stories', () => {
+test('filterBlogArticles filters accurately by category and search query across all 21 stories', () => {
   const academy = filterBlogArticles(BLOG_ARTICLES, 'zoebrew-academy', '');
-  assert.equal(academy.length, 11);
+  assert.equal(academy.length, 12);
 
   const heritage = filterBlogArticles(BLOG_ARTICLES, 'botanical-heritage', '');
   assert.equal(heritage.length, 4);
@@ -71,7 +71,18 @@ test('slug lookup, rich fields, adjacent navigation, and related stories handle 
   assert.equal(getBlogArticleBySlug('welcome-to-zoebrew')?.number, 1);
   assert.equal(getBlogArticleBySlug('how-to-make-better-espresso-drinks')?.number, 11);
   assert.equal(getBlogArticleBySlug('how-to-pair-drinks-with-pastries')?.number, 20);
+  assert.equal(getBlogArticleBySlug('complete-guide-zero-proof-mixology')?.number, 21);
   assert.equal(getBlogArticleBySlug('missing-slug'), undefined);
+
+  const flagship = getBlogArticleBySlug('complete-guide-zero-proof-mixology');
+  assert.equal(flagship?.isFlagshipGuide, true);
+  assert.equal(flagship?.sections.length, 10);
+  assert.equal(flagship?.sections.filter((s) => s.table).length, 4);
+  assert.ok(
+    filterBlogArticles(BLOG_ARTICLES, 'zoebrew-academy', 'aquafaba').some(
+      (a) => a.slug === 'complete-guide-zero-proof-mixology',
+    ),
+  );
 
   const pairingPost = getBlogArticleBySlug('how-to-pair-drinks-with-pastries');
   const tableSection = pairingPost?.sections.find((s) => s.table);
@@ -89,7 +100,7 @@ test('slug lookup, rich fields, adjacent navigation, and related stories handle 
     'how-to-make-better-espresso-drinks',
   );
   assert.equal(
-    getAdjacentBlogArticle(BLOG_ARTICLES, 'how-to-pair-drinks-with-pastries', 'next'),
+    getAdjacentBlogArticle(BLOG_ARTICLES, 'complete-guide-zero-proof-mixology', 'next'),
     null,
   );
 

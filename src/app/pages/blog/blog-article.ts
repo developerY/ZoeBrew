@@ -166,14 +166,46 @@ import {
                 }
 
                 @if (section.subSections && section.subSections.length > 0) {
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md my-gutter-xs">
+                  <div
+                    class="grid gap-gutter-md my-gutter-xs"
+                    [class]="section.subSections.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'"
+                  >
                     @for (sub of section.subSections; track sub.heading) {
-                      <div class="p-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant/80 flex flex-col gap-1.5">
+                      <div class="p-gutter-md rounded-xl bg-surface-container-lowest border border-outline-variant/80 flex flex-col gap-2">
                         <h3 class="font-headline text-title-md text-primary">{{ sub.heading }}</h3>
                         @for (subPara of sub.paragraphs; track $index) {
                           <p class="font-body text-body-sm text-on-surface-variant leading-relaxed text-pretty">
                             {{ subPara }}
                           </p>
+                        }
+                        @if (sub.bulletItems && sub.bulletItems.length > 0) {
+                          <ul class="flex flex-col gap-1.5 pt-1 pl-3.5 border-l-2 border-primary/20">
+                            @for (bItem of sub.bulletItems; track $index) {
+                              <li class="font-body text-body-sm text-on-surface-variant leading-relaxed text-pretty">
+                                @if (bItem.lead) {
+                                  <strong class="font-semibold text-on-surface">{{ bItem.lead }}:</strong>
+                                }
+                                {{ bItem.text }}
+                              </li>
+                            }
+                          </ul>
+                        }
+                        @if (sub.numberedItems && sub.numberedItems.length > 0) {
+                          <ol class="flex flex-col gap-2 pt-1">
+                            @for (nItem of sub.numberedItems; track $index) {
+                              <li class="flex items-start gap-2 font-body text-body-sm text-on-surface-variant leading-relaxed text-pretty">
+                                <span class="font-label text-label-sm text-primary font-semibold tabular-nums shrink-0 mt-0.5">
+                                  {{ $index + 1 }}.
+                                </span>
+                                <span>
+                                  @if (nItem.lead) {
+                                    <strong class="font-semibold text-on-surface">{{ nItem.lead }}:</strong>
+                                  }
+                                  {{ nItem.text }}
+                                </span>
+                              </li>
+                            }
+                          </ol>
                         }
                       </div>
                     }

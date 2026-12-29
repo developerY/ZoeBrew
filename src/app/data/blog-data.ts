@@ -1,6 +1,7 @@
 import {AccentTone, ZOEBREW_IMAGES} from './zoebrew-data';
 import {ACADEMY_IMAGES, MasterclassId} from './academy-data';
 import {BLOG_CRAFT_GUIDE_ARTICLES} from './blog-craft-guides';
+import {COMPLETE_ZERO_PROOF_MIXOLOGY_GUIDE} from './blog-flagship-guide';
 
 export type BlogCategoryId =
   | 'all'
@@ -23,6 +24,8 @@ export interface BlogListItem {
 export interface BlogSubSection {
   readonly heading: string;
   readonly paragraphs: readonly string[];
+  readonly bulletItems?: readonly BlogListItem[];
+  readonly numberedItems?: readonly BlogListItem[];
 }
 
 export interface BlogTable {
@@ -48,6 +51,7 @@ export interface BlogSection {
 export interface BlogArticle {
   readonly number: number;
   readonly slug: string;
+  readonly isFlagshipGuide?: boolean;
   readonly title: string;
   readonly categoryId: Exclude<BlogCategoryId, 'all'>;
   readonly categoryLabel: string;
@@ -900,6 +904,7 @@ const CORE_BLOG_ARTICLES: readonly BlogArticle[] = [
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
   ...CORE_BLOG_ARTICLES,
   ...BLOG_CRAFT_GUIDE_ARTICLES,
+  COMPLETE_ZERO_PROOF_MIXOLOGY_GUIDE,
 ];
 
 export function filterBlogArticles(
@@ -928,7 +933,12 @@ export function filterBlogArticles(
         ...s.paragraphs,
         ...(s.bulletItems?.flatMap((b) => [b.lead ?? '', b.text]) ?? []),
         ...(s.numberedItems?.flatMap((n) => [n.lead ?? '', n.text]) ?? []),
-        ...(s.subSections?.flatMap((sub) => [sub.heading, ...sub.paragraphs]) ?? []),
+        ...(s.subSections?.flatMap((sub) => [
+          sub.heading,
+          ...sub.paragraphs,
+          ...(sub.bulletItems?.flatMap((b) => [b.lead ?? '', b.text]) ?? []),
+          ...(sub.numberedItems?.flatMap((n) => [n.lead ?? '', n.text]) ?? []),
+        ]) ?? []),
         ...(s.table?.rows.flat() ?? []),
       ]),
     ]

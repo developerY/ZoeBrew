@@ -86,4 +86,7 @@ test('global search indexes Mixology hub items (Academy, Sensory Lab, Glossary, 
   assert.ok(paths.has('/our-story/academy/sensory-lab'));
   assert.ok(paths.has('/our-story/academy/glossary'));
   assert.ok(paths.has('/our-story/blog'));
+
+  const guideHits = searchSite('zero-proof mixology', 'blog', 10);
+  assert.ok(guideHits.some((r) => r.path === '/our-story/blog/complete-guide-zero-proof-mixology'));
 });
