@@ -181,7 +181,7 @@ interface NewsletterResponse {
         <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span class="font-label text-label-sm text-on-surface-variant">
-              ZoeBrew.com · Brewing Life.
+              © 2027 ZoeBrew.com · Brewing Life.
             </span>
             <a
               routerLink="/contact"

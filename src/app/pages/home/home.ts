@@ -615,6 +615,95 @@ interface HomeAcademyCard {
         </div>
       </section>
 
+      <!-- 5c. The Complete Guide to Zero-Proof Mixology Spotlight + Video -->
+      <section
+        id="zero-proof-mixology-guide"
+        aria-label="The Complete Guide to Zero-Proof Mixology"
+        class="bg-surface border-b border-outline-variant"
+      >
+        <div class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Left: Flagship Beginner's Guide Overview -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-x-gutter-sm gap-y-1 font-label text-label-md uppercase">
+                <span class="text-rose font-semibold">Start Here · Flagship Beginner’s Guide</span>
+                <span aria-hidden="true" class="text-outline">·</span>
+                <span class="text-on-surface-variant">10 Chapters · 18 min read</span>
+              </div>
+
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-primary text-balance">
+                The Complete Guide to Zero-Proof Mixology.
+              </h2>
+
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                New to beverage craft? Start with our complete beginner’s handbook—covering the
+                5-part punch blueprint, essential bar tools, ice dilution physics, shaking vs.
+                stirring, velvety aquafaba dry-shaking, house syrups, the Three-Glass Balance
+                Workshop, and three frameworks for inventing original drinks.
+              </p>
+
+              <!-- 3-Column Guide Highlights -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md w-full pt-gutter-xs">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-rose uppercase tracking-wider">
+                    5-Part Blueprint
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Backbone, sweetener, fresh acid, spice aromatics &amp; lengthener.
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-primary uppercase tracking-wider">
+                    Technique &amp; Foam
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Ice dilution physics, shaking vs. stirring &amp; aquafaba dry-shake.
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-copper uppercase tracking-wider">
+                    Palate Calibration
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    8-syrup playbook, 2 foam recipes &amp; 3-Glass Balance Workshop.
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs w-full sm:w-auto">
+                <a
+                  routerLink="/our-story/blog/complete-guide-zero-proof-mixology"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <mat-icon class="text-title-md" aria-hidden="true">menu_book</mat-icon>
+                  <span class="font-label text-label-lg">Read the Complete Guide</span>
+                  <mat-icon class="text-title-md" aria-hidden="true">arrow_forward</mat-icon>
+                </a>
+
+                <a
+                  routerLink="/menu/mocktails"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-150 ease-out whitespace-nowrap shrink-0"
+                >
+                  <span class="font-label text-label-lg">Browse Zero-Proof Mocktails</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Companion Video Frame -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+              <app-youtube-video-frame
+                [videoUrl]="mixologyGuideVideoUrl"
+                title="The Complete Guide to Zero-Proof Mixology"
+              />
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm font-label text-label-sm text-on-surface-variant px-1">
+                <span>100% Non-Alcoholic Craft · Home Bar &amp; Café Fundamentals</span>
+                <span class="text-rose">ZoeBrew Academy · Mixology 101</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. Closing Call to Action -->
       <section class="max-w-7xl mx-auto px-page-margin py-section-sm md:py-section-lg">
         <div class="rounded-xl bg-primary text-on-primary px-gutter-xl py-section-sm md:py-section-lg flex flex-col items-center text-center gap-gutter-lg">
@@ -644,6 +733,7 @@ export class Home {
   readonly categories = BEVERAGE_CATEGORIES;
   readonly signaturePreview = HOME_SIGNATURE_PREVIEW;
   readonly accentClass = ACCENT_TEXT_CLASS;
+  readonly mixologyGuideVideoUrl = 'https://youtu.be/aKsf75t16GA';
 
   readonly academyHighlights: readonly HomeAcademyCard[] = [
     {

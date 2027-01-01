@@ -56,7 +56,7 @@ test('buildNewsletterAlertEmail targets developer@ylabz.com and escapes HTML saf
       id: 'zbn_test123',
       email: 'sipper@example.com',
       sourcePath: '/menu/<script>alert(1)</script>',
-      subscribedAt: '2026-12-27T22:00:00.000Z',
+      subscribedAt: '2027-01-01T12:00:00.000Z',
       isHoneypot: false,
     },
     {toEmail: 'developer@ylabz.com', fromEmail: 'contact@zoebrew.com'},
